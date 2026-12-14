@@ -132,6 +132,18 @@
   #hp-fill { height:100%; width:100%; border-radius:999px;
     background:#f4f6ff; transition:width .18s ease; }
   #hp-fill.low { background:#e8a09a; }
+  #aura-bar { height:4px; border-radius:999px; background:rgba(255,255,255,.12);
+    margin-top:5px; overflow:hidden; }
+  #aura-fill { height:100%; width:0%; border-radius:999px; background:#54e0ff;
+    transition:width .12s ease; }
+  #ability-aura { position:relative; }
+  #ability-aura .ball { position:absolute; left:50%; top:7px; width:22px; height:22px;
+    transform:translateX(-50%); border-radius:50%; overflow:hidden;
+    border:1.5px solid rgba(255,255,255,.85); background:rgba(255,255,255,.08); }
+  #ability-aura .ball-fill { position:absolute; left:0; right:0; bottom:0; height:0%;
+    background:#54e0ff; opacity:.9; }
+  #ability-aura .s-name { position:absolute; left:0; right:0; bottom:4px; }
+  #ability-aura.charging { border-color:#fff; transform:scale(1.1); }
   #timer-box { text-align:center; flex:0 0 auto; }
   #timer { font-size:19px; font-weight:900; font-variant-numeric:tabular-nums; line-height:1; letter-spacing:.02em; }
   #wave { font-size:10px; font-weight:750; color:rgba(226,230,248,.72); letter-spacing:.16em; text-transform:uppercase; margin-top:4px; }
@@ -142,7 +154,7 @@
     background:linear-gradient(180deg, rgba(24,29,72,.72), rgba(10,13,40,.78));
     border:1px solid rgba(150,175,255,.32); color:#fff; font-size:15px; font-weight:900;
     font-family:inherit; box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 24px rgba(0,0,0,.4); }
-  #boss-bar-wrap { position:absolute; top:calc(86px + env(safe-area-inset-top)); left:24px; right:24px; text-align:center; }
+  #boss-bar-wrap { position:absolute; top:calc(126px + env(safe-area-inset-top)); left:24px; right:24px; text-align:center; }
   #boss-name { font-size:11px; font-weight:800; letter-spacing:.3em; text-transform:uppercase; color:rgba(246,247,255,.92);
     text-shadow:0 2px 12px rgba(0,0,0,.8); }
   #boss-bar { height:4px; border-radius:999px; background:rgba(255,255,255,.16);
@@ -167,7 +179,7 @@
   .special-btn.armed { opacity:1; border-color:rgba(255,255,255,.95); transform:scale(1.04);
     box-shadow:inset 0 1px 2px rgba(255,255,255,.4), 0 0 0 1.5px rgba(255,255,255,.75),
       0 8px 18px rgba(0,0,0,.45); }
-  #ability-status { position:absolute; right:8px; bottom:calc(36% + 166px); width:62px; text-align:center;
+  #ability-status { position:absolute; right:8px; bottom:calc(36% + 276px); width:74px; right:2px; text-align:center;
     font-size:8.5px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:rgba(246,247,255,.9);
     text-shadow:0 2px 8px rgba(0,0,0,.9); pointer-events:none; }
   #slash-charge { position:absolute; left:50%; bottom:34.5%; transform:translateX(-50%); width:150px; height:3px;
@@ -209,6 +221,49 @@
   #charge-ring { position:absolute; z-index:6; width:66px; height:66px; border-radius:50%; pointer-events:none;
     border:2px solid rgba(255,255,255,.9); box-shadow:0 0 18px rgba(255,255,255,.45);
     transform:translate(-50%,-50%) scale(.4); display:none; }
+  /* ---------- Objective, bark, dialogue, levels ---------- */
+  #objective { position:absolute; top:calc(82px + env(safe-area-inset-top)); left:50%;
+    transform:translateX(-50%); z-index:8; pointer-events:none; white-space:nowrap;
+    font-size:12.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:rgba(246,247,255,.95); padding:7px 16px; border-radius:999px;
+    background:rgba(10,13,40,.55); border:1px solid rgba(235,238,255,.22);
+    text-shadow:0 1px 8px rgba(0,0,0,.85); }
+  #bark { position:absolute; left:50%; bottom:37%; transform:translateX(-50%) translateY(6px);
+    z-index:8; pointer-events:none; max-width:calc(100% - 90px); text-align:center;
+    font-size:13.5px; font-weight:700; color:#fff; padding:8px 16px; border-radius:999px;
+    background:rgba(10,13,40,.68); border:1px solid rgba(235,238,255,.25);
+    opacity:0; transition:opacity .35s ease, transform .35s ease; }
+  #bark.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  #bark b { font-weight:900; }
+  #dialogue { position:absolute; left:14px; right:14px;
+    bottom:calc(16px + env(safe-area-inset-bottom)); z-index:12; cursor:pointer;
+    border-radius:20px; padding:16px 18px 14px;
+    background:linear-gradient(180deg, rgba(18,20,42,.88), rgba(10,12,30,.94));
+    border:1px solid rgba(235,238,255,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 18px 40px rgba(0,0,0,.5); }
+  #dialogue .d-head { display:flex; align-items:center; gap:10px; }
+  #d-dot { width:14px; height:14px; border-radius:50%; flex:0 0 auto;
+    box-shadow:0 0 12px currentColor; }
+  #d-name { font-size:13px; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+  #d-skip { margin-left:auto; appearance:none; cursor:pointer; font-family:inherit;
+    font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+    color:rgba(240,242,255,.75); background:transparent;
+    border:1px solid rgba(235,238,255,.3); border-radius:999px; padding:5px 12px; }
+  #d-text { margin-top:9px; font-size:17px; font-weight:650; line-height:1.45; color:#f4f6ff;
+    min-height:50px; }
+  #d-hint { margin-top:6px; text-align:right; font-size:10.5px; font-weight:800;
+    letter-spacing:.18em; text-transform:uppercase; color:rgba(220,226,255,.55); }
+  #levels { background:linear-gradient(180deg, rgba(7,8,26,.42), rgba(7,8,26,.82) 60%, rgba(7,8,26,.92)); }
+  .level-list { margin:auto 22px; display:flex; flex-direction:column; gap:14px; width:calc(100% - 44px); }
+  .level-card { text-align:left; cursor:pointer; font-family:inherit; border-radius:20px; padding:19px;
+    color:#eef1ff; background:linear-gradient(180deg, rgba(38,44,102,.72), rgba(18,21,58,.8));
+    border:1px solid rgba(235,238,255,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 16px 34px rgba(0,0,0,.42); }
+  .level-card .l-kicker { font-size:10.5px; font-weight:900; letter-spacing:.26em;
+    text-transform:uppercase; color:rgba(226,230,248,.7); }
+  .level-card .l-name { font-size:22px; font-weight:900; margin-top:4px; }
+  .level-card .l-note { font-size:13px; font-weight:600; color:#c6ccf5; margin-top:4px; line-height:1.4; }
+  .level-card.locked { opacity:.45; cursor:default; }
   #hurt-flash { position:absolute; inset:0; z-index:6; pointer-events:none; opacity:0;
     background:radial-gradient(90% 70% at 50% 50%, transparent 52%, rgba(255,45,70,.55) 100%); }
 </style>
@@ -227,10 +282,11 @@
       <div class="hud-box" id="hp-box">
         <div id="hp-name">Orb 1 HP</div>
         <div id="hp-bar"><div id="hp-fill"></div></div>
+        <div id="aura-bar"><div id="aura-fill"></div></div>
       </div>
       <div class="hud-box" id="timer-box">
         <div id="timer">0:00</div>
-        <div id="wave">Wave 1</div>
+        <div id="wave">Level 1</div>
       </div>
       <div class="hud-box" id="left-box">
         <div id="left-count">9</div>
@@ -238,6 +294,8 @@
       </div>
       <button id="pause-btn" aria-label="Pause">| |</button>
     </div>
+    <div id="objective" class="hidden">Clear the gate</div>
+    <div id="bark"></div>
     <div id="boss-bar-wrap" class="hidden">
       <div id="boss-name">Boss</div>
       <div id="boss-bar"><div id="boss-fill"></div></div>
@@ -250,9 +308,22 @@
       <button class="special-btn" id="ability-slash" aria-label="Arm slash">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 20C7 11 12 5.5 20.5 3.5c-.8 8.8-6 14.3-14.5 16.5Z" fill="rgba(255,255,255,.28)"/><path d="M3 21c5.5-1.2 12.8-7.2 15.5-15.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
         <span class="s-name">Slash</span><span class="cd"></span></button>
+      <button class="special-btn" id="ability-magnet" aria-label="Arm magnetize">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 3v8a6 6 0 0 0 12 0V3" stroke="#f2f4ff" stroke-width="3.4"/><path d="M6 3v5" stroke="#ff4455" stroke-width="3.4"/><path d="M18 3v5" stroke="#4499ff" stroke-width="3.4"/></svg>
+        <span class="s-name">Magnet</span><span class="cd"></span></button>
+      <button class="special-btn" id="ability-swap" aria-label="Arm swap">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 8h13M13 4l4 4-4 4" stroke="#ffc94d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 16H7M11 12l-4 4 4 4" stroke="#f2f4ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="s-name" id="swap-name">Swap</span><span class="cd"></span></button>
+      <button class="special-btn" id="ability-plant" aria-label="Arm plant bombs">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="14" r="6" fill="#23263a" stroke="#f2f4ff" stroke-width="1.6"/><circle cx="12" cy="14" r="1.8" fill="#ffc94d"/><path d="M12 8V5M12 5l3-2" stroke="#ffc94d" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="s-name">Plant</span><span class="cd"></span>
+        <span id="plant-pips" style="position:absolute;left:0;right:0;bottom:-1px;font-size:7px;letter-spacing:1px;color:#ffc94d"></span></button>
       <button class="special-btn" id="ability-pulse" aria-label="Pulse">
         <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" stroke="rgba(255,255,255,.75)" stroke-width="2"/><circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,.35)" stroke-width="1.6" opacity=".75"/></svg>
         <span class="s-name">Pulse</span><span class="cd"></span></button>
+      <button class="special-btn" id="ability-aura" aria-label="Hold to charge aura">
+        <span class="ball"><span class="ball-fill" id="aura-ball-fill"></span></span>
+        <span class="s-name">Aura</span></button>
     </div>
     <div id="slash-charge"><div id="slash-charge-fill"></div></div>
     <div id="zone-hint"></div>
@@ -266,19 +337,53 @@
     <div class="menu" id="banner-menu"></div>
   </div>
 
+  <div id="dialogue" class="hidden">
+    <div class="d-head">
+      <div id="d-dot"></div>
+      <div id="d-name">Slash-Fire</div>
+      <button id="d-skip">Skip</button>
+    </div>
+    <div id="d-text"></div>
+    <div id="d-hint">Tap to continue</div>
+  </div>
+
   <!-- Home -->
   <div id="home" class="screen">
     <div class="title-block">
       <div class="kicker">Working title</div>
       <h1>GHOST<br><span class="glow">CLUB</span></h1>
-      <div class="sub">Orbs vs solid shapes. Clear the school field.</div>
+      <div class="sub">Orbs vs solid shapes. Take back the school.</div>
     </div>
     <div class="menu">
       <button class="big-btn" id="btn-start">Start Game</button>
       <button class="big-btn secondary" id="btn-select">Character Select</button>
       <button class="big-btn secondary" id="btn-settings">Settings</button>
     </div>
-    <div class="foot">Prototype build. Action first, story later.</div>
+    <div class="foot">Prototype build. Level 1: School Grounds.</div>
+  </div>
+
+  <!-- Level select -->
+  <div id="levels" class="screen hidden">
+    <div class="panel-head">
+      <button class="back-btn" id="levels-back" aria-label="Back">‹</button>
+      <div>
+        <h2>Levels</h2>
+        <div class="hint">Clear a level to open the next place.</div>
+      </div>
+    </div>
+    <div class="level-list">
+      <button class="level-card" id="level-1-card">
+        <div class="l-kicker">Level 1</div>
+        <div class="l-name">School Grounds</div>
+        <div class="l-note" id="level-1-note">The shapes took the school. Push in and take it back.</div>
+      </button>
+      <button class="level-card locked" id="level-2-card">
+        <div class="l-kicker">Level 2</div>
+        <div class="l-name">The Park</div>
+        <div class="l-note" id="level-2-note">Locked. Clear the School Grounds first.</div>
+      </button>
+    </div>
+    <div class="panel-foot"></div>
   </div>
 
   <!-- Character select -->
@@ -287,7 +392,7 @@
       <button class="back-btn" id="select-back" aria-label="Back">‹</button>
       <div>
         <h2>Choose your orb</h2>
-        <div class="hint">Placeholder fighters. Real setups come next.</div>
+        <div class="hint">Your team. Pick who you play. The other two come with you.</div>
       </div>
     </div>
     <div class="cards" id="cards"></div>
@@ -313,7 +418,7 @@
       <div class="setting-row">
         <div>
           <div class="label">Vocals</div>
-          <div class="note">Character voices. Saved now, voices come later.</div>
+          <div class="note">Little voice blips when the team talks.</div>
         </div>
         <button class="toggle" id="toggle-vocals" aria-label="Toggle vocals"><span class="t-label t-on">ON</span><span class="t-label t-off">OFF</span></button>
       </div>
@@ -330,7 +435,7 @@
     </div>
     <div class="settings-list">
       <button class="big-btn" id="pause-resume">Resume</button>
-      <button class="big-btn secondary" id="pause-restart">Restart wave</button>
+      <button class="big-btn secondary" id="pause-restart">Restart level</button>
       <button class="big-btn secondary" id="pause-home">Home</button>
     </div>
     <div class="panel-foot"></div>
@@ -353,29 +458,216 @@ import * as THREE from 'three';
    ============================================================ */
 const CHARACTERS = [
   {
-    id: 'orb1', name: 'Orb 1', moveType: 'tap', moveLabel: 'Tap shot',
-    desc: 'Cyan striped orb with little horns. Tap a shape to fire.',
+    id: 'orb1', name: 'Slash-Fire', voice: 620, trait: 'brave', moveType: 'tap', moveLabel: 'Slash + Fire + Pulse',
+    desc: 'Brave. Out to prove himself. Draw thin white slashes, tap to fire small explosions, pulse to push shapes back.',
+    abilities: ['slash', 'fireball', 'pulse'],
     pattern: 'stripes', feature: 'horns', speed: 6.4, power: 1.0,
     colors: { base: 0x18b7e8, pattern: 0xeaf9ff, accent: 0x54e0ff, feature: 0xffd166 },
-    specials: ['Pulse']
   },
   {
-    id: 'orb2', name: 'Orb 2', moveType: 'slash', moveLabel: 'Draw slash',
-    desc: 'Magenta spotted orb with a halo. Draw across a shape to slash.',
+    id: 'orb2', name: 'Magnet', voice: 880, trait: 'dry', moveType: 'magnetize', moveLabel: 'Magnetize + Pulse',
+    desc: 'Dry and funny. Left, then came back. Touch two things, red then blue, and they smash together. Pulse pushes shapes back.',
+    abilities: ['magnetize', 'pulse'],
     pattern: 'spots', feature: 'halo', speed: 6.9, power: 1.15,
     colors: { base: 0xe83e9b, pattern: 0xffe3f2, accent: 0xff6ee0, feature: 0xffd166 },
-    specials: ['Pulse']
   },
   {
-    id: 'orb3', name: 'Orb 3', moveType: 'hold', moveLabel: 'Hold charge',
-    desc: 'Amber swirl orb with a crystal. Hold on a shape, let go big.',
+    id: 'orb3', name: 'Swap-Bomber', voice: 440, trait: 'calm', moveType: 'swap', moveLabel: 'Swap + Plant + Pulse',
+    desc: 'Calm. Has seen the shapes before. Swap places and leave a bomb, plant bombs as you dash, pulse to push shapes back. Full aura turns Swap into Nuke.',
+    abilities: ['swap', 'plant', 'pulse'],
     pattern: 'swirl', feature: 'crystal', speed: 5.9, power: 1.35,
     colors: { base: 0xf59b1d, pattern: 0xfff1d4, accent: 0xffc94d, feature: 0x9fe8ff },
-    specials: ['Pulse']
   }
 ];
 
 const ARENA = { x: 15, zMin: -19, zMax: 13 };
+
+/* ============================================================
+   STORY DATA. All talk lives here so names and lines are easy
+   to rewrite. Speakers by power for now: orb1 Slash-Fire (brave),
+   orb2 Magnet (dry and funny), orb3 Swap-Bomber (calm). No names yet, kid (a bystander), keeper (mini
+   boss), warden (main boss). Names are placeholders.
+   ============================================================ */
+const STORY = {
+  speakers: {
+    kid:    { name: 'A student', color: '#d8c9a8', voice: 980 },
+    keeper: { name: 'The Keeper', color: '#b9a8e8', voice: 180 },
+    warden: { name: 'The Warden', color: '#e8a09a', voice: 130 }
+  },
+  beats: {
+    court: [
+      { who: 'orb2', text: 'The court. They even took the court. Rude.' },
+      { who: 'orb3', text: 'Fast ones here. The triangles zigzag. Watch your feet.' },
+      { who: 'orb1', text: 'Draw your slash wide. Cut them off. Go.' }
+    ],
+    classroom: [
+      { who: 'kid', text: 'You came back. Careful past the classrooms. The big cubes do not move for anyone.' },
+      { who: 'orb3', text: 'Thank you. Get to the gate. It is clear now.' },
+      { who: 'orb2', text: 'Cubes. Flyers. A full set. Lovely.' },
+      { who: 'orb1', text: 'Charged slash breaks more than shapes. Use the buildings if you must.' }
+    ],
+    keeper: [
+      { who: 'keeper', text: 'STOP. No round things past this point.' },
+      { who: 'orb2', text: 'Round things. That is us. He means us.' },
+      { who: 'orb1', text: 'We are going to the school. Move, or be moved.' },
+      { who: 'keeper', text: 'Then roll, little balls. Roll and break.' },
+      { who: 'orb3', text: 'He spins. Hit him between turns. Together now.' }
+    ],
+    finalStretch: [
+      { who: 'orb3', text: 'The doors are just ahead. They know we are coming.' },
+      { who: 'orb2', text: 'Good. I hate sneaking. My halo gives us away anyway.' },
+      { who: 'orb1', text: 'Last push. Clear the steps.' }
+    ],
+    warden: [
+      { who: 'warden', text: 'So. The gate, the court, my keeper. All yours now.' },
+      { who: 'orb1', text: 'And the school next. Let the students go home.' },
+      { who: 'warden', text: 'Home is where the angles are, little orb. This place is mine.' },
+      { who: 'orb2', text: 'He talks like a fridge magnet. Hit him.' },
+      { who: 'orb3', text: 'Stay calm. Watch the ring. Dash through it.' }
+    ],
+  },
+  /* Crossover levels: each orb has their own arc, and crossover
+     beats shift by the orb you picked, so a replay shows their
+     side. Level 1 is the first crossover: three arrivals, one gate. */
+  crossover: {
+    level1: {
+      openingByOrb: {
+        orb1: [
+          { who: 'kid', text: 'Help. The shapes came at lunch. They took the whole school.' },
+          { who: 'orb1', text: 'I heard from the court. This is my school. Nobody takes it while I can roll.' },
+          { who: 'orb2', text: 'You called us. Try not to break the gate this time.' },
+          { who: 'orb3', text: 'I came because the signs were old, and true. They are back.' },
+          { who: 'orb1', text: 'Fine. Slow where we must. Forward where we can. Gate first.' }
+        ],
+        orb2: [
+          { who: 'kid', text: 'Help. The shapes came at lunch. They took the whole school.' },
+          { who: 'orb2', text: 'I swore I was done with this place. Then I heard the bell. Old habits.' },
+          { who: 'orb1', text: 'You came back. Good. We need your magnets.' },
+          { who: 'orb3', text: 'You care more than you say. It is why your feet brought you here.' },
+          { who: 'orb2', text: 'Tell anyone and I will deny it. Gate first. Fire far, slash close.' }
+        ],
+        orb3: [
+          { who: 'kid', text: 'Help. The shapes came at lunch. They took the whole school.' },
+          { who: 'orb3', text: 'I know this pattern. I have seen their angles before. Long ago.' },
+          { who: 'orb1', text: 'Then tell us how to beat them. Fast.' },
+          { who: 'orb2', text: 'He will. In riddles. While we do the hitting.' },
+          { who: 'orb3', text: 'No riddles. Breathe. Clear the gate, and I will tell you what I can.' }
+        ]
+      },
+      clearByOrb: {
+        orb1: [
+          { who: 'warden', text: 'Enough. Enough. The school is yours. For now.' },
+          { who: 'kid', text: 'They are leaving. Look. They are all rolling to the park.' },
+          { who: 'orb1', text: 'We did it. And the gate is still standing. Mostly.' },
+          { who: 'orb3', text: 'Control looks good on you.' },
+          { who: 'orb2', text: 'Park next. Try to arrive before you charge.' }
+        ],
+        orb2: [
+          { who: 'warden', text: 'Enough. Enough. The school is yours. For now.' },
+          { who: 'kid', text: 'They are leaving. Look. They are all rolling to the park.' },
+          { who: 'orb2', text: 'The park. My park. Of course they would go there.' },
+          { who: 'orb1', text: 'You are staying for this one?' },
+          { who: 'orb2', text: 'I am staying. Do not make it a thing. Park next.' }
+        ],
+        orb3: [
+          { who: 'warden', text: 'Enough. Enough. The school is yours. For now.' },
+          { who: 'kid', text: 'They are leaving. Look. They are all rolling to the park.' },
+          { who: 'orb3', text: 'They flee the same way they fled before. Toward green places.' },
+          { who: 'orb1', text: 'Before? What are you not saying?' },
+          { who: 'orb3', text: 'Soon. Rest first. The park will need us whole.' }
+        ]
+      }
+    }
+  },
+  barks: {
+    zoneClear: [
+      { who: 'orb1', text: 'Clear. Keep moving.' },
+      { who: 'orb2', text: 'Done. Next problem, please.' },
+      { who: 'orb3', text: 'Good. Breathe. Forward.' }
+    ],
+    moreShapes: [
+      { who: 'orb2', text: 'More of them. Of course there are more.' },
+      { who: 'orb1', text: 'Hold the line. They break like the rest.' },
+      { who: 'orb3', text: 'Stay together. One at a time.' }
+    ],
+    bossHalf: [
+      { who: 'orb1', text: 'He is cracking. Keep hitting him.' },
+      { who: 'orb2', text: 'Halfway. He looks tired. Good.' },
+      { who: 'orb3', text: 'Almost there. Do not rush.' }
+    ],
+    hurt: [
+      { who: 'orb2', text: 'Ow. That one counts as rude.' },
+      { who: 'orb3', text: 'Shake it off. You are fine.' }
+    ]
+  }
+};
+
+/* ============================================================
+   LEVEL 1: SCHOOL GROUNDS. A journey north through zones.
+   Each zone: clear its shapes, the white gate line opens,
+   push forward into the next zone. About 5 minutes normal,
+   about 3 skilled. Enemy lists are [type, x, z].
+   ============================================================ */
+const LEVEL1 = {
+  name: 'School Grounds',
+  start: { x: 0, z: 11.6 },
+  zones: [
+    { id: 'gate', name: 'The Gate', objective: 'Clear the gate',
+      advanceObjective: 'Push to the court', zNorth: 6.5, zSouth: 13,
+      help: 'Tap Fire, then tap a shape. Bottom of the screen moves you.',
+      beat: 'opening',
+      waves: [
+        [['runner', -4, 8.6], ['runner', 4.5, 8.2], ['flyer', 0, 7.4]],
+        [['flyer', -5.5, 7.6], ['runner', 5.5, 8.8], ['runner', -1.5, 7.2]]
+      ] },
+    { id: 'court', name: 'The Court', objective: 'Clear the court',
+      advanceObjective: 'Push to the classrooms', zNorth: -1.5, zSouth: 6.5,
+      help: 'Pick Slash, then draw across shapes. Quick lines cut fast.',
+      beat: 'court',
+      waves: [
+        [['runner', -5, 3.4], ['runner', 5, 2.8], ['flyer', -2, 0.8], ['flyer', 3.5, 0.2]],
+        [['runner', -6.5, 1.6], ['runner', 6.5, 1.2], ['bulky', 0, -0.6], ['flyer', -3.5, -0.9]]
+      ] },
+    { id: 'classroom', name: 'Classroom Blocks', objective: 'Clear the classrooms',
+      advanceObjective: 'Push past the classrooms', zNorth: -8.5, zSouth: -1.5,
+      help: 'Slow long slash charges big. It breaks buildings too.',
+      beat: 'classroom',
+      waves: [
+        [['flyer', -6, -4.2], ['flyer', 6, -4.6], ['bulky', -3, -6.4], ['runner', 4, -6.8]],
+        [['runner', -7, -5.6], ['runner', 7, -6.2], ['flyer', 0, -7.6], ['bulky', 3.5, -7.9]]
+      ] },
+    { id: 'keeper', name: 'The Keeper', objective: 'Defeat the Keeper',
+      advanceObjective: 'Push to the school doors', zNorth: -13, zSouth: -8.5,
+      help: 'Watch the ring. Dash out before it lands.',
+      beat: 'keeper',
+      waves: [
+        [['mini', 0, -11.6], ['flyer', -6.5, -10.6], ['flyer', 6.5, -10.6]]
+      ] },
+    { id: 'final', name: 'School Steps', objective: 'Clear the steps',
+      advanceObjective: 'Face the Warden', zNorth: -16.2, zSouth: -13,
+      help: 'Almost there. Keep moving, keep cutting.',
+      beat: 'finalStretch',
+      waves: [
+        [['runner', -5, -14.6], ['runner', 5, -14.6], ['bulky', 0, -15.4], ['flyer', -3, -15.8]],
+        [['flyer', 4, -15.2], ['runner', -6.5, -15.6], ['bulky', 5.5, -15.9]]
+      ] },
+    { id: 'warden', name: 'The Warden', objective: 'Defeat the Warden',
+      advanceObjective: '', zNorth: -19, zSouth: -16.2,
+      help: 'Watch the ring. Dash through it.',
+      beat: 'warden',
+      waves: [
+        [['boss', 0, -17.9]]
+      ] }
+  ]
+};
+
+/* Level progress, saved on the device */
+const progress = Object.assign({ level1Cleared: false, bestTime: 0 },
+  JSON.parse(localStorage.getItem('ghostgame_progress') || '{}'));
+function saveProgress() {
+  localStorage.setItem('ghostgame_progress', JSON.stringify(progress));
+}
+
 
 /* ---------- Settings (persisted) ---------- */
 const settings = Object.assign({ sound: true, vocals: true },
@@ -413,7 +705,8 @@ const sfx = {
   special() { tone(440, 1320, 0.3, 'triangle', 0.12); },
   die() { tone(700, 90, 0.35, 'sine', 0.1); },
   clear() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, f, 0.22, 'triangle', 0.12), i * 110)); },
-  tap() { tone(660, 660, 0.06, 'sine', 0.05); }
+  tap() { tone(660, 660, 0.06, 'sine', 0.05); },
+  blip(freq) { if (!settings.vocals) return; tone(freq, freq * 1.18, 0.09, 'triangle', 0.07); }
 };
 
 /* ---------- Three.js setup: real 3D, dusk lighting, soft shadows ---------- */
@@ -1804,7 +2097,7 @@ function addDestructible(kind, x, z, ry) {
   scene.add(group);
   const d = {
     kind, spec, group, crack, hit, pos: group.position, ry: ry || 0,
-    hp: spec.hp, maxHp: spec.hp, dead: false, rubble: null, flash: 0,
+    hp: spec.hp, maxHp: spec.hp, dead: false, rubble: null, flash: 0, homeX: x, homeZ: z, magnetized: false,
     smokeT: Math.random() * 0.4,
     baseColors: group.userData.bodyMats.map(m => m.color.getHex())
   };
@@ -1841,7 +2134,8 @@ function resetDestructibles() {
     d.hp = d.maxHp; d.dead = false; d.flash = 0;
     d.group.visible = true;
     d.group.rotation.set(0, d.ry, 0);
-    d.group.position.y = 0;
+    d.group.position.set(d.homeX, 0, d.homeZ);
+    d.magnetized = false;
     d.group.scale.setScalar(1);
     d.crack.material.opacity = 0;
     d.group.userData.bodyMats.forEach((m, i) => {
@@ -2035,11 +2329,16 @@ function updateBystanders(dt) {
 
 /* ---------- Game state ---------- */
 const state = {
-  screen: 'home', // home, select, settings, game, pause, over, clear
-  time: 0, wave: 1, timer: 0, running: false,
+  screen: 'home', // home, levels, select, settings, game, pause, over, clear
+  time: 0, timer: 0, running: false,
+  level: { zone: 0, waveInZone: 0, phase: 'idle', shapesCleared: 0, barkIndex: 0 },
+  dialogue: null,
   playerHp: 100, playerMaxHp: 100,
-  specials: [{ cd: 0, max: 6 }],
+  specials: [{ cd: 0, max: 5 }],
   ability: 'fireball', fireCd: 0, slashCharge: 0,
+  aura: 0, auraCharging: false, auraIdleT: 0, auraTier: 0, auraFull: false,
+  magnet: { first: null, link: null, cd: 0, firstT: 0 },
+  bombs: [], swapCd: 0, plant: { queue: [], active: false, cd: 0, left: 4, target: null },
   shake: 0, hitStop: 0
 };
 const player = {
@@ -2057,7 +2356,9 @@ let slashWaves = [];
 
 const $ = id => document.getElementById(id);
 const els = {
-  home: $('home'), select: $('select'), settings: $('settings'), pause: $('pause'),
+  home: $('home'), levels: $('levels'), select: $('select'), settings: $('settings'), pause: $('pause'),
+  objective: $('objective'), bark: $('bark'), dialogue: $('dialogue'),
+  dDot: $('d-dot'), dName: $('d-name'), dText: $('d-text'),
   hud: $('hud'), banner: $('banner'), bannerTitle: $('banner-title'),
   bannerText: $('banner-text'), bannerMenu: $('banner-menu'),
   hpFill: $('hp-fill'), hpName: $('hp-name'), timer: $('timer'), wave: $('wave'),
@@ -2065,7 +2366,8 @@ const els = {
   bossFill: $('boss-fill'), joystick: $('joystick'), joystickNub: $('joystick-nub'),
   chargeRing: $('charge-ring'), hurtFlash: $('hurt-flash'),
   zoneHint: $('zone-hint'), moveLabel: $('move-label'), helpLine: $('help-line'),
-  abilityBtns: { fireball: $('ability-fire'), slash: $('ability-slash'), pulse: $('ability-pulse') },
+  abilityBtns: { fireball: $('ability-fire'), slash: $('ability-slash'), magnetize: $('ability-magnet'), swap: $('ability-swap'), plant: $('ability-plant'), pulse: $('ability-pulse'), aura: $('ability-aura') },
+  auraFill: $('aura-fill'), auraBallFill: $('aura-ball-fill'),
   abilityStatus: $('ability-status'), slashCharge: $('slash-charge'), slashChargeFill: $('slash-charge-fill')
 };
 
@@ -2077,6 +2379,53 @@ function setPlayerModel() {
   player.parts = built.parts;
   player.model.position.copy(player.pos);
   scene.add(player.model);
+}
+
+/* The two orbs you did not pick: companions for story moments */
+let companions = [];
+function setCompanions() {
+  companions.forEach(c => scene.remove(c.model));
+  companions = CHARACTERS.filter((c, i) => i !== selectedIndex).map(cfg => {
+    const built = buildOrb(cfg);
+    built.group.scale.setScalar(0.72);
+    built.group.visible = false;
+    scene.add(built.group);
+    return { cfg, model: built.group, parts: built.parts };
+  });
+}
+function updateCompanions() {
+  const show = !!state.dialogue && state.screen === 'game';
+  companions.forEach((c, i) => {
+    c.model.visible = show;
+    if (!show) return;
+    const side = i === 0 ? -1 : 1;
+    c.model.position.set(
+      player.pos.x + side * 1.55, 0,
+      player.pos.z + 0.55 + Math.sin(state.time * 2 + i * 2) * 0.08);
+    c.model.rotation.y = Math.PI + side * -0.25;
+    poseOrb(c.parts, 'idle', state.time + i * 1.3, 0, 0);
+  });
+}
+
+/* White gate line across the field. Opens when a zone is clear. */
+const gateBarrier = new THREE.Group();
+{
+  const veil = new THREE.Mesh(new THREE.PlaneGeometry(ARENA.x * 2, 2.6),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.10,
+      side: THREE.DoubleSide, depthWrite: false }));
+  veil.position.y = 1.3;
+  gateBarrier.add(veil);
+  const line = new THREE.Mesh(new THREE.BoxGeometry(ARENA.x * 2, 0.07, 0.07),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
+  line.position.y = 0.12;
+  gateBarrier.add(line);
+  const top = line.clone(); top.position.y = 2.55; gateBarrier.add(top);
+  gateBarrier.visible = false;
+  scene.add(gateBarrier);
+}
+function setBarrier(zone, open) {
+  gateBarrier.visible = !open && state.screen === 'game';
+  gateBarrier.position.set(0, 0, zone.zNorth);
 }
 
 /* Select screen preview orbs, one per character */
@@ -2099,37 +2448,156 @@ const ambientShapes = [];
   ambientShapes.push({ g: shape, seed: Math.random() * 10, baseY: y, baseX: x });
 });
 
-function spawnWave(wave) {
-  enemies.forEach(e => scene.remove(e.model));
-  enemies = [];
-  resetDestructibles();
-  const layout = [
-    ['flyer', -7.5, -4], ['flyer', 7, -6], ['flyer', -1, -11],
-    ['runner', -9, -9.5], ['runner', 9.5, -12.5], ['runner', -5, -15],
-    ['bulky', 6, -15],
-    ['mini', -8, -17],
-    ['boss', 2, -18]
-  ];
-  const hpScale = 1 + (wave - 1) * 0.25;
-  layout.forEach(([type, x, z], i) => {
+let enemySeq = 0;
+function spawnEnemies(list) {
+  list.forEach(([type, x, z]) => {
     const spec = MONSTER_TYPES[type];
     const model = buildMonster(type);
     model.position.set(x, spec.hover, z);
     scene.add(model);
     const e = {
-      id: i, type, spec, model, pos: model.position,
-      hp: Math.round(spec.hp * hpScale), maxHp: Math.round(spec.hp * hpScale),
+      id: enemySeq++, type, spec, model, pos: model.position,
+      hp: spec.hp, maxHp: spec.hp,
       vel: new THREE.Vector3(), flash: 0, hitCd: 0, dead: false, deathT: 0, barT: 99,
-      seed: Math.random() * 100, pulseCd: 3.5, home: new THREE.Vector3(x, model.position.y, z)
+      seed: Math.random() * 100, pulseCd: 3.5, barkedHalf: false,
+      home: new THREE.Vector3(x, model.position.y, z)
     };
     model.userData.hit.userData.enemy = e;
     enemies.push(e);
   });
   updateHud();
 }
+function clearEnemies() {
+  enemies.forEach(e => scene.remove(e.model));
+  enemies = [];
+}
+function currentZone() { return LEVEL1.zones[state.level.zone]; }
+function placeBystandersInZone(zone) {
+  const spots = [[-8, 0.3], [8.5, 0.55], [-5, 0.75], [6, 0.15], [-11, 0.5], [11.5, 0.35]];
+  bystanders.forEach((b, i) => {
+    const [x, t] = spots[i % spots.length];
+    const z = zone.zSouth + (zone.zNorth - zone.zSouth) * t;
+    b.pos.set(x + (i > 5 ? 2.5 : 0), 0, z);
+    b.target.copy(b.pos);
+    b.vel.set(0, 0, 0);
+  });
+}
+function enterZone(index, opts) {
+  opts = opts || {};
+  state.level.zone = index;
+  state.level.waveInZone = 0;
+  state.level.phase = 'fight';
+  clearEnemies();
+  const zone = currentZone();
+  spawnEnemies(zone.waves[0]);
+  placeBystandersInZone(zone);
+  setBarrier(zone, false);
+  els.helpLine.innerHTML = zoneHelp(zone); clearMagnet();
+  els.helpLine.style.opacity = '1';
+  setObjective(zone.objective);
+  if (zone.beat && !opts.skipBeat) startDialogue(beatLines(zone.beat));
+  updateHud();
+}
+function setObjective(text) {
+  els.objective.textContent = text;
+  els.objective.classList.toggle('hidden', !text || state.screen !== 'game');
+}
+let barkTimer = null;
+function showBark(line) {
+  if (!line) return;
+  const sp = speakerInfo(line.who);
+  els.bark.innerHTML = '<b style="color:' + sp.color + '">' + sp.name + ':</b> ' + line.text;
+  els.bark.classList.add('show');
+  sfx.blip(sp.voice);
+  clearTimeout(barkTimer);
+  barkTimer = setTimeout(() => els.bark.classList.remove('show'), 2600);
+}
+function nextBark(kind) {
+  const list = STORY.barks[kind];
+  if (!list || !list.length) return;
+  showBark(list[state.level.barkIndex++ % list.length]);
+}
+function speakerInfo(who) {
+  const cfg = CHARACTERS.find(c => c.id === who);
+  if (cfg) return { name: cfg.name, color: hexCss(cfg.colors.accent), voice: cfg.voice };
+  return STORY.speakers[who] || { name: who, color: '#f4f6ff', voice: 600 };
+}
+function beatLines(name) {
+  const cross = STORY.crossover.level1;
+  if (name === 'opening') return cross.openingByOrb[player.cfg.id] || cross.openingByOrb.orb1;
+  if (name === 'clear') return cross.clearByOrb[player.cfg.id] || cross.clearByOrb.orb1;
+  return STORY.beats[name];
+}
+function startDialogue(lines, onDone) {
+  if (!lines || !lines.length) { if (onDone) onDone(); return; }
+  state.dialogue = { lines, index: 0, onDone: onDone || null };
+  els.bark.classList.remove('show');
+  els.helpLine.style.opacity = '0';
+  els.dialogue.classList.remove('hidden');
+  renderDialogueLine();
+}
+function renderDialogueLine() {
+  const d = state.dialogue;
+  if (!d) return;
+  const line = d.lines[d.index];
+  const sp = speakerInfo(line.who);
+  els.dDot.style.background = sp.color;
+  els.dDot.style.color = sp.color;
+  els.dName.textContent = sp.name;
+  els.dName.style.color = sp.color;
+  els.dText.textContent = line.text;
+  ensureAudio();
+  sfx.blip(sp.voice);
+}
+function advanceDialogue() {
+  const d = state.dialogue;
+  if (!d) return;
+  d.index++;
+  if (d.index >= d.lines.length) endDialogue();
+  else renderDialogueLine();
+}
+function endDialogue() {
+  const d = state.dialogue;
+  state.dialogue = null;
+  els.dialogue.classList.add('hidden');
+  els.helpLine.style.opacity = '1';
+  if (d && d.onDone) d.onDone();
+  else setTimeout(checkZoneProgress, 300);
+}
+function onZoneCleared() {
+  const zone = currentZone();
+  if (state.level.zone >= LEVEL1.zones.length - 1) {
+    state.level.phase = 'clearing';
+    setBarrier(zone, true);
+    startDialogue(beatLines('clear'), onLevelClear);
+    return;
+  }
+  state.level.phase = 'advance';
+  setBarrier(zone, true);
+  state.playerHp = Math.min(state.playerMaxHp, state.playerHp + 22);
+  nextBark('zoneClear');
+  setObjective(zone.advanceObjective);
+  els.helpLine.innerHTML = 'Gate open. Push north.';
+  sfx.clear();
+  updateHud();
+}
+function checkZoneProgress() {
+  if (state.screen !== 'game' || state.dialogue) return;
+  if (state.level.phase !== 'fight') return;
+  if (enemies.some(e => !e.dead)) return;
+  const zone = currentZone();
+  if (state.level.waveInZone < zone.waves.length - 1) {
+    state.level.waveInZone++;
+    spawnEnemies(zone.waves[state.level.waveInZone]);
+    nextBark('moreShapes');
+    return;
+  }
+  onZoneCleared();
+}
 
-function resetPlayer() {
-  player.pos.set(0, 0, 9.5);
+function resetPlayer(x, z) {
+  player.pos.set(x === undefined ? LEVEL1.start.x : x, 0,
+    z === undefined ? LEVEL1.start.z : z);
   player.vel.set(0, 0, 0);
   player.facing = Math.PI;
   player.dashT = 0; player.dashCd = 0; player.attackT = 0; player.iframes = 0;
@@ -2202,9 +2670,14 @@ function damageEnemy(e, amount, opts) {
   burst(enemyCenter(e), opts.color || 0xe9ecf8, opts.big ? 14 : 6, opts.big ? 4.2 : 2.8, 0.1, 0.38);
   if (opts.knock) {
     const dir = e.pos.clone().sub(player.pos).setY(0).normalize();
+    e.pos.addScaledVector(dir, opts.knock * 0.1);
     e.vel.add(dir.multiplyScalar(opts.knock));
   }
   sfx.hit();
+  if (e.spec.boss && !e.barkedHalf && e.hp > 0 && e.hp <= e.maxHp / 2) {
+    e.barkedHalf = true;
+    nextBark('bossHalf');
+  }
   if (e.hp <= 0) killEnemy(e);
   updateHud();
 }
@@ -2233,12 +2706,13 @@ function killEnemy(e) {
   burst(enemyCenter(e), 0xdfe4f5, 10, 3.6, 0.11, 0.45);
   ringFx(e.pos, 0xe9ecf8, 1.7, 0.4);
   if (e.spec.boss) state.shake = Math.max(state.shake, 0.35);
-  const left = enemies.filter(x => !x.dead).length;
-  if (left === 0) setTimeout(onWaveClear, 650);
+  state.level.shapesCleared++;
+  setTimeout(checkZoneProgress, 650);
 }
 function hurtPlayer(amount, fromPos) {
-  if (player.iframes > 0 || state.screen !== 'game') return;
+  if (player.iframes > 0 || state.screen !== 'game' || state.dialogue) return;
   state.playerHp -= amount;
+  state.aura = Math.max(0, state.aura - 18);
   player.iframes = 0.8;
   state.shake = Math.max(state.shake, 0.22);
   els.hurtFlash.style.opacity = '1';
@@ -2295,24 +2769,27 @@ function doChargeBlast(e, charge01) {
 }
 function doSpecial(index) {
   const s = state.specials[0];
-  if (s.cd > 0 || state.screen !== 'game') return;
+  if (s.cd > 0 || state.screen !== 'game' || state.dialogue || state.auraCharging) return;
   s.cd = s.max;
   player.attackT = 1;
   sfx.special();
-  ringFx(player.pos, 0xf2f4ff, 5.6, 0.55);
-  burst(player.pos.clone().add(new THREE.Vector3(0, 0.8, 0)), 0xe9ecf8, 16, 4.6, 0.1, 0.45);
-  state.shake = Math.max(state.shake, 0.18);
+  const mult = auraMult(), radius = 5.2 + state.aura * 0.035;
+  const colour = player.cfg.colors.accent;
+  ringFx(player.pos, colour, radius, 0.55);
+  burst(player.pos.clone().add(new THREE.Vector3(0, 0.8, 0)), colour, 18, 4.8, 0.1, 0.45);
+  state.shake = Math.max(state.shake, 0.14 + state.aura * 0.002);
   scatterBystanders(player.pos, 8);
   enemies.forEach(e => {
-    if (!e.dead && e.pos.distanceTo(player.pos) < 5.6) {
-      damageEnemy(e, 26 * player.cfg.power, { knock: 7, big: true });
+    if (!e.dead && e.pos.distanceTo(player.pos) < radius) {
+      damageEnemy(e, 16 * player.cfg.power * mult, { knock: 9 + state.aura * 0.08, big: true, color: colour });
     }
   });
   destructibles.forEach(d => {
-    if (!d.dead && d.pos.distanceTo(player.pos) < 5.6 + d.spec.radius) {
-      damageDestructible(d, 30, { big: true });
+    if (!d.dead && d.pos.distanceTo(player.pos) < radius + d.spec.radius) {
+      damageDestructible(d, 18 * mult, { big: true });
     }
   });
+  consumeAura(16);
   updateAbilityButtons();
 }
 
@@ -2323,6 +2800,7 @@ function doSpecial(index) {
    into a destructive wave that breaks buildings. More abilities
    come later; the play style comes first. */
 function armAbility(name) {
+  if (!player.cfg.abilities.includes(name)) return;
   state.ability = name;
   updateAbilityButtons();
 }
@@ -2408,8 +2886,8 @@ function fireExplosion(pos, big) {
   impactLight.intensity = big ? 55 : 34;
   scatterBystanders(pos, 5.5);
 }
-function fireFireball(info) {
-  if (state.fireCd > 0 || state.screen !== 'game') return false;
+function fireFireball(info, blast) {
+  if (state.fireCd > 0 || state.screen !== 'game' || state.dialogue || state.auraCharging) return false;
   state.fireCd = 0.16;
   sfx.shoot();
   const start = player.pos.clone().add(new THREE.Vector3(0, 0.9, 0));
@@ -2428,12 +2906,13 @@ function fireFireball(info) {
   const targetPos = info.pos.clone();
   projectiles.push({
     m, kind: 'fireball', targetInfo: info, fixedTarget: targetPos,
-    damage: 17 * player.cfg.power, speed: 23, big: false, splash: 1.25,
+    damage: (blast ? 30 : 17) * player.cfg.power * auraMult(), speed: 23, big: !!blast || state.aura > 66, splash: (blast ? 1.9 : 1.25) + state.aura * 0.012,
     life: 2.2, color: 0xff8a35
   });
   player.attackT = 1;
   faceToward(targetPos);
   burst(start, 0xffa64d, 4, 1.4, 0.09, 0.26);
+  consumeAura(blast ? 16 : 12);
   return true;
 }
 function distToSegmentXZ(p, a, b) {
@@ -2515,7 +2994,7 @@ function applySlashStroke(points, charge, excludeIds) {
   if (points.length < 2) return { enemiesHit: 0, propsHit: 0 };
   sfx.slash();
   player.attackT = 1;
-  slashWaveFx(points, charge);
+  slashWaveFx(points, Math.min(1, charge + state.aura * 0.002));
   const width = 0.75 + charge * 1.7;
   let enemiesHit = 0, propsHit = 0;
   enemies.forEach(e => {
@@ -2526,7 +3005,7 @@ function applySlashStroke(points, charge, excludeIds) {
     if (d < e.spec.radius + width) {
       enemiesHit++;
       slashFx(e, -0.7);
-      damageEnemy(e, (charge < 0.05 ? 22 : 55 + 155 * charge) * player.cfg.power,
+      damageEnemy(e, (charge < 0.05 ? 22 : 55 + 155 * charge) * player.cfg.power * auraMult(),
         { knock: 2.4 + charge * 6, big: charge > 0.45, color: 0xf2f4ff });
     }
   });
@@ -2537,7 +3016,7 @@ function applySlashStroke(points, charge, excludeIds) {
     for (let i = 1; i < points.length; i++) dist = Math.min(dist, distToSegmentXZ(d.pos, points[i - 1], points[i]));
     if (dist < d.spec.radius + width) {
       propsHit++;
-      damageDestructible(d, charge < 0.05 ? 20 : 75 + 205 * charge,
+      damageDestructible(d, (charge < 0.05 ? 20 : 75 + 205 * charge) * auraMult(),
         { big: charge > 0.45, at: d.pos.clone().add(new THREE.Vector3(0, d.spec.height * 0.55, 0)) });
     }
   });
@@ -2545,6 +3024,7 @@ function applySlashStroke(points, charge, excludeIds) {
     state.shake = Math.max(state.shake, 0.18 + charge * 0.4);
     sfx.boom();
   }
+  if (enemiesHit || propsHit) consumeAura(charge > 0.05 ? 22 : 8);
   const mid = points[Math.floor(points.length / 2)];
   scatterBystanders(mid, 6 + charge * 7);
   return { enemiesHit, propsHit };
@@ -2564,7 +3044,7 @@ function quickSlashSegment(a, b, hitIds, sa, sb) {
         (sa && distToSegment2D(sp.x, sp.y, sa, sb) < 66)) {
       hitIds.add('e' + e.id);
       slashFx(e, -0.7);
-      damageEnemy(e, 22 * player.cfg.power, { knock: 2.4, color: 0xf2f4ff });
+      damageEnemy(e, 22 * player.cfg.power * auraMult(), { knock: 2.4, color: 0xf2f4ff });
       sfx.slash();
       player.attackT = 1;
     }
@@ -2576,11 +3056,602 @@ function quickSlashSegment(a, b, hitIds, sa, sb) {
     if (distToSegmentXZ(d.pos, a, b) < d.spec.radius + 0.7 ||
         (sa && distToSegment2D(sp.x, sp.y, sa, sb) < 52 + d.spec.radius * 15)) {
       hitIds.add(key);
-      damageDestructible(d, 20, { at: d.pos.clone().add(new THREE.Vector3(0, d.spec.height * 0.55, 0)) });
+      damageDestructible(d, 20 * auraMult(), { at: d.pos.clone().add(new THREE.Vector3(0, d.spec.height * 0.55, 0)) });
       sfx.slash();
       player.attackT = 1;
     }
   });
+}
+
+
+/* ============================================================
+   AURA ENERGY: hold the energy ball to charge. Aura flames in
+   the orb colour, attacks hit harder and spend aura, so the
+   rhythm is charge, unleash, charge. No numbers on screen.
+   ============================================================ */
+function auraMult() { return 1 + 1.5 * (state.aura / 100); }
+function consumeAura(amount) {
+  if (state.aura <= 0) return;
+  state.aura = Math.max(0, state.aura - amount);
+  state.auraIdleT = 0;
+  if (state.aura < 95) state.auraFull = false;
+  state.auraTier = state.aura >= 100 ? 3 : state.aura >= 66 ? 2 : state.aura >= 33 ? 1 : 0;
+  updateAbilityButtons();
+}
+function startAuraCharge() {
+  if (state.screen !== 'game' || state.dialogue) return;
+  state.auraCharging = true;
+  updateAbilityButtons();
+}
+function stopAuraCharge() {
+  state.auraCharging = false;
+  updateAbilityButtons();
+}
+/* Aura visual: a ring of rising flame cones in the orb colour,
+   a ground ring, and a soft light. Capped and clean. */
+const auraGroup = new THREE.Group();
+const auraFlames = [];
+for (let i = 0; i < 14; i++) {
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.23, 1, 7),
+    new THREE.MeshBasicMaterial({ color: 0x54e0ff, transparent: true, opacity: 0.5,
+      blending: THREE.AdditiveBlending, depthWrite: false }));
+  const a = i / 14 * Math.PI * 2;
+  flame.position.set(Math.cos(a) * 0.62, 0.5, Math.sin(a) * 0.62);
+  auraGroup.add(flame);
+  auraFlames.push({ flame, a, seed: Math.random() * 10 });
+}
+const auraRing = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 44),
+  new THREE.MeshBasicMaterial({ color: 0x54e0ff, transparent: true, opacity: 0.6,
+    side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+auraRing.rotation.x = -Math.PI / 2;
+auraRing.position.y = 0.09;
+auraGroup.add(auraRing);
+const auraLight = new THREE.PointLight(0x54e0ff, 0, 8, 1.8);
+auraLight.position.y = 1.1;
+auraGroup.add(auraLight);
+auraGroup.visible = false;
+scene.add(auraGroup);
+let auraParticleT = 0, auraSoundT = 0;
+function updateAura(dt) {
+  if (state.auraCharging && state.screen === 'game' && !state.dialogue) {
+    state.aura = Math.min(100, state.aura + 42 * dt);
+    state.auraIdleT = 0;
+    const tier = state.aura >= 100 ? 3 : state.aura >= 66 ? 2 : state.aura >= 33 ? 1 : 0;
+    if (tier > state.auraTier) {
+      state.auraTier = tier;
+      ringFx(player.pos, player.cfg.colors.accent, 1.6 + tier * 0.7, 0.45);
+      burst(player.pos.clone().add(new THREE.Vector3(0, 0.9, 0)),
+        player.cfg.colors.accent, 10 + tier * 5, 3, 0.1, 0.45);
+      if (tier === 3 && !state.auraFull) {
+        state.auraFull = true;
+        state.shake = Math.max(state.shake, 0.22);
+        ringFx(player.pos, 0xffffff, 3.2, 0.55);
+      }
+    }
+    auraSoundT -= dt;
+    if (auraSoundT <= 0) {
+      auraSoundT = 0.22;
+      tone(180 + state.aura * 6, 260 + state.aura * 8, 0.2, 'sine', 0.035 + state.aura * 0.0005);
+    }
+    if (state.aura > 66) state.shake = Math.max(state.shake, 0.03 + state.aura * 0.0006);
+  } else {
+    state.auraIdleT += dt;
+    if (state.aura >= 100 && !state.auraFull) { state.auraFull = true; state.auraIdleT = 0; updateAbilityButtons(); }
+    if (state.aura > 0 && state.auraIdleT > (state.aura >= 99 ? 5 : 1.1)) {
+      state.aura = Math.max(0, state.aura - 3.5 * dt);
+      if (state.aura < 95) state.auraFull = false;
+      state.auraTier = state.aura >= 66 ? 2 : state.aura >= 33 ? 1 : 0;
+    }
+  }
+  const show = state.screen === 'game' && (state.auraCharging || state.aura > 4);
+  auraGroup.visible = show;
+  if (show) {
+    const colour = player.cfg.colors.accent;
+    const strength = 0.25 + state.aura / 100;
+    auraGroup.position.copy(player.pos);
+    auraFlames.forEach(({ flame, a, seed }) => {
+      const flicker = 0.75 + Math.sin(state.time * 13 + seed * 7) * 0.25;
+      const h = (1.05 + state.aura * 0.03) * flicker * (state.auraCharging ? 1.25 : 0.8);
+      flame.scale.set(1, h, 1);
+      flame.position.y = h * 0.42;
+      flame.position.x = Math.cos(a + state.time * 1.6) * (0.55 + state.aura * 0.002);
+      flame.position.z = Math.sin(a + state.time * 1.6) * (0.55 + state.aura * 0.002);
+      flame.material.color.setHex(colour);
+      flame.material.opacity = 0.34 + strength * 0.45;
+    });
+    const ringScale = 1.05 + state.aura * 0.012 + Math.sin(state.time * 5) * 0.08;
+    auraRing.scale.setScalar(ringScale);
+    auraRing.material.color.setHex(colour);
+    auraRing.material.opacity = 0.3 + strength * 0.4;
+    auraLight.color.setHex(colour);
+    auraLight.intensity = state.aura * 0.55;
+    auraParticleT -= dt;
+    if (auraParticleT <= 0 && particles.length < 210) {
+      auraParticleT = state.auraCharging ? 0.045 : 0.12;
+      const a = Math.random() * Math.PI * 2;
+      emberFx(player.pos.clone().add(new THREE.Vector3(
+          Math.cos(a) * 0.55, 0.25, Math.sin(a) * 0.55)),
+        new THREE.Vector3(0, 1.6 + state.aura * 0.03, 0),
+        0.05 + Math.random() * 0.05, 0.55, colour);
+    }
+  } else {
+    auraLight.intensity = 0;
+  }
+  if (state.aura >= 99 || Math.floor(state.time * 12) !== Math.floor((state.time - dt) * 12)) {
+    updateAbilityButtons();
+  }
+}
+
+/* ============================================================
+   MAGNETIZE (Orb 2): touch two things. First glows red, second
+   blue, sparks on their tops, a thin lightning link pulls them
+   together. Farther apart means a harder smash. Props fly too.
+   Heavy buildings anchor. Bosses drag slow and take less.
+   ============================================================ */
+const MAGNET_RED = 0xff3344, MAGNET_BLUE = 0x3388ff;
+function magnetHint() {
+  if (state.magnet.link) return 'Pulling';
+  if (state.magnet.first) return 'Tap second point';
+  return 'Tap first point';
+}
+function magnetMass(ent) {
+  if (ent.kind === 'point') return 999;
+  if (ent.kind === 'enemy') {
+    return { flyer: 0.8, runner: 1, bulky: 3, mini: 6, boss: 10 }[ent.ref.type] || 1;
+  }
+  const heavy = ['classroom', 'shed', 'tree', 'lamp', 'fence'];
+  if (heavy.includes(ent.ref.kind)) return 999;
+  return { cone: 0.7, trash: 1, bench: 1.8, planter: 2, crate: 2.4, bikerack: 3 }[ent.ref.kind] || 2;
+}
+function magnetRadius(ent) {
+  if (ent.kind === 'enemy') return ent.ref.spec.radius;
+  if (ent.kind === 'prop') return Math.min(1.6, ent.ref.spec.radius);
+  return 0.35;
+}
+function magnetPos(ent) {
+  if (ent.kind === 'point') return ent.pos.clone();
+  return ent.ref.pos.clone();
+}
+function magnetTop(ent) {
+  const p = magnetPos(ent);
+  if (ent.kind === 'enemy') p.y = ent.ref.pos.y + ent.ref.spec.barY * ent.ref.spec.scale + 0.25;
+  else if (ent.kind === 'prop') p.y = ent.ref.spec.height + 0.3;
+  else p.y = 0.9;
+  return p;
+}
+function magnetAlive(ent) {
+  return ent && (ent.kind === 'point' || !ent.ref.dead);
+}
+function makeMagnetMark(colour) {
+  const g = new THREE.Group();
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.06, 8, 28),
+    new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.95,
+      blending: THREE.AdditiveBlending, depthWrite: false }));
+  ring.rotation.x = Math.PI / 2;
+  g.add(ring);
+  g.add(glowSprite(colour, 2.3, 0.85));
+  scene.add(g);
+  return g;
+}
+function clearMagnet() {
+  const m = state.magnet;
+  [m.first, m.link && m.link.a, m.link && m.link.b].forEach(ent => {
+    if (!ent) return;
+    if (ent.mark) scene.remove(ent.mark);
+    if (ent.kind !== 'point') ent.ref.magnetized = false;
+  });
+  if (m.link && m.link.arc) scene.remove(m.link.arc);
+  if (m.link && m.link.arc2) scene.remove(m.link.arc2);
+  state.magnet = { first: null, link: null, cd: m.cd || 0, firstT: 0 };
+}
+function magnetTap(x, y) {
+  const m = state.magnet;
+  if (m.cd > 0 || m.link || state.screen !== 'game' || state.dialogue) return false;
+  const info = targetAtScreen(x, y);
+  let ent;
+  if (info && info.kind === 'enemy') ent = { kind: 'enemy', ref: info.enemy };
+  else if (info && info.kind === 'prop') ent = { kind: 'prop', ref: info.prop };
+  else ent = { kind: 'point', pos: groundPointAtScreen(x, y).setY(0) };
+  if (!m.first) {
+    ent.mark = makeMagnetMark(MAGNET_RED);
+    ent.mark.position.copy(magnetTop(ent));
+    m.first = ent;
+    m.firstT = 6;
+    sfx.blip(720);
+    burst(magnetTop(ent), MAGNET_RED, 6, 1.8, 0.07, 0.3);
+    updateAbilityButtons();
+    return true;
+  }
+  if (ent.kind !== 'point' && m.first.kind === ent.kind && m.first.ref === ent.ref) {
+    ent = { kind: 'point', pos: groundPointAtScreen(x, y).setY(0) };
+  }
+  ent.mark = makeMagnetMark(MAGNET_BLUE);
+  ent.mark.position.copy(magnetTop(ent));
+  const a = m.first, b = ent;
+  const startDist = magnetPos(a).distanceTo(magnetPos(b));
+  const arcGeo = new THREE.BufferGeometry().setFromPoints(
+    Array.from({ length: 13 }, () => new THREE.Vector3()));
+  const arc = new THREE.Line(arcGeo, new THREE.LineBasicMaterial({
+    color: 0xdff2ff, transparent: true, opacity: 0.95,
+    blending: THREE.AdditiveBlending, depthWrite: false }));
+  const arc2 = new THREE.Line(arcGeo.clone(), new THREE.LineBasicMaterial({
+    color: 0x77bbff, transparent: true, opacity: 0.4,
+    blending: THREE.AdditiveBlending, depthWrite: false }));
+  scene.add(arc); scene.add(arc2);
+  [a, b].forEach(e2 => { if (e2.kind !== 'point') e2.ref.magnetized = true; });
+  m.link = { a, b, startDist, t: 0, speed: 2.2, arc, arc2,
+    mult: auraMult(), sparkT: 0 };
+  m.first = null;
+  player.attackT = 1;
+  sfx.special();
+  consumeAura(18);
+  updateAbilityButtons();
+  return true;
+}
+function magnetImpact(link) {
+  const { a, b, startDist, mult } = link;
+  const pa = magnetPos(a), pb = magnetPos(b);
+  const mid = pa.clone().add(pb).multiplyScalar(0.5);
+  mid.y = Math.max(pa.y, pb.y) + 0.8;
+  const force = Math.min(120, 16 + startDist * 7.5) * mult;
+  [a, b].forEach((ent, i) => {
+    if (!magnetAlive(ent) || ent.kind === 'point') return;
+    const other = i === 0 ? pb : pa;
+    const away = magnetPos(ent).sub(other).setY(0);
+    if (away.lengthSq() < 0.01) away.set(i === 0 ? -1 : 1, 0, 0);
+    away.normalize();
+    if (ent.kind === 'enemy') {
+      const reduced = ent.ref.spec.boss ? 0.45 : 1;
+      damageEnemy(ent.ref, force * reduced, { knock: 3 + startDist * 0.35, big: force > 55, color: 0xdff2ff });
+      ent.ref.vel.add(away.multiplyScalar(3 + startDist * 0.3));
+    } else {
+      damageDestructible(ent.ref, force, { big: force > 55,
+        at: magnetTop(ent).add(new THREE.Vector3(0, -0.4, 0)) });
+    }
+  });
+  burst(mid, 0xffffff, 14, 4.2, 0.1, 0.45);
+  burst(mid, MAGNET_RED, 7, 3.2, 0.09, 0.4);
+  burst(mid, MAGNET_BLUE, 7, 3.2, 0.09, 0.4);
+  ringFx(mid, 0xdff2ff, 1.6 + startDist * 0.16, 0.45);
+  state.shake = Math.max(state.shake, Math.min(0.5, 0.12 + startDist * 0.03));
+  sfx.boom();
+  scatterBystanders(mid, 7);
+  state.magnet.cd = 0.7;
+  clearMagnet();
+  state.magnet.cd = 0.7;
+  updateAbilityButtons();
+}
+function updateMagnet(dt) {
+  const m = state.magnet;
+  m.cd = Math.max(0, m.cd - dt);
+  if (m.first) {
+    if (!magnetAlive(m.first)) { clearMagnet(); updateAbilityButtons(); return; }
+    m.firstT -= dt;
+    m.first.mark.position.copy(magnetTop(m.first));
+    m.first.mark.rotation.y += dt * 4;
+    if (Math.random() < dt * 14) {
+      emberFx(magnetTop(m.first), new THREE.Vector3(
+        (Math.random() - 0.5) * 1.6, 1 + Math.random(), (Math.random() - 0.5) * 1.6),
+        0.045, 0.3, MAGNET_RED);
+    }
+    if (m.firstT <= 0) { clearMagnet(); updateAbilityButtons(); }
+    return;
+  }
+  const link = m.link;
+  if (!link) return;
+  if (!magnetAlive(link.a) || !magnetAlive(link.b)) {
+    state.magnet.cd = 0.4;
+    clearMagnet();
+    state.magnet.cd = 0.4;
+    updateAbilityButtons();
+    return;
+  }
+  link.t += dt;
+  const pa = magnetPos(link.a), pb = magnetPos(link.b);
+  const dist = pa.distanceTo(pb);
+  const dir = pb.clone().sub(pa).setY(0);
+  if (dir.lengthSq() > 0.0001) dir.normalize();
+  link.speed = Math.min(17, link.speed + dt * (7 + link.startDist * 0.9) * link.mult);
+  const ma = magnetMass(link.a), mb = magnetMass(link.b);
+  const totalInv = (ma >= 999 ? 0 : 1 / ma) + (mb >= 999 ? 0 : 1 / mb);
+  const move = (ent, sign) => {
+    const mass = magnetMass(ent);
+    if (mass >= 999 || ent.kind === 'point' || totalInv <= 0) return;
+    const share = (1 / mass) / totalInv;
+    const step = dir.clone().multiplyScalar(sign * link.speed * share * dt);
+    ent.ref.pos.add(step);
+    ent.ref.pos.x = THREE.MathUtils.clamp(ent.ref.pos.x, -ARENA.x, ARENA.x);
+    ent.ref.pos.z = THREE.MathUtils.clamp(ent.ref.pos.z, ARENA.zMin, ARENA.zMax);
+    if (ent.kind === 'prop') {
+      ent.ref.group.rotation.x += dt * link.speed * 0.16 * sign;
+      ent.ref.group.rotation.z += dt * link.speed * 0.11;
+      ent.ref.group.position.y = Math.min(0.7, link.t * 0.8);
+    }
+  };
+  move(link.a, 1);
+  move(link.b, -1);
+  [link.a, link.b].forEach(ent => {
+    if (ent.mark) {
+      ent.mark.position.copy(magnetTop(ent));
+      ent.mark.rotation.y += dt * 6;
+    }
+  });
+  /* thin jagged lightning between the marks */
+  const topA = magnetTop(link.a), topB = magnetTop(link.b);
+  [link.arc, link.arc2].forEach((arc, ai) => {
+    const pos = arc.geometry.attributes.position;
+    for (let i = 0; i < 13; i++) {
+      const u = i / 12;
+      const p = topA.clone().lerp(topB, u);
+      if (i > 0 && i < 12) {
+        p.x += (Math.random() - 0.5) * 0.34;
+        p.y += (Math.random() - 0.5) * 0.3 + Math.sin(u * Math.PI) * 0.25;
+        p.z += (Math.random() - 0.5) * 0.34;
+      }
+      pos.setXYZ(i, p.x, p.y, p.z);
+    }
+    pos.needsUpdate = true;
+    arc.material.opacity = ai === 0 ? 0.95 : 0.4;
+  });
+  link.sparkT -= dt;
+  if (link.sparkT <= 0) {
+    link.sparkT = 0.05;
+    emberFx(topA, new THREE.Vector3((Math.random() - 0.5) * 2, 1.2, (Math.random() - 0.5) * 2), 0.05, 0.3, MAGNET_RED);
+    emberFx(topB, new THREE.Vector3((Math.random() - 0.5) * 2, 1.2, (Math.random() - 0.5) * 2), 0.05, 0.3, MAGNET_BLUE);
+  }
+  const touchDist = magnetRadius(link.a) + magnetRadius(link.b) + 0.3;
+  if (dist <= touchDist || link.t > 3.2) magnetImpact(link);
+}
+function zoneHelp(zone) {
+  const id = player.cfg.id;
+  if (zone.id === 'gate') {
+    if (id === 'orb2') return 'Magnetize: tap a shape, it glows red. Tap another, it glows blue. They smash together.';
+    if (id === 'orb3') return 'Swap: tap a shape, trade places, it gets a bomb. Plant: tap points to dash and leave bombs. Full aura makes Swap a Nuke.';
+    return 'Tap Fire, then tap a shape. Pick Slash and draw to cut. Hold Aura to charge power.';
+  }
+  if (zone.id === 'court' && id === 'orb2') {
+    return 'Farther apart means a harder magnet smash. Props work too.';
+  }
+  if (zone.id === 'classroom' && id === 'orb2') {
+    return 'Magnetize a shape into a building. Buildings anchor, shapes smash.';
+  }
+  if (id === 'orb2' && (zone.id === 'keeper' || zone.id === 'warden')) {
+    return 'Bosses are heavy. Magnetize them into props and walls.';
+  }
+  return zone.help;
+}
+
+
+/* ============================================================
+   SWAP-BOMBER (Orb 3, amber): swap places and leave a bomb,
+   plant bombs while dashing point to point, and at full aura
+   Swap becomes Nuke. Fixed damage values, aura scales radius
+   and damage inside caps. Bosses resist being swapped: the orb
+   blinks to their side and the bomb stays where the orb was,
+   and boss bomb damage is reduced. Fair, still strong.
+   ============================================================ */
+const BOMB_AMBER = 0xffc94d;
+function bombMult() { return 1 + 0.8 * (state.aura / 100); }
+function plantHint() {
+  if (state.plant.cd > 0) return 'Plant cooling';
+  if (state.plant.active) return 'Planting';
+  return 'Tap points ' + state.plant.left + ' left';
+}
+function makeBomb(pos, opts) {
+  opts = opts || {};
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.SphereGeometry(opts.big ? 0.62 : 0.34, 18, 14),
+    new THREE.MeshStandardMaterial({ color: 0x23263a, roughness: 0.55, metalness: 0.25 }));
+  body.position.y = opts.big ? 0.62 : 0.36;
+  body.castShadow = true;
+  g.add(body);
+  const light = new THREE.Mesh(new THREE.SphereGeometry(opts.big ? 0.16 : 0.1, 10, 8),
+    new THREE.MeshBasicMaterial({ color: BOMB_AMBER }));
+  light.position.set(0, (opts.big ? 1.18 : 0.68), 0.18);
+  g.add(light);
+  const halo = glowSprite(BOMB_AMBER, opts.big ? 2.6 : 1.35, 0.7);
+  halo.position.copy(light.position);
+  g.add(halo);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 36),
+    new THREE.MeshBasicMaterial({ color: BOMB_AMBER, transparent: true, opacity: 0.32,
+      side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.08;
+  ring.scale.setScalar(opts.radius || 3);
+  g.add(ring);
+  g.position.copy(pos).setY(0);
+  scene.add(g);
+  const bomb = {
+    group: g, light, halo, ring, pos: g.position,
+    t: opts.timer || 1.5, maxT: opts.timer || 1.5,
+    damage: opts.damage || 55, radius: opts.radius || 3,
+    kind: opts.kind || 'plant', attached: opts.attached || null,
+    beepT: 0, big: !!opts.big
+  };
+  state.bombs.push(bomb);
+  return bomb;
+}
+function clearBombs() {
+  state.bombs.forEach(b => scene.remove(b.group));
+  state.bombs = [];
+  state.plant = { queue: [], active: false, cd: 0, left: 4, target: null };
+  state.swapCd = 0;
+}
+function explodeBomb(bomb) {
+  const pos = bomb.pos.clone().add(new THREE.Vector3(0, 0.7, 0));
+  fireExplosion(pos, bomb.big);
+  burst(pos, BOMB_AMBER, bomb.big ? 30 : 16, bomb.big ? 7 : 4.6, 0.13, 0.6);
+  burst(pos, 0xffffff, bomb.big ? 16 : 8, 3.6, 0.1, 0.4);
+  ringFx(bomb.pos, BOMB_AMBER, bomb.radius, bomb.big ? 0.8 : 0.5);
+  state.shake = Math.max(state.shake, bomb.big ? 0.65 : 0.28);
+  sfx.boom();
+  scatterBystanders(bomb.pos, bomb.radius + 3);
+  enemies.forEach(e => {
+    if (!e.dead && e.pos.distanceTo(bomb.pos) < bomb.radius + e.spec.radius) {
+      const dmg = bomb.damage * (e.spec.boss ? 0.45 : 1);
+      damageEnemy(e, dmg, { knock: 5, big: true, color: BOMB_AMBER });
+    }
+  });
+  destructibles.forEach(d => {
+    if (!d.dead && d.pos.distanceTo(bomb.pos) < bomb.radius + d.spec.radius) {
+      damageDestructible(d, bomb.damage * 0.9, { big: true,
+        at: d.pos.clone().add(new THREE.Vector3(0, d.spec.height * 0.5, 0)) });
+    }
+  });
+  if (player.pos.distanceTo(bomb.pos) < bomb.radius * 0.72) {
+    hurtPlayer(bomb.big ? 22 : 14, bomb.pos);
+  }
+  scene.remove(bomb.group);
+}
+function blinkStreak(a, b) {
+  const mid = a.clone().add(b).multiplyScalar(0.5).setY(0.9);
+  const len = a.distanceTo(b);
+  const streak = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, len, 8),
+    new THREE.MeshBasicMaterial({ color: BOMB_AMBER, transparent: true, opacity: 0.85,
+      blending: THREE.AdditiveBlending, depthWrite: false }));
+  streak.position.copy(mid);
+  streak.rotation.z = Math.PI / 2;
+  streak.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x);
+  scene.add(streak);
+  trails.push({ m: streak, t: 0 });
+  burst(a.clone().setY(0.9), BOMB_AMBER, 8, 2.4, 0.09, 0.35);
+  burst(b.clone().setY(0.9), 0xffffff, 8, 2.4, 0.09, 0.35);
+}
+function swapTap(x, y) {
+  if (state.swapCd > 0 || state.screen !== 'game' || state.dialogue || state.auraCharging) return false;
+  if (state.aura >= 100) return triggerNuke();
+  const info = targetAtScreen(x, y);
+  if (!info || info.kind !== 'enemy' || info.enemy.dead) return false;
+  const e = info.enemy;
+  const oldPlayer = player.pos.clone();
+  const oldEnemy = e.pos.clone();
+  blinkStreak(oldPlayer, oldEnemy);
+  if (e.spec.boss) {
+    /* Boss resists: orb blinks to the boss side, bomb stays behind */
+    const dir = oldPlayer.clone().sub(oldEnemy).setY(0).normalize();
+    player.pos.copy(oldEnemy).addScaledVector(dir, e.spec.radius + 1.7).setY(0);
+    makeBomb(oldPlayer, { timer: 1.0, kind: 'swap', attached: null,
+      damage: 85 * bombMult(), radius: 3.1 + state.aura * 0.01 });
+  } else {
+    player.pos.set(oldEnemy.x, 0, oldEnemy.z);
+    e.pos.set(oldPlayer.x, e.spec.hover, oldPlayer.z);
+    e.home.copy(e.pos);
+    e.vel.set(0, 0, 0);
+    makeBomb(e.pos.clone(), { timer: 1.0, kind: 'swap', attached: e,
+      damage: 85 * bombMult(), radius: 3.1 + state.aura * 0.01 });
+  }
+  player.vel.set(0, 0, 0);
+  player.attackT = 1;
+  player.iframes = Math.max(player.iframes, 0.5);
+  state.swapCd = 1.6;
+  sfx.special();
+  consumeAura(14);
+  updateAbilityButtons();
+  return true;
+}
+function plantTap(x, y) {
+  const plant = state.plant;
+  if (plant.cd > 0 || state.screen !== 'game' || state.dialogue || state.auraCharging) return false;
+  if (plant.left <= 0) return false;
+  const point = groundPointAtScreen(x, y).setY(0);
+  point.x = THREE.MathUtils.clamp(point.x, -ARENA.x, ARENA.x);
+  point.z = THREE.MathUtils.clamp(point.z, ARENA.zMin, ARENA.zMax);
+  plant.queue.push(point);
+  plant.left--;
+  plant.active = true;
+  updateAbilityButtons();
+  return true;
+}
+function updatePlant(dt) {
+  const plant = state.plant;
+  plant.cd = Math.max(0, plant.cd - dt);
+  if (plant.cd <= 0 && !plant.active && plant.left < 4 && state.bombs.length === 0) {
+    plant.left = 4;
+  }
+  if (!plant.active) return;
+  if (!plant.target) {
+    if (!plant.queue.length) {
+      plant.active = false;
+      plant.cd = 3.2;
+      updateAbilityButtons();
+      return;
+    }
+    /* leave a bomb where the orb stands, then dash to the point */
+    makeBomb(player.pos.clone(), { timer: 1.5, kind: 'plant',
+      damage: 55 * bombMult(), radius: 2.7 + state.aura * 0.009 });
+    consumeAura(7);
+    plant.target = plant.queue.shift();
+    sfx.dash();
+  }
+  const to = plant.target.clone().sub(player.pos).setY(0);
+  const dist = to.length();
+  const step = 19 * dt;
+  if (dist <= Math.max(step, 0.25)) {
+    player.pos.copy(plant.target);
+    plant.target = null;
+    if (!plant.queue.length) {
+      /* final point gets its bomb too */
+      makeBomb(player.pos.clone(), { timer: 1.5, kind: 'plant',
+        damage: 55 * bombMult(), radius: 2.7 + state.aura * 0.009 });
+      consumeAura(7);
+      plant.active = false;
+      plant.cd = 3.2;
+      updateAbilityButtons();
+    }
+  } else {
+    player.pos.addScaledVector(to.normalize(), step);
+    player.facing = Math.atan2(to.x, to.z);
+    if (Math.random() < dt * 30) {
+      emberFx(player.pos.clone().add(new THREE.Vector3(0, 0.5, 0)),
+        new THREE.Vector3(0, 0.6, 0), 0.07, 0.4, BOMB_AMBER);
+    }
+  }
+  player.model.position.copy(player.pos);
+}
+function triggerNuke() {
+  if (player.cfg.id !== 'orb3' || state.aura < 100 ||
+      state.screen !== 'game' || state.dialogue) return false;
+  const zone = currentZone();
+  const centre = new THREE.Vector3(
+    THREE.MathUtils.clamp(player.pos.x * 0.5, -6, 6), 0,
+    (zone.zNorth + zone.zSouth) / 2);
+  makeBomb(centre, { timer: 1.1, kind: 'nuke', big: true,
+    damage: 185, radius: 11 });
+  state.aura = 0;
+  state.auraFull = false;
+  state.auraTier = 0;
+  state.shake = Math.max(state.shake, 0.3);
+  ringFx(centre, BOMB_AMBER, 11, 0.9);
+  sfx.charge();
+  showBark({ who: 'orb3', text: 'Everyone down. This one is big.' });
+  updateAbilityButtons();
+  return true;
+}
+function updateBombs(dt) {
+  state.swapCd = Math.max(0, state.swapCd - dt);
+  updatePlant(dt);
+  for (let i = state.bombs.length - 1; i >= 0; i--) {
+    const bomb = state.bombs[i];
+    bomb.t -= dt;
+    if (bomb.attached && !bomb.attached.dead) {
+      bomb.pos.set(bomb.attached.pos.x, 0, bomb.attached.pos.z);
+    }
+    const blinkRate = bomb.t < 0.35 ? 22 : 9;
+    const on = Math.sin(state.time * blinkRate) > 0;
+    bomb.light.material.color.setHex(on ? BOMB_AMBER : 0x7a5a1d);
+    bomb.halo.material.opacity = on ? 0.85 : 0.25;
+    const pulse = 1 + Math.sin(state.time * blinkRate) * 0.12;
+    bomb.group.scale.setScalar(pulse);
+    bomb.beepT -= dt;
+    if (bomb.beepT <= 0) {
+      bomb.beepT = bomb.t < 0.35 ? 0.14 : 0.34;
+      tone(bomb.big ? 520 : 880, bomb.big ? 520 : 880, 0.06, 'square', 0.045);
+    }
+    if (bomb.t <= 0) {
+      state.bombs.splice(i, 1);
+      explodeBomb(bomb);
+    }
+  }
 }
 
 /* ---------- HUD and screens ---------- */
@@ -2594,108 +3665,159 @@ function updateHud() {
   els.hpFill.classList.toggle('low', pct < 32);
   els.hpName.textContent = player.cfg.name + ' HP';
   els.timer.textContent = fmtTime(state.timer);
-  els.wave.textContent = 'Wave ' + state.wave;
+  els.wave.textContent = 'Level 1 · ' + currentZone().name;
   els.leftCount.textContent = enemies.filter(e => !e.dead).length;
   const boss = enemies.filter(e => !e.dead && e.spec.boss)
     .sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0];
   if (boss && state.screen === 'game' && boss.pos.distanceTo(player.pos) < boss.spec.aggro + 2) {
     els.bossWrap.classList.remove('hidden');
-    els.bossName.textContent = boss.spec.label;
+    els.bossName.textContent = boss.type === 'boss' ? 'The Warden' : 'The Keeper';
     els.bossFill.style.width = Math.max(0, boss.hp / boss.maxHp * 100) + '%';
   } else {
     els.bossWrap.classList.add('hidden');
   }
 }
 function updateAbilityButtons() {
-  els.abilityBtns.fireball.classList.toggle('armed', state.ability === 'fireball');
-  els.abilityBtns.slash.classList.toggle('armed', state.ability === 'slash');
-  els.abilityStatus.textContent = state.ability === 'fireball' ? 'Fire' : 'Slash';
+  const owned = player.cfg.abilities || [];
+  Object.entries(els.abilityBtns).forEach(([name, btn]) => {
+    btn.style.display = (name === 'aura' || owned.includes(name)) ? '' : 'none';
+    btn.classList.toggle('armed', state.ability === name);
+  });
+  const labels = { fireball: 'Fire', slash: 'Slash', magnetize: magnetHint(), swap: state.aura >= 100 ? 'Nuke ready' : 'Tap a shape', plant: plantHint(), pulse: 'Pulse' };
+  const swapName = document.getElementById('swap-name');
+  if (swapName) swapName.textContent = state.aura >= 100 && player.cfg.id === 'orb3' ? 'Nuke' : 'Swap';
+  const pips = document.getElementById('plant-pips');
+  if (pips) pips.textContent = '●'.repeat(Math.max(0, state.plant.left)) + '○'.repeat(Math.max(0, 4 - state.plant.left));
+  els.abilityStatus.textContent = labels[state.ability] || '';
   const pulse = els.abilityBtns.pulse;
   pulse.style.setProperty('--cd', state.specials[0].cd > 0 ? state.specials[0].cd / state.specials[0].max : 0);
   pulse.classList.toggle('armed', state.specials[0].cd <= 0 && state.screen === 'game');
+  const colour = hexCss(player.cfg.colors.accent);
+  els.auraFill.style.width = state.aura + '%';
+  els.auraFill.style.background = colour;
+  els.auraBallFill.style.height = state.aura + '%';
+  els.auraBallFill.style.background = colour;
+  els.abilityBtns.aura.classList.toggle('charging', state.auraCharging);
 }
 function updateSpecialButtons() { updateAbilityButtons(); }
 function showScreen(name) {
   state.screen = name;
   els.home.classList.toggle('hidden', name !== 'home');
+  els.levels.classList.toggle('hidden', name !== 'levels');
   els.select.classList.toggle('hidden', name !== 'select');
   els.settings.classList.toggle('hidden', name !== 'settings');
   els.pause.classList.toggle('hidden', name !== 'pause');
   const inGame = name === 'game' || name === 'pause';
+  if (!inGame) { els.objective.classList.add('hidden'); gateBarrier.visible = false; }
+  else if (state.level.phase !== 'idle') setObjective(els.objective.textContent);
   els.hud.classList.toggle('hidden', !inGame);
   if (name !== 'clear' && name !== 'over') els.banner.classList.add('hidden');
   previewModels.forEach(p => p.group.visible = name === 'select');
-  ambientShapes.forEach(a => a.g.visible = name === 'home' || name === 'settings');
+  ambientShapes.forEach(a => a.g.visible = name === 'home' || name === 'settings' || name === 'levels');
   bystanders.forEach(b => b.model.visible = inGame);
   if (player.model) player.model.visible = name !== 'select';
   updateHud();
   updateSpecialButtons();
 }
-function startGame() {
+function refreshLevelCards() {
+  const note1 = $('level-1-note'), note2 = $('level-2-note'), card2 = $('level-2-card');
+  if (progress.level1Cleared) {
+    note1.textContent = 'Cleared in ' + fmtTime(progress.bestTime) + '. Play it again any time.';
+    note2.textContent = 'Open soon. The shapes are hiding in the park.';
+    card2.classList.remove('locked');
+  } else {
+    note1.textContent = 'The shapes took the school. Push in and take it back.';
+    note2.textContent = 'Locked. Clear the School Grounds first.';
+    card2.classList.add('locked');
+  }
+}
+function startGame() { startLevel(); }
+function startLevel() {
   ensureAudio();
   player.cfg = CHARACTERS[selectedIndex];
   setPlayerModel();
+  setCompanions();
   resetPlayer();
-  state.wave = 1;
+  resetDestructibles();
   state.timer = 0;
   state.running = true;
-  state.ability = 'fireball'; state.fireCd = 0;
-  spawnWave(1);
+  state.ability = player.cfg.abilities[0]; state.fireCd = 0;
+  state.aura = 0; state.auraCharging = false; state.auraTier = 0; state.auraFull = false;
+  clearMagnet(); clearBombs();
+  state.level = { zone: 0, waveInZone: 0, phase: 'fight', shapesCleared: 0, barkIndex: 0 };
+  state.dialogue = null;
+  els.dialogue.classList.add('hidden');
   showScreen('game');
+  enterZone(0);
   els.zoneHint.classList.add('show');
   els.moveLabel.classList.add('show');
   setTimeout(() => { els.zoneHint.classList.remove('show'); els.moveLabel.classList.remove('show'); }, 4200);
-  setTimeout(() => { els.helpLine.style.opacity = '0.55'; }, 9000);
-  els.helpLine.style.opacity = '1';
 }
-function onWaveClear() {
+function retryZone() {
+  ensureAudio();
+  const zone = currentZone();
+  resetPlayer(0, Math.min(ARENA.zMax - 0.6, zone.zSouth - 0.8));
+  state.running = true;
+  state.dialogue = null;
+  els.dialogue.classList.add('hidden');
+  showScreen('game');
+  enterZone(state.level.zone, { skipBeat: true });
+  showBark({ who: 'orb3', text: 'Again. Slower this time. We have you.' });
+}
+function onLevelClear() {
   if (state.screen !== 'game') return;
   state.running = false;
+  state.level.phase = 'clear';
+  progress.level1Cleared = true;
+  if (!progress.bestTime || state.timer < progress.bestTime) {
+    progress.bestTime = Math.round(state.timer);
+  }
+  saveProgress();
   sfx.clear();
   showScreen('clear');
   els.banner.classList.remove('hidden');
-  els.bannerTitle.textContent = 'Area clear';
-  els.bannerText.textContent = 'Wave ' + state.wave + ' done in ' + fmtTime(state.timer) +
-    '. Health left: ' + Math.max(0, Math.round(state.playerHp)) + '.';
+  els.bannerTitle.textContent = 'School safe';
+  els.bannerText.textContent = 'Level 1 clear in ' + fmtTime(state.timer) + '. ' +
+    state.level.shapesCleared + ' shapes cleared. Level 2, The Park, is open soon.';
   els.bannerMenu.innerHTML = '';
-  const next = document.createElement('button');
-  next.className = 'big-btn'; next.textContent = 'Next wave';
-  next.onclick = () => {
-    ensureAudio(); sfx.tap();
-    state.wave++;
-    state.playerHp = Math.min(state.playerMaxHp, state.playerHp + 35);
-    state.running = true;
-    spawnWave(state.wave);
-    showScreen('game');
-  };
+  const replay = document.createElement('button');
+  replay.className = 'big-btn'; replay.textContent = 'Replay Level 1';
+  replay.onclick = () => { sfx.tap(); startLevel(); };
   const home = document.createElement('button');
   home.className = 'big-btn secondary'; home.textContent = 'Home';
   home.onclick = () => { sfx.tap(); goHome(); };
-  els.bannerMenu.append(next, home);
+  els.bannerMenu.append(replay, home);
 }
 function onGameOver() {
   state.running = false;
   showScreen('over');
   els.banner.classList.remove('hidden');
   els.bannerTitle.textContent = 'Knocked out';
-  els.bannerText.textContent = 'The shapes got ' + player.cfg.name + ' on wave ' + state.wave + '.';
+  els.bannerText.textContent = 'The shapes got ' + player.cfg.name + ' at ' +
+    currentZone().name + '. The team pulls you back.';
   els.bannerMenu.innerHTML = '';
   const retry = document.createElement('button');
-  retry.className = 'big-btn'; retry.textContent = 'Try again';
-  retry.onclick = () => { sfx.tap(); startGame(); };
+  retry.className = 'big-btn'; retry.textContent = 'Retry this area';
+  retry.onclick = () => { sfx.tap(); retryZone(); };
+  const restart = document.createElement('button');
+  restart.className = 'big-btn secondary'; restart.textContent = 'Restart level';
+  restart.onclick = () => { sfx.tap(); startLevel(); };
   const home = document.createElement('button');
   home.className = 'big-btn secondary'; home.textContent = 'Home';
   home.onclick = () => { sfx.tap(); goHome(); };
-  els.bannerMenu.append(retry, home);
+  els.bannerMenu.append(retry, restart, home);
 }
 function goHome() {
   state.running = false;
-  enemies.forEach(e => scene.remove(e.model));
-  enemies = [];
+  state.dialogue = null;
+  els.dialogue.classList.add('hidden');
+  clearEnemies();
   resetDestructibles();
   resetPlayer();
   player.cfg = CHARACTERS[selectedIndex];
   setPlayerModel();
+  setCompanions();
+  state.level.phase = 'idle';
   showScreen('home');
 }
 
@@ -2734,20 +3856,35 @@ $('toggle-sound').onclick = () => { settings.sound = !settings.sound; saveSettin
 $('toggle-vocals').onclick = () => { settings.vocals = !settings.vocals; saveSettings(); syncToggles(); ensureAudio(); sfx.tap(); };
 
 /* Navigation */
-$('btn-start').onclick = () => { sfx.tap(); startGame(); };
+$('btn-start').onclick = () => { ensureAudio(); sfx.tap(); refreshLevelCards(); showScreen('levels'); };
+$('levels-back').onclick = () => { sfx.tap(); showScreen('home'); };
+$('level-1-card').onclick = () => { sfx.tap(); startLevel(); };
+$('level-2-card').onclick = () => {
+  sfx.tap();
+  if (!progress.level1Cleared) return;
+  $('level-2-note').textContent = 'The park is being built. The shapes are waiting.';
+};
 $('btn-select').onclick = () => { ensureAudio(); sfx.tap(); buildCards(); showScreen('select'); };
 $('btn-settings').onclick = () => { ensureAudio(); sfx.tap(); syncToggles(); showScreen('settings'); };
 $('select-back').onclick = () => { sfx.tap(); player.cfg = CHARACTERS[selectedIndex]; setPlayerModel(); showScreen('home'); };
-$('select-start').onclick = () => { sfx.tap(); startGame(); };
+$('select-start').onclick = () => { sfx.tap(); refreshLevelCards(); showScreen('levels'); };
 $('settings-back').onclick = () => { sfx.tap(); showScreen('home'); };
 $('settings-done').onclick = () => { sfx.tap(); showScreen('home'); };
-$('pause-btn').onclick = () => { if (state.screen === 'game') { sfx.tap(); showScreen('pause'); } };
+$('pause-btn').onclick = () => { if (state.screen === 'game' && !state.dialogue) { sfx.tap(); showScreen('pause'); } };
 $('pause-resume').onclick = () => { sfx.tap(); showScreen('game'); };
-$('pause-restart').onclick = () => { sfx.tap(); startGame(); };
+$('pause-restart').onclick = () => { sfx.tap(); startLevel(); };
 $('pause-home').onclick = () => { sfx.tap(); goHome(); };
 els.abilityBtns.fireball.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('fireball'); });
 els.abilityBtns.slash.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('slash'); });
+els.abilityBtns.magnetize.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('magnetize'); });
+els.abilityBtns.swap.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); if (state.aura >= 100 && player.cfg.id === 'orb3') triggerNuke(); else armAbility('swap'); });
+els.abilityBtns.plant.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('plant'); });
 els.abilityBtns.pulse.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); doSpecial(0); });
+els.abilityBtns.aura.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); startAuraCharge(); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(evName =>
+  els.abilityBtns.aura.addEventListener(evName, e => { e.stopPropagation(); stopAuraCharge(); }));
+els.dialogue.addEventListener('pointerdown', e => { e.stopPropagation(); advanceDialogue(); });
+$('d-skip').addEventListener('pointerdown', e => { e.stopPropagation(); endDialogue(); });
 
 /* ============================================================
    Controls, exactly as Maxwell described:
@@ -2786,7 +3923,7 @@ const keys = {};
 let lastTapKey = { key: '', t: 0 };
 
 function tryDash(dirX) {
-  if (player.dashCd > 0 || state.screen !== 'game') return;
+  if (player.dashCd > 0 || state.screen !== 'game' || state.dialogue) return;
   player.dashT = 0.18;
   player.dashCd = 0.65;
   player.dashDir.set(dirX, 0, 0);
@@ -2795,7 +3932,7 @@ function tryDash(dirX) {
 }
 frame.addEventListener('pointerdown', e => {
   ensureAudio();
-  if (state.screen !== 'game') return;
+  if (state.screen !== 'game' || state.dialogue) return;
   const rect = frame.getBoundingClientRect();
   const y = e.clientY - rect.top;
   if (y > rect.height * (2 / 3) && movePointer.id === null) {
@@ -2817,12 +3954,16 @@ frame.addEventListener('pointerdown', e => {
     attackPointer.hitIds = new Set();
     attackPointer.screenPoints = [{ x: e.clientX - rect.left, y: e.clientY - rect.top }];
     attackPointer.points = [groundPointAtScreen(e.clientX, e.clientY)];
+    if (state.auraCharging) return;
     if (state.ability === 'slash') beginSwipe(e.clientX - rect.left, e.clientY - rect.top);
     if (state.ability === 'fireball') {
       const info = targetAtScreen(e.clientX, e.clientY) ||
         { kind: 'point', pos: groundPointAtScreen(e.clientX, e.clientY) };
-      fireFireball(info);
+      fireFireball(info, false);
     }
+    if (state.ability === 'magnetize') magnetTap(e.clientX, e.clientY);
+    if (state.ability === 'swap') swapTap(e.clientX, e.clientY);
+    if (state.ability === 'plant') plantTap(e.clientX, e.clientY);
   }
 });
 frame.addEventListener('pointermove', e => {
@@ -2963,10 +4104,12 @@ function renderSwipe(dt) {
 window.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   keys[k] = true;
-  if (state.screen !== 'game') return;
-  if (k === '1') armAbility('fireball');
-  if (k === '2') armAbility('slash');
+  if (state.dialogue && (k === ' ' || k === 'enter')) { advanceDialogue(); return; }
+  if (state.screen !== 'game' || state.dialogue) return;
+  if (k === '1') armAbility(player.cfg.abilities[0]);
+  if (k === '2' && player.cfg.abilities[1]) armAbility(player.cfg.abilities[1]);
   if (k === '3') doSpecial(0);
+  if (k === 'c') startAuraCharge();
   if (k === 'shift') {
     const dir = (keys['a'] || keys['arrowleft']) ? -1 : (keys['d'] || keys['arrowright']) ? 1 :
       (Math.sin(player.facing) >= 0 ? 1 : -1);
@@ -2982,7 +4125,7 @@ window.addEventListener('keydown', e => {
   if (k === 'escape') showScreen('pause');
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
 });
-window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; if (e.key.toLowerCase() === 'c') stopAuraCharge(); });
 
 /* ---------- Main loop ---------- */
 const clock = new THREE.Clock();
@@ -3027,7 +4170,7 @@ function updatePlayer(dt) {
       trails.push({ m: ghost, t: 0 });
     }
   } else {
-    const targetVel = new THREE.Vector3(input.x, 0, input.y).multiplyScalar(cfg.speed * 1.22);
+    const targetVel = new THREE.Vector3(input.x, 0, input.y).multiplyScalar(cfg.speed * 1.22 * (state.auraCharging ? 0.32 : 1));
     player.vel.lerp(targetVel, 1 - Math.pow(0.0001, dt)); // snappy but smooth
     if (input.length() > 0.12) {
       const want = Math.atan2(input.x, input.y);
@@ -3037,9 +4180,12 @@ function updatePlayer(dt) {
       player.facing += diff * Math.min(1, dt * 14);
     }
   }
-  player.pos.addScaledVector(player.vel, dt);
+  if (!state.plant.active) player.pos.addScaledVector(player.vel, dt);
   player.pos.x = THREE.MathUtils.clamp(player.pos.x, -ARENA.x, ARENA.x);
   player.pos.z = THREE.MathUtils.clamp(player.pos.z, ARENA.zMin, ARENA.zMax);
+  if (state.level.phase === 'fight') {
+    player.pos.z = Math.max(player.pos.z, currentZone().zNorth + 0.55);
+  }
   player.moving = player.vel.length() > 0.6;
   if (player.moving && player.dashT <= 0) {
     moveTrailTimer -= dt;
@@ -3077,7 +4223,8 @@ function updateEnemies(dt) {
     const aggro = dist < e.spec.aggro && state.screen === 'game';
     const baseY = e.spec.hover;
 
-    if (aggro && dist > e.spec.radius + 0.55) {
+    if (e.magnetized) { e.vel.multiplyScalar(Math.pow(0.001, dt)); }
+    else if (aggro && dist > e.spec.radius + 0.55) {
       const dir = toPlayer.normalize();
       if (e.type === 'runner') { // zigzag charge
         const side = Math.sin(state.time * 5 + e.seed) * 0.75;
@@ -3096,7 +4243,9 @@ function updateEnemies(dt) {
     }
     e.pos.addScaledVector(e.vel, dt);
     e.pos.x = THREE.MathUtils.clamp(e.pos.x, -ARENA.x, ARENA.x);
-    e.pos.z = THREE.MathUtils.clamp(e.pos.z, ARENA.zMin, ARENA.zMax);
+    if (!e.magnetized) e.pos.z = THREE.MathUtils.clamp(e.pos.z,
+      Math.max(ARENA.zMin, currentZone().zNorth + 0.4),
+      Math.min(ARENA.zMax, currentZone().zSouth - 0.3));
     const bobAmt = e.type === 'bulky' ? 0.02 : (baseY > 0.2 ? 0.2 : 0.08);
     e.pos.y = baseY + Math.sin(state.time * 2.4 + e.seed) * bobAmt;
 
@@ -3241,7 +4390,7 @@ function updateProjectiles(dt) {
     }
     if (dist <= Math.max(step, 0.45)) {
       if (p.kind === 'fireball') {
-        fireExplosion(targetPos, false);
+        fireExplosion(targetPos, p.big);
         const info = p.targetInfo;
         if (info.kind === 'enemy' && !info.enemy.dead) {
           damageEnemy(info.enemy, p.damage, { knock: 2.0, color: 0xff8a35 });
@@ -3350,7 +4499,7 @@ function updateCamera(dt) {
   if (state.screen === 'select') {
     wantPos = new THREE.Vector3(0, 2.3, 10.8);
     wantLook = new THREE.Vector3(0, 0.72, -0.6);
-  } else if (state.screen === 'home' || state.screen === 'settings') {
+  } else if (state.screen === 'home' || state.screen === 'settings' || state.screen === 'levels') {
     const a = Math.sin(state.time * 0.2) * 0.14;
     wantPos = new THREE.Vector3(1.9 + Math.sin(a) * 1.8, 3.3, 8.6 + Math.cos(a) * 0.6);
     wantLook = new THREE.Vector3(-0.5, 0.55, -2.6);
@@ -3359,7 +4508,7 @@ function updateCamera(dt) {
        in frame so the whole yard and far enemies stay visible. */
     wantFov = 65;
     const cx = THREE.MathUtils.clamp(player.pos.x * 0.68, -9.5, 9.5);
-    const cz = THREE.MathUtils.clamp(player.pos.z, -14.5, 11.5);
+    const cz = THREE.MathUtils.clamp(player.pos.z, -16.5, 11.5);
     wantPos = new THREE.Vector3(cx, 22.5, cz + 30.5);
     wantLook = new THREE.Vector3(cx, 0.0, cz - 12.2);
   }
@@ -3384,7 +4533,13 @@ function tick() {
   const dt = Math.min(0.05, rawDt);
   state.time += dt;
 
-  if (state.screen === 'game') {
+  if (state.screen === 'game' && state.dialogue) {
+    poseOrb(player.parts, 'idle', state.time, 0, 0);
+    player.model.position.copy(player.pos);
+    player.model.rotation.y = Math.PI;
+    updateCompanions();
+    updateBystanders(dt);
+  } else if (state.screen === 'game') {
     if (state.running) state.timer += dt;
     els.timer.textContent = fmtTime(state.timer);
     state.specials.forEach(s => { s.cd = Math.max(0, s.cd - dt); });
@@ -3395,8 +4550,16 @@ function tick() {
     updateDestructibles(dt);
     updateBystanders(dt);
     updateChargeRing();
+    updateCompanions();
+    updateMagnet(dt);
+    updateBombs(dt);
+    updateAura(dt);
+    if (state.level.phase === 'advance' &&
+        player.pos.z < currentZone().zNorth - 0.4) {
+      enterZone(state.level.zone + 1);
+    }
     if (Math.floor(state.time * 4) !== Math.floor((state.time - dt) * 4)) updateHud();
-  } else if (state.screen === 'home' || state.screen === 'settings') {
+  } else if (state.screen === 'home' || state.screen === 'settings' || state.screen === 'levels') {
     player.model.position.set(-1.15, 0, -5.4);
     player.model.scale.setScalar(1.5);
     player.model.rotation.y = 0.38 + Math.sin(state.time * 0.4) * 0.16;
@@ -3434,6 +4597,7 @@ function tick() {
 /* ---------- Init ---------- */
 resize();
 setPlayerModel();
+setCompanions();
 buildCards();
 syncToggles();
 showScreen('home');
@@ -3448,7 +4612,16 @@ window.__game = {
   get destructibles() { return destructibles; },
   get bystanders() { return bystanders; },
   get projectiles() { return projectiles; },
-  startGame, selectCharacter, showScreen, doSpecial, tryDash, armAbility,
+  startGame, startLevel, retryZone, selectCharacter, showScreen, doSpecial, tryDash, armAbility,
+  advanceDialogue, endDialogue, currentZone, STORY, LEVEL1, progress, hurtPlayer, beatLines,
+  magnetTap, clearMagnet, auraMult, startAuraCharge, stopAuraCharge, swapTap, plantTap, triggerNuke,
+  get bombs() { return state.bombs; },
+  get magnet() { return state.magnet; },
+  setEnemyPos(i, x, z) { const e = enemies[i]; if (e) { e.pos.x = x; e.pos.z = z; e.home.set(x, e.pos.y, z); } },
+  setPropPos(i, x, z) { const d = destructibles[i]; if (d) { d.pos.x = x; d.pos.z = z; } },
+  get companions() { return companions; },
+  killZone() { enemies.filter(e => !e.dead).forEach(e => damageEnemy(e, 99999)); },
+  setPlayer(x, z) { player.pos.set(x, 0, z); },
   explodeAtEnemy(i) { const e = enemies[i]; if (e && !e.dead) fireExplosion(enemyCenter(e), false); },
   destructibleScreenPos(i) {
     const d = destructibles[i];

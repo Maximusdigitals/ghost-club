@@ -1,0 +1,41 @@
+# Story bible (evolving tale)
+
+Direction from Maxwell, 2026-12-14: keep working on the stories. A continuously evolving tale. Each orb character has a different entire story of their own. Their stories cross over and intertwine in little crossover levels. Other than that, each character has their own unique story.
+
+## Structure
+- Each orb has their own story arc: their own levels, places, people, problem, and growth.
+- Crossover levels: the orbs meet, their stories touch, they fight together in talk beats, then split again.
+- Shared spine: solid shapes are taking over places people love, one location at a time. Each orb meets this invasion from their own side of life, so the same war looks different in each story.
+- Talk beats are short. Action first. Dialogue is skippable.
+- No orb names yet: UI and dialogue use power labels (Slash-Fire, Magnet, Swap-Bomber). Looks and lines are placeholders until Maxwell brings his real character setups.
+
+## Orb arcs (placeholder seeds, to evolve)
+- Slash-Fire, cyan horned, brave: story of proving themselves. Their places: school, sports court, city street. Their problem: rushes in, breaks things, learns control. Crossovers teach them to slow down.
+- Magnet, magenta halo, dry and funny: story of someone who left and came back. Their places: park, mall, old neighbourhood spots. Their problem: jokes to hide that they care. Crossovers force them to stay.
+- Swap-Bomber, amber crystal, calm: story of memory. They have seen the shapes before. Their places: beach and pier, quiet shrine-like spots, fortress edge. Their problem: knows more than they say. Crossovers pull the truth out slowly.
+
+## Crossover map (seed)
+- Level 1 School Grounds: first crossover. All three arrive for different reasons, meet at the gate, free the school together, shapes flee to the park. Dialogue shifts a little based on which orb you picked, so replaying as another orb shows their side.
+- Park: Magnet lead story level, others appear at the end.
+- City Street: Slash-Fire lead story level, Swap-Bomber warns them in a crossover beat.
+- Mall: Magnet lead, bystander guide.
+- Beach and Pier: Swap-Bomber lead, memory reveal.
+- Shape Fortress: full crossover finale for this chapter, leader speaks, next chapter opens.
+
+## Rules
+- Every level ends with a hook into another orb story or a crossover.
+- No long cutscenes. Short talk, then play.
+- Keep lines plain, distinct per orb voice, easy for Maxwell to rewrite.
+- Update this file as the tale evolves. It is the memory of the story.
+
+## Same city rule
+The only resemblance between the orb stories is the same city. Particular levels bring each orb to the same place, at different times or together. A place one orb freed can be revisited in another orb story with the damage and people changed. That is the integration.
+
+## Abilities
+- Slash-Fire: slash and fire. Thin white curved slash lines, rapid or charged, plus small fire explosion fireballs.
+- Magnet: magnetize. Touch two enemies or points. First point glows red, second blue, electrical sparks on their heads, an electrical connection pulls them forcibly together. Farther apart means more force when they hit. Works on anything touched at two points, including props.
+- Swap-Bomber: swap places with a monster and leave a bomb on it, plant bombs while dashing point to point, full aura turns Swap into a Nuke. Pulse for all orbs in their own colour. Hold the energy ball to charge aura; attacks spend it and hit harder.
+- All orbs: Pulse shockwave to dispel close enemies, coloured per character.
+- Aura: hold the energy ball to charge. Orb illuminates in its unique colour, aura grows like a Dragon Ball charge up. More aura, more powerful attacks.
+- No names yet. Identify orbs by powers: Slash-Fire, Magnet, Swap-Bomber.
+- Orb 3 Swap-Bomber: Swap places with a tapped monster, enemy lands at orb old spot armed with bomb exploding in about 1 second. Plant: dash between tapped points leaving bombs, counter stops spam, bombs explode 1 to 2 seconds after leaving. Full aura overcharge: giant nuke middle of screen. Fixed damage, balance later.
