@@ -6,19 +6,24 @@
 <title>Untitled Ghost Game (prototype)</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { height:100%; overflow:hidden; background:#05060f; }
+  html,body { height:var(--app-height, 100dvh); overflow:hidden; background:#05060f;
+    overscroll-behavior:none; }
   body {
+    position:fixed; inset:0; width:100%;
     font-family: Inter, system-ui, -apple-system, "SF Pro Display", "Segoe UI", sans-serif;
     color:#f2f4ff; user-select:none; -webkit-user-select:none; touch-action:none;
+    overscroll-behavior:none;
     display:flex; align-items:center; justify-content:center;
     background: radial-gradient(130% 90% at 50% -10%, #171a2e 0%, #05060f 62%);
   }
   #frame {
-    position:relative; width:min(100vw, 480px); height:100dvh; max-height:100dvh;
+    position:relative; width:min(100vw, 480px);
+    height:var(--app-height, 100dvh); max-height:var(--app-height, 100dvh);
     overflow:hidden; background:#0a0c22; touch-action:none;
+    overscroll-behavior:none;
   }
   @media (min-width:560px) {
-    #frame { height:min(100dvh, 920px); border-radius:30px;
+    #frame { height:min(var(--app-height, 100dvh), 920px); border-radius:30px;
       box-shadow:0 30px 90px rgba(0,0,0,.7), 0 0 0 1px rgba(160,180,255,.16), 0 0 60px rgba(90,80,255,.18); }
   }
   #gl { position:absolute; inset:0; width:100%; height:100%; display:block; }
@@ -73,18 +78,18 @@
 
   #select { pointer-events:none; }
   #select .panel-head, #select .cards, #select .select-actions { pointer-events:auto; }
-  .cards { margin-top:auto; display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; padding:0 16px; }
+  .cards { margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 16px; }
   .card {
-    cursor:pointer; border-radius:18px; padding:13px 10px 12px; text-align:center;
+    cursor:pointer; border-radius:18px; padding:10px 9px 9px; text-align:center;
     background:linear-gradient(180deg, rgba(30,36,86,.72), rgba(14,17,48,.78));
     border:1px solid rgba(150,175,255,.28);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 14px 30px rgba(0,0,0,.4);
     transition:border-color .12s ease, transform .12s ease, box-shadow .12s ease;
   }
-  .card .dot { width:15px; height:15px; border-radius:50%; margin:0 auto 8px; box-shadow:0 0 14px currentColor; }
+  .card .dot { width:12px; height:12px; border-radius:50%; margin:0 auto 5px; box-shadow:0 0 14px currentColor; }
   .card .name { font-size:15px; font-weight:850; }
   .card .move { font-size:11px; font-weight:750; color:rgba(240,242,255,.78); margin-top:4px; text-transform:uppercase; letter-spacing:.09em; }
-  .card .desc { font-size:11.5px; color:#c6ccf5; font-weight:550; margin-top:6px; line-height:1.4; min-height:32px; }
+  .card .desc { font-size:11.5px; color:#c6ccf5; font-weight:550; margin-top:6px; line-height:1.4; min-height:34px; }
   .card.selected { border-color:rgba(255,255,255,.9); transform:translateY(-6px);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(255,255,255,.55),
       0 18px 36px rgba(0,0,0,.45); }
@@ -126,7 +131,7 @@
   .hud-box { background:linear-gradient(180deg, rgba(24,29,72,.72), rgba(10,13,40,.78));
     border:1px solid rgba(150,175,255,.32); border-radius:15px; padding:8px 12px; box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 24px rgba(0,0,0,.4); }
   #hp-box { flex:1 1 auto; min-width:0; }
-  #hp-name { font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:rgba(244,246,255,.88); }
+  #hp-name { font-size:9.5px; font-weight:800; letter-spacing:.04em; white-space:nowrap; text-transform:uppercase; color:rgba(244,246,255,.88); }
   #hp-bar { height:5px; border-radius:999px; background:rgba(255,255,255,.13); margin-top:6px; overflow:hidden;
     box-shadow:inset 0 1px 4px rgba(0,0,0,.55); }
   #hp-fill { height:100%; width:100%; border-radius:999px;
@@ -161,7 +166,8 @@
     margin-top:7px; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,.4); }
   #boss-fill { height:100%; width:100%; background:#f4f6ff; transition:width .18s ease; }
 
-  #specials { position:absolute; right:10px; bottom:34%; display:flex; flex-direction:column; gap:7px; pointer-events:none; z-index:8; }
+  #specials { position:absolute; right:10px; bottom:calc(154px + env(safe-area-inset-bottom));
+    display:flex; flex-direction:column; gap:7px; pointer-events:none; z-index:8; }
   .special-btn {
     pointer-events:auto; appearance:none; cursor:pointer; font-family:inherit;
     width:52px; height:52px; border-radius:50%; position:relative; overflow:hidden; color:#fff;
@@ -179,37 +185,81 @@
   .special-btn.armed { opacity:1; border-color:rgba(255,255,255,.95); transform:scale(1.04);
     box-shadow:inset 0 1px 2px rgba(255,255,255,.4), 0 0 0 1.5px rgba(255,255,255,.75),
       0 8px 18px rgba(0,0,0,.45); }
-  #ability-status { position:absolute; right:8px; bottom:calc(34% + 292px); width:74px; right:2px; text-align:center;
-    font-size:8.5px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:rgba(246,247,255,.9);
+  #ability-status { position:absolute; width:96px; right:0; line-height:1.25;
+    bottom:calc(392px + env(safe-area-inset-bottom)); text-align:center;
+    font-size:8px; font-weight:900; letter-spacing:.03em; text-transform:uppercase; color:rgba(246,247,255,.9);
     text-shadow:0 2px 8px rgba(0,0,0,.9); pointer-events:none; }
-  #slash-charge { position:absolute; left:50%; bottom:34.5%; transform:translateX(-50%); width:150px; height:3px;
+  #slash-charge { position:absolute; left:50%;
+    bottom:calc(142px + env(safe-area-inset-bottom));
+    transform:translateX(-50%); width:150px; height:3px;
     border-radius:999px; background:rgba(255,255,255,.18);
     overflow:hidden; display:none; pointer-events:none; z-index:8; }
   #slash-charge-fill { height:100%; width:0%; border-radius:999px; background:#ffffff;
     box-shadow:0 0 10px rgba(255,255,255,.75); }
 
   #help-line {
-    position:absolute; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 24px);
-    bottom:calc(10px + env(safe-area-inset-bottom)); text-align:center;
-    font-size:11.5px; font-weight:650; color:rgba(232,236,255,.92); line-height:1.45;
-    padding:8px 16px; border-radius:14px; pointer-events:none;
+    position:absolute; left:50%; transform:translateX(-50%);
+    width:max-content; max-width:min(252px, calc(100% - 148px));
+    bottom:calc(146px + env(safe-area-inset-bottom)); text-align:center;
+    font-size:11px; font-weight:650; color:rgba(232,236,255,.92); line-height:1.42;
+    padding:8px 13px; border-radius:14px; pointer-events:none;
     background:rgba(10,13,40,.55); border:1px solid rgba(150,175,255,.22);
     text-shadow:0 1px 6px rgba(0,0,0,.8); transition:opacity .6s ease;
   }
-  #zone-hint { position:absolute; left:0; right:0; bottom:33.333%; height:0;
-    border-top:1.5px dashed rgba(160,220,255,.28); pointer-events:none; opacity:0; transition:opacity .4s ease; }
-  #zone-hint.show { opacity:1; }
-  #move-label { position:absolute; left:0; right:0; bottom:23%; text-align:center; font-size:11.5px; font-weight:900;
-    letter-spacing:.24em; text-transform:uppercase; color:rgba(220,232,255,.55); pointer-events:none;
-    opacity:0; transition:opacity .4s ease; text-shadow:0 2px 10px rgba(0,0,0,.8); }
-  #move-label.show { opacity:1; }
 
-  #joystick { position:absolute; z-index:6; width:116px; height:116px; border-radius:50%; pointer-events:none;
-    border:1.5px solid rgba(170,220,255,.5); background:radial-gradient(circle, rgba(120,180,255,.10), rgba(120,180,255,.03) 70%);
-    transform:translate(-50%,-50%); display:none; box-shadow:0 0 30px rgba(100,170,255,.18) inset; }
-  #joystick-nub { position:absolute; left:50%; top:50%; width:50px; height:50px; border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(170,200,255,.75));
-    transform:translate(-50%,-50%); box-shadow:0 6px 18px rgba(0,0,0,.45), 0 0 18px rgba(140,210,255,.5); }
+  /* Fixed centre sphere toggle. Only this ball moves the orb. */
+  #joystick { position:absolute; z-index:8; left:50%;
+    bottom:calc(16px + env(safe-area-inset-bottom));
+    width:112px; height:112px; border-radius:50%; pointer-events:auto;
+    touch-action:none; cursor:pointer; transform:translateX(-50%);
+    border:1px solid rgba(255,255,255,.42);
+    background:
+      radial-gradient(circle at 32% 24%, rgba(255,255,255,.98) 0 7%, rgba(255,255,255,.48) 15%, transparent 34%),
+      radial-gradient(circle at 50% 42%, var(--orb-accent, #54e0ff) 0%, color-mix(in srgb, var(--orb-accent, #54e0ff) 62%, #141625) 58%, #101222 100%);
+    box-shadow:
+      inset -14px -18px 28px rgba(0,0,0,.48),
+      inset 10px 12px 24px rgba(255,255,255,.24),
+      0 16px 30px rgba(0,0,0,.52),
+      0 0 0 7px rgba(10,13,40,.24);
+    opacity:.96; transition:opacity .25s ease;
+  }
+  #joystick::before { content:""; position:absolute; left:18px; top:13px;
+    width:34px; height:20px; border-radius:50%; transform:rotate(-24deg);
+    background:radial-gradient(ellipse, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);
+    pointer-events:none; }
+  #joystick::after { content:""; position:absolute; left:50%; bottom:-13px;
+    width:82px; height:18px; border-radius:50%; transform:translateX(-50%);
+    background:radial-gradient(ellipse, rgba(0,0,0,.48), rgba(0,0,0,0) 70%);
+    pointer-events:none; z-index:-1; }
+  #joystick.active { opacity:1; border-color:rgba(255,255,255,.82); }
+  #joystick-nub { position:absolute; left:50%; top:50%; width:48px; height:48px;
+    border-radius:50%; pointer-events:none;
+    border:1px solid rgba(255,255,255,.72);
+    background:
+      radial-gradient(circle at 32% 25%, #fff 0 12%, rgba(255,255,255,.72) 28%, transparent 52%),
+      radial-gradient(circle at 50% 45%, #f7f8ff, #aeb8d8 68%, #59617f);
+    transform:translate(-50%,-50%);
+    box-shadow:inset -7px -9px 15px rgba(20,22,40,.38),
+      inset 5px 6px 12px rgba(255,255,255,.55), 0 7px 16px rgba(0,0,0,.48); }
+  #dash-btn { position:absolute; z-index:8; left:16px;
+    bottom:calc(39px + env(safe-area-inset-bottom));
+    width:66px; height:66px; border-radius:50%; pointer-events:auto;
+    touch-action:none; cursor:pointer; overflow:hidden; color:#fff;
+    font-family:inherit; appearance:none;
+    background:radial-gradient(circle at 34% 28%, rgba(58,62,92,.9), rgba(22,24,44,.94) 68%);
+    border:1px solid rgba(235,238,255,.42);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.3), 0 10px 22px rgba(0,0,0,.46);
+    transition:opacity .25s ease, transform .08s ease; }
+  #dash-btn:active { transform:scale(.95); }
+  #dash-btn svg { width:27px; height:27px; display:block; margin:7px auto 0;
+    filter:drop-shadow(0 2px 5px rgba(0,0,0,.6)); }
+  #dash-btn .dash-name { display:block; font-size:8px; font-weight:900;
+    letter-spacing:.14em; text-transform:uppercase; margin-top:0;
+    text-shadow:0 1px 5px rgba(0,0,0,.8); }
+  #dash-btn .cd { position:absolute; inset:0; border-radius:50%; pointer-events:none;
+    background:conic-gradient(rgba(4,4,18,.78) calc(var(--cd,0) * 1turn), transparent 0); }
+  #hud.dialogue-open #joystick, #hud.dialogue-open #dash-btn {
+    opacity:0; pointer-events:none; }
 
   #banner { position:absolute; inset:0; z-index:9; display:flex; flex-direction:column; align-items:center; justify-content:center;
     pointer-events:none; text-align:center; padding:0 30px;
@@ -266,7 +316,6 @@
   <canvas id="gl"></canvas>
   <canvas id="fx2d"></canvas>
   <div id="hurt-flash"></div>
-  <div id="joystick"><div id="joystick-nub"></div></div>
   <div id="charge-ring"></div>
 
   <!-- HUD -->
@@ -310,6 +359,12 @@
         <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="14" r="6" fill="#23263a" stroke="#f2f4ff" stroke-width="1.6"/><circle cx="12" cy="14" r="1.8" fill="#ffc94d"/><path d="M12 8V5M12 5l3-2" stroke="#ffc94d" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span class="s-name">Plant</span><span class="cd"></span>
         <span id="plant-pips" style="position:absolute;left:0;right:0;bottom:-1px;font-size:7px;letter-spacing:1px;color:#ffc94d"></span></button>
+      <button class="special-btn" id="ability-bend" aria-label="Arm bend space">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 4v16M9 4c3 3 3 13 0 16M15 4c3 3 3 13 0 16M20 4v16" stroke="#c4b5fd" stroke-width="1.7" stroke-linecap="round"/><path d="M3 8h18M3 16h18" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/></svg>
+        <span class="s-name">Bend</span><span class="cd"></span></button>
+      <button class="special-btn" id="ability-crack" aria-label="Arm crack jump">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L9 9l4 3-5 10M9 9L3 7M13 12l7-2M12 15l-7 4M12 15l6 6" stroke="#e9e4ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="s-name">Crack</span><span class="cd"></span></button>
       <button class="special-btn" id="ability-pulse" aria-label="Pulse">
         <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" stroke="rgba(255,255,255,.75)" stroke-width="2"/><circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,.35)" stroke-width="1.6" opacity=".75"/></svg>
         <span class="s-name">Pulse</span><span class="cd"></span></button>
@@ -318,9 +373,11 @@
         <span class="s-name">Aura</span></button>
     </div>
     <div id="slash-charge"><div id="slash-charge-fill"></div></div>
-    <div id="zone-hint"></div>
-    <div id="move-label">Hold and drag to move · flick to dash</div>
-    <div id="help-line">Bottom: hold and drag to move, flick to dash.<br>Pick Fire, then tap shapes. Pick Slash, then draw. Slow long draw charges big.</div>
+    <button id="dash-btn" aria-label="Dash">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 5l7 7-7 7M12 5l7 7-7 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="dash-name">Dash</span><span class="cd"></span></button>
+    <div id="joystick" role="button" aria-label="Move toggle"><div id="joystick-nub"></div></div>
+    <div id="help-line">Centre sphere moves. Left button dashes.<br>Pick Fire, then tap shapes. Pick Slash, then draw.</div>
   </div>
 
   <div id="banner" class="hidden">
@@ -389,7 +446,7 @@
       <button class="back-btn" id="select-back" aria-label="Back">‹</button>
       <div>
         <h2>Choose your orb</h2>
-        <div class="hint">Your team. Pick who you play. The other two come with you.</div>
+        <div class="hint">Your team. Pick who you play. The other three come with you.</div>
       </div>
     </div>
     <div class="cards" id="cards"></div>
@@ -470,10 +527,17 @@ const CHARACTERS = [
   },
   {
     id: 'orb3', name: 'Swap-Bomber', voice: 440, trait: 'calm', moveType: 'swap', moveLabel: 'Swap + Plant + Pulse',
-    desc: 'Calm. Has seen the shapes before. Swap places and leave a bomb, plant bombs as you dash, pulse to push shapes back. Full aura turns Swap into Nuke.',
+    desc: 'Calm. Has seen the shapes before. Swap places with shapes or objects and leave a bomb, plant bombs as you dash, pulse to push shapes back. Full aura turns Swap into Nuke.',
     abilities: ['swap', 'plant', 'pulse'],
     pattern: 'swirl', feature: 'crystal', speed: 5.9, power: 1.35,
     colors: { base: 0xf59b1d, pattern: 0xfff1d4, accent: 0xffc94d, feature: 0x9fe8ff },
+  },
+  {
+    id: 'orb4', name: 'Space-Bender', voice: 520, trait: 'quiet defender', moveType: 'bend', moveLabel: 'Bend + Crack + Pulse',
+    desc: 'Quiet defender. Draw bent space to block and pull shapes, crack jump to safety, pulse in violet.',
+    abilities: ['bend', 'crack', 'pulse'],
+    pattern: 'shards', feature: 'mirror', speed: 6.1, power: 1.05,
+    colors: { base: 0x6d4bd8, pattern: 0xe6dcff, accent: 0xa78bfa, feature: 0xd8ccff },
   }
 ];
 
@@ -482,7 +546,8 @@ const ARENA = { x: 15, zMin: -19, zMax: 13 };
 /* ============================================================
    STORY DATA. All talk lives here so names and lines are easy
    to rewrite. Speakers by power for now: orb1 Slash-Fire (brave),
-   orb2 Magnet (dry and funny), orb3 Swap-Bomber (calm). No names yet, kid (a bystander), keeper (mini
+   orb2 Magnet (dry and funny), orb3 Swap-Bomber (calm),
+   orb4 Space-Bender (quiet defender). No names yet, kid (a bystander), keeper (mini
    boss), warden (main boss). Names are placeholders.
    ============================================================ */
 const STORY = {
@@ -498,7 +563,7 @@ const STORY = {
      level, outro after the clear. No dialogue interrupts play,
      a boss fight, a retry, or a wave. Crossover beats shift by
      the orb you picked, so a replay shows their side. Level 1
-     is the first crossover: three arrivals, one school field. */
+     is the first crossover: four arrivals, one school field. */
   crossover: {
     level1: {
       introByOrb: {
@@ -531,6 +596,16 @@ const STORY = {
           { who: 'orb3', text: 'No riddles. The Keeper spins at the way in. Hit him between turns.' },
           { who: 'orb1', text: 'Then the Warden at the doors. He says the school is his. It is not.' },
           { who: 'orb3', text: 'Breathe. Hold the grounds, and I will tell you what I can after.' }
+        ],
+        orb4: [
+          { who: 'kid', text: 'Help. The shapes came at lunch. They took the whole school.' },
+          { who: 'orb4', text: 'I felt the field fold before I saw them. Stay behind me.' },
+          { who: 'orb1', text: 'You always arrive quiet. Good. We need a wall.' },
+          { who: 'orb2', text: 'A wall that bends. Try not to fold my magnets.' },
+          { who: 'kid', text: 'Triangles run the court. Cubes and flyers hold the classrooms.' },
+          { who: 'orb4', text: 'Draw space between them and the children. Shapes slide around a bend.' },
+          { who: 'orb3', text: 'The Keeper spins at the way in. The Warden holds the doors.' },
+          { who: 'orb4', text: 'Then we hold the whole field. Nobody crosses while I stand here.' }
         ]
       },
       outroByOrb: {
@@ -557,6 +632,14 @@ const STORY = {
           { who: 'orb3', text: 'They flee the same way they fled before. Toward green places.' },
           { who: 'orb1', text: 'Before? What are you not saying?' },
           { who: 'orb3', text: 'Soon. Rest first. The park will need us whole.' }
+        ],
+        orb4: [
+          { who: 'warden', text: 'Enough. Enough. The school is yours. For now.' },
+          { who: 'orb1', text: 'Keeper down. Warden down. Your wall held.' },
+          { who: 'kid', text: 'They are leaving. Look. They are all rolling to the park.' },
+          { who: 'orb4', text: 'The field feels straight again. For a little while.' },
+          { who: 'orb2', text: 'Park next. Bring the quiet wall.' },
+          { who: 'orb4', text: 'I will be where the children are.' }
         ]
       }
     },
@@ -591,6 +674,16 @@ const STORY = {
           { who: 'orb3', text: 'The Grove Keeper guards the picnic grounds. The bandstand holds their warden.' },
           { who: 'orb2', text: 'Good. Two big problems. I brought magnets.' },
           { who: 'orb3', text: 'Breathe. Hold the park, and keep the children behind us.' }
+        ],
+        orb4: [
+          { who: 'parkKid', text: 'They took the swings. Then the pond. Please, the little ones are hiding.' },
+          { who: 'orb4', text: 'I know this quiet. It is the quiet before a place breaks.' },
+          { who: 'orb2', text: 'Then bend the park around the kids. I will handle the rest.' },
+          { who: 'orb1', text: 'Playground, pond, grove, bandstand. We hold it all.' },
+          { who: 'parkKid', text: 'Triangles circle the slide. Cubes sit by the pond. Something spins in the trees.' },
+          { who: 'orb4', text: 'A circle can hold one shape. A wall can turn the rest aside.' },
+          { who: 'orb3', text: 'The Grove Keeper waits. Past him, the Bandstand Warden.' },
+          { who: 'orb4', text: 'Stay behind the bend. I will keep the way closed.' }
         ]
       },
       outroByOrb: {
@@ -617,6 +710,14 @@ const STORY = {
           { who: 'orb3', text: 'The pattern turns from green to grey. As before.' },
           { who: 'orb1', text: 'You keep saying before. One day you will tell us.' },
           { who: 'orb3', text: 'One day soon. City Street will test us first.' }
+        ],
+        orb4: [
+          { who: 'bandstand', text: 'The music stops. The park is yours. For now.' },
+          { who: 'orb2', text: 'Trees safe. Pond safe. Kids safe. Your wall held again.' },
+          { who: 'parkKid', text: 'They are running to the city street. All of them.' },
+          { who: 'orb4', text: 'Streets fold in more places. I can feel it already.' },
+          { who: 'orb1', text: 'Then we follow together.' },
+          { who: 'orb4', text: 'Together. I will guard the crossings.' }
         ]
       }
     }
@@ -793,7 +894,13 @@ const warmLight = new THREE.PointLight(0xffb066, 60, 38, 1.8);
 warmLight.position.set(0, 5.5, 3);
 scene.add(warmLight);
 
+function syncAppHeight() {
+  const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  document.documentElement.style.setProperty('--app-height', Math.round(h) + 'px');
+  if (window.scrollY) window.scrollTo(0, 0);
+}
 function resize() {
+  syncAppHeight();
   const w = frame.clientWidth, h = frame.clientHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
@@ -802,6 +909,11 @@ function resize() {
   fx.width = w * 2; fx.height = h * 2;
 }
 window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', () => setTimeout(resize, 80));
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', resize);
+  window.visualViewport.addEventListener('scroll', syncAppHeight);
+}
 
 /* Materials: standard PBR-lite so light rolls over edges like a real 3D game */
 const matCache = new Map();
@@ -1762,6 +1874,24 @@ function orbTexture(cfg) {
       const spots = [[40,50,26],[130,150,34],[210,60,22],[300,170,30],[390,70,36],
         [470,160,24],[90,215,20],[250,225,26],[430,225,18],[340,30,20],[170,105,16],[30,140,18]];
       spots.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); });
+    } else if (cfg.pattern === 'shards') {
+      /* mirror facets: pale angular shards over violet */
+      const facets = [[20,30,90,10,55,95],[130,60,205,25,175,125],[250,20,330,70,285,140],
+        [370,35,455,15,425,110],[55,145,140,120,105,220],[205,155,290,130,250,235],
+        [345,150,440,125,405,230],[455,95,512,140,470,205]];
+      facets.forEach((f, i) => {
+        ctx.globalAlpha = i % 2 ? 0.5 : 0.82;
+        ctx.beginPath();
+        ctx.moveTo(f[0], f[1]); ctx.lineTo(f[2], f[3]); ctx.lineTo(f[4], f[5]);
+        ctx.closePath(); ctx.fill();
+      });
+      ctx.globalAlpha = 0.9; ctx.lineWidth = 3;
+      for (let i = 0; i < 7; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * 78, 0); ctx.lineTo(i * 78 + 54, h);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
     } else { /* swirl: flowing diagonal waves */
       ctx.lineWidth = 17; ctx.lineCap = 'round';
       for (let k = -2; k < 7; k++) {
@@ -1850,6 +1980,21 @@ function buildOrb(cfg) {
     const haloGlow = glowSprite(c.feature, 1.5, 0.4);
     haloGlow.position.y = 1.0;
     feature.add(haloGlow);
+  } else if (cfg.feature === 'mirror') {
+    const mirrorMat = { roughness: 0.08, metalness: 0.85,
+      emissive: 0x6d4bd8, emissiveIntensity: 0.75, flatShading: true };
+    [[0, 1.02, 0, 0.3], [-0.48, 0.82, 0.08, 0.2], [0.48, 0.82, 0.08, 0.2],
+     [-0.68, 0.45, -0.12, 0.15], [0.68, 0.45, -0.12, 0.15]].forEach(([x, y, z, r], i) => {
+      const shard = new THREE.Mesh(new THREE.OctahedronGeometry(r), mat(c.feature, mirrorMat));
+      shard.position.set(x, y, z);
+      shard.scale.set(0.55, 1.55, 0.28);
+      shard.rotation.z = (i - 2) * 0.28;
+      shard.castShadow = true;
+      feature.add(shard);
+    });
+    const mirrorGlow = glowSprite(c.accent, 1.7, 0.5);
+    mirrorGlow.position.y = 0.9;
+    feature.add(mirrorGlow);
   } else { /* crystal shard crown */
     const shardMat = { roughness: 0.12, metalness: 0.1, emissive: 0x2a7fd4, emissiveIntensity: 1.0, flatShading: true };
     const main = new THREE.Mesh(new THREE.OctahedronGeometry(0.3), mat(c.feature, shardMat));
@@ -2601,12 +2746,15 @@ const state = {
   aura: 0, auraCharging: false, auraIdleT: 0, auraTier: 0, auraFull: false,
   magnet: { first: null, link: null, cd: 0, firstT: 0 },
   bombs: [], swapCd: 0, plant: { queue: [], active: false, cd: 0, left: 4, target: null, refillT: 0, refillEvery: 2.2, pauseT: 0, markers: [] },
+  bend: { cd: 0, drawing: null }, crackCd: 0,
+  fxMetrics: { slash: null, fire: null, magnet: null, bend: null, pulse: null, bomb: null },
   shake: 0, hitStop: 0
 };
 const player = {
   pos: new THREE.Vector3(0, 0, 9.5), vel: new THREE.Vector3(),
   facing: Math.PI, walkPhase: 0, moving: false,
-  dashT: 0, dashDir: new THREE.Vector3(), dashCd: 0,
+  dashT: 0, dashDir: new THREE.Vector3(0, 0, -1), dashCd: 0,
+  lastMoveDir: new THREE.Vector3(0, 0, -1),
   attackT: 0, iframes: 0, model: null, parts: null, cfg: CHARACTERS[selectedIndex]
 };
 let enemies = [];
@@ -2626,9 +2774,10 @@ const els = {
   hpFill: $('hp-fill'), hpName: $('hp-name'), timer: $('timer'), wave: $('wave'),
   leftCount: $('left-count'), bossWrap: $('boss-bar-wrap'), bossName: $('boss-name'),
   bossFill: $('boss-fill'), joystick: $('joystick'), joystickNub: $('joystick-nub'),
+  dashBtn: $('dash-btn'),
   chargeRing: $('charge-ring'), hurtFlash: $('hurt-flash'),
-  zoneHint: $('zone-hint'), moveLabel: $('move-label'), helpLine: $('help-line'),
-  abilityBtns: { fireball: $('ability-fire'), slash: $('ability-slash'), magnetize: $('ability-magnet'), swap: $('ability-swap'), plant: $('ability-plant'), pulse: $('ability-pulse'), aura: $('ability-aura') },
+  helpLine: $('help-line'),
+  abilityBtns: { fireball: $('ability-fire'), slash: $('ability-slash'), magnetize: $('ability-magnet'), swap: $('ability-swap'), plant: $('ability-plant'), bend: $('ability-bend'), crack: $('ability-crack'), pulse: $('ability-pulse'), aura: $('ability-aura') },
   auraFill: $('aura-fill'), auraBallFill: $('aura-ball-fill'),
   abilityStatus: $('ability-status'), slashCharge: $('slash-charge'), slashChargeFill: $('slash-charge-fill')
 };
@@ -2643,13 +2792,13 @@ function setPlayerModel() {
   scene.add(player.model);
 }
 
-/* The two orbs you did not pick: companions for story moments */
+/* The three orbs you did not pick: companions for story moments */
 let companions = [];
 function setCompanions() {
   companions.forEach(c => scene.remove(c.model));
   companions = CHARACTERS.filter((c, i) => i !== selectedIndex).map(cfg => {
     const built = buildOrb(cfg);
-    built.group.scale.setScalar(0.72);
+    built.group.scale.setScalar(0.66);
     built.group.visible = false;
     scene.add(built.group);
     return { cfg, model: built.group, parts: built.parts };
@@ -2660,11 +2809,13 @@ function updateCompanions() {
   companions.forEach((c, i) => {
     c.model.visible = show;
     if (!show) return;
-    const side = i === 0 ? -1 : 1;
+    const offsets = [-2.35, -1.18, 1.18];
+    const side = offsets[i] || 2.35;
     c.model.position.set(
-      player.pos.x + side * 1.55, 0,
-      player.pos.z + 0.55 + Math.sin(state.time * 2 + i * 2) * 0.08);
-    c.model.rotation.y = Math.PI + side * -0.25;
+      player.pos.x + side, 0,
+      player.pos.z + 0.62 + Math.abs(side) * 0.12 +
+        Math.sin(state.time * 2 + i * 2) * 0.08);
+    c.model.rotation.y = Math.PI + Math.sign(side) * -0.22;
     poseOrb(c.parts, 'idle', state.time + i * 1.3, 0, 0);
   });
 }
@@ -2672,7 +2823,7 @@ function updateCompanions() {
 /* Select screen preview orbs, one per character */
 const previewModels = CHARACTERS.map((cfg, i) => {
   const built = buildOrb(cfg);
-  built.group.position.set((i - 1) * 1.45, 0, -0.6);
+  built.group.position.set((i - 1.5) * 1.18, 0, -3.1);
   built.group.rotation.y = 0.3;
   built.group.visible = false;
   scene.add(built.group);
@@ -2943,6 +3094,7 @@ function startDialogue(lines, onDone) {
   if (!lines || !lines.length) { if (onDone) onDone(); return; }
   state.dialogue = { lines, index: 0, onDone: onDone || null };
   els.helpLine.style.opacity = '0';
+  els.hud.classList.add('dialogue-open');
   els.dialogue.classList.remove('hidden');
   renderDialogueLine();
 }
@@ -2970,6 +3122,7 @@ function endDialogue() {
   const d = state.dialogue;
   state.dialogue = null;
   els.dialogue.classList.add('hidden');
+  els.hud.classList.remove('dialogue-open');
   els.helpLine.style.opacity = '1';
   if (d && d.onDone) d.onDone();
 }
@@ -2979,6 +3132,8 @@ function resetPlayer(x, z) {
   player.vel.set(0, 0, 0);
   player.facing = Math.PI;
   player.dashT = 0; player.dashCd = 0; player.attackT = 0; player.iframes = 0;
+  player.lastMoveDir.set(0, 0, -1); player.dashDir.set(0, 0, -1);
+  resetJoystick(); updateDashButton();
   state.playerHp = state.playerMaxHp;
   state.specials.forEach(s => s.cd = 0);
 }
@@ -3149,9 +3304,14 @@ function doSpecial(index) {
   player.attackT = 1;
   sfx.special();
   const mult = auraMult(), radius = 5.2 + state.aura * 0.035;
+  const fxScale = auraFxScale();
   const colour = player.cfg.colors.accent;
   ringFx(player.pos, colour, radius, 0.55);
-  burst(player.pos.clone().add(new THREE.Vector3(0, 0.8, 0)), colour, 18, 4.8, 0.1, 0.45);
+  if (state.aura > 33) ringFx(player.pos, 0xffffff, radius * 0.72, 0.42);
+  if (state.aura > 66) ringFx(player.pos, colour, radius * 1.18, 0.68);
+  burst(player.pos.clone().add(new THREE.Vector3(0, 0.8, 0)), colour,
+    Math.round(18 * fxScale), 4.8 * fxScale, 0.1 * fxScale, 0.45);
+  state.fxMetrics.pulse = { radius, fxScale, rings: state.aura > 66 ? 3 : state.aura > 33 ? 2 : 1 };
   state.shake = Math.max(state.shake, 0.14 + state.aura * 0.002);
   scatterBystanders(player.pos, 8);
   enemies.forEach(e => {
@@ -3240,12 +3400,15 @@ function emberFx(pos, vel, size, life, color) {
   scene.add(m);
   particles.push({ m, life, maxLife: life, vel, spin: (Math.random() - 0.5) * 8, ember: true });
 }
-function fireExplosion(pos, big) {
+function fireExplosion(pos, big, fxScale) {
+  fxScale = fxScale || 1;
   /* Small physical fire burst: tight core, embers, brief warm light.
-     Heat you can feel, nothing covering the screen. */
-  burst(pos, 0xff7a2a, big ? 18 : 13, big ? 4.4 : 3.4, 0.13, 0.62);
-  burst(pos, 0xffc978, big ? 10 : 7, 2.4, 0.1, 0.5);
-  for (let i = 0; i < (big ? 10 : 7); i++) {
+     Aura makes the flame and blast visibly bigger. */
+  burst(pos, 0xff7a2a, Math.round((big ? 18 : 13) * fxScale),
+    (big ? 4.4 : 3.4) * fxScale, 0.13 * fxScale, 0.62);
+  burst(pos, 0xffc978, Math.round((big ? 10 : 7) * fxScale),
+    2.4 * fxScale, 0.1 * fxScale, 0.5);
+  for (let i = 0; i < Math.round((big ? 10 : 7) * fxScale); i++) {
     const a = Math.random() * Math.PI * 2;
     emberFx(pos.clone(), new THREE.Vector3(
       Math.cos(a) * (1 + Math.random() * 2.2), 1.4 + Math.random() * 2.2,
@@ -3253,12 +3416,13 @@ function fireExplosion(pos, big) {
       0.06 + Math.random() * 0.06, 0.65 + Math.random() * 0.45,
       Math.random() < 0.4 ? 0xffd9a0 : 0xff8a35);
   }
-  const flash = glowSprite(0xffa64d, big ? 2.9 : 2.3, 0.85);
+  const flashSize = (big ? 2.9 : 2.3) * fxScale;
+  const flash = glowSprite(0xffa64d, flashSize, 0.85);
   flash.position.copy(pos);
   scene.add(flash);
-  rings.push({ m: flash, t: 0, dur: 0.34, maxR: 1, sprite: true, baseOpacity: 0.85, spriteSize: big ? 2.9 : 2.3 });
+  rings.push({ m: flash, t: 0, dur: 0.34, maxR: 1, sprite: true, baseOpacity: 0.85, spriteSize: flashSize });
   impactLight.position.copy(pos).add(new THREE.Vector3(0, 0.4, 0));
-  impactLight.intensity = big ? 55 : 34;
+  impactLight.intensity = (big ? 55 : 34) * fxScale;
   scatterBystanders(pos, 5.5);
 }
 function fireFireball(info, blast) {
@@ -3266,24 +3430,28 @@ function fireFireball(info, blast) {
   state.fireCd = 0.16;
   sfx.shoot();
   const start = player.pos.clone().add(new THREE.Vector3(0, 0.9, 0));
+  const fxScale = auraFxScale();
   const m = new THREE.Group();
   const flame = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12),
     new THREE.MeshBasicMaterial({ color: 0xff7a2a }));
   flame.scale.set(0.9, 0.9, 1.45);
   m.add(flame);
-  m.add(glowSprite(0xff8a35, 1.85, 0.62));
+  m.add(glowSprite(0xff8a35, 1.85 * fxScale, 0.62));
   const core = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8),
     new THREE.MeshBasicMaterial({ color: 0xffe9c4 }));
   core.position.z = 0.1;
   m.add(core);
+  m.scale.setScalar(fxScale);
   m.position.copy(start);
   scene.add(m);
   const targetPos = info.pos.clone();
   projectiles.push({
     m, kind: 'fireball', targetInfo: info, fixedTarget: targetPos,
     damage: (blast ? 30 : 17) * player.cfg.power * auraMult(), speed: 23, big: !!blast || state.aura > 66, splash: (blast ? 1.9 : 1.25) + state.aura * 0.012,
-    life: 2.2, color: 0xff8a35
+    life: 2.2, color: 0xff8a35, fxScale
   });
+  state.fxMetrics.fire = { fxScale, flameSize: 0.24 * fxScale,
+    glowSize: 1.85 * fxScale, splash: (blast ? 1.9 : 1.25) + state.aura * 0.012 };
   player.attackT = 1;
   faceToward(targetPos);
   burst(start, 0xffa64d, 4, 1.4, 0.09, 0.26);
@@ -3355,13 +3523,32 @@ function slashRibbon(points, halfWidth, opacity) {
   return m;
 }
 function slashWaveFx(points, charge) {
-  /* Thin white line. Charged is brighter and a little wider,
-     still clean, never a coloured beam. */
-  const core = slashRibbon(points, 0.028 + charge * 0.055, 0.95);
+  /* Thin white line. Aura makes it wider and brighter with
+     extra parallel streaks, still clean, never a coloured beam. */
+  const fxScale = auraFxScale();
+  const halfWidth = (0.028 + charge * 0.055) * (0.72 + 0.5 * fxScale);
+  const streaks = state.aura > 66 ? 3 : state.aura > 33 ? 2 : 1;
+  const core = slashRibbon(points, halfWidth, 0.95);
   slashWaves.push({ m: core, t: 0, dur: 0.3 + charge * 0.22, baseOpacity: 0.95 });
-  if (charge > 0.3) {
+  for (let sIdx = 1; sIdx < streaks; sIdx++) {
+    const side = sIdx % 2 ? 1 : -1;
+    const offset = 0.22 * sIdx * fxScale;
+    const shifted = points.map((pt, i) => {
+      const next = points[Math.min(points.length - 1, i + 1)];
+      const prev = points[Math.max(0, i - 1)];
+      const dx = next.x - prev.x, dz = next.z - prev.z;
+      const len = Math.hypot(dx, dz) || 1;
+      return { x: pt.x + (-dz / len) * offset * side,
+        z: pt.z + (dx / len) * offset * side };
+    });
+    const streak = slashRibbon(shifted, halfWidth * 0.55, 0.55);
+    slashWaves.push({ m: streak, t: 0, dur: 0.26 + charge * 0.2, baseOpacity: 0.55 });
+  }
+  state.fxMetrics.slash = { fxScale, halfWidth, streaks };
+  if (charge > 0.3 || state.aura > 33) {
     for (let i = 2; i < points.length; i += 4) {
-      burst(new THREE.Vector3(points[i].x, 1.0, points[i].z), 0xf2f4ff, 2, 2.0, 0.08, 0.35);
+      burst(new THREE.Vector3(points[i].x, 1.0, points[i].z), 0xf2f4ff,
+        Math.round(2 * fxScale), 2.0 * fxScale, 0.08 * fxScale, 0.35);
     }
   }
 }
@@ -3401,7 +3588,7 @@ function applySlashStroke(points, charge, excludeIds) {
   }
   if (enemiesHit || propsHit) consumeAura(charge > 0.05 ? 22 : 8);
   const mid = points[Math.floor(points.length / 2)];
-  scatterBystanders(mid, 6 + charge * 7);
+  scatterBystanders(new THREE.Vector3(mid.x, 0, mid.z), 6 + charge * 7);
   return { enemiesHit, propsHit };
 }
 function distToSegment2D(px, py, a, b) {
@@ -3445,6 +3632,7 @@ function quickSlashSegment(a, b, hitIds, sa, sb) {
    rhythm is charge, unleash, charge. No numbers on screen.
    ============================================================ */
 function auraMult() { return 1 + 1.5 * (state.aura / 100); }
+function auraFxScale() { return 1 + 0.85 * (state.aura / 100); }
 function consumeAura(amount) {
   if (state.aura <= 0) return;
   state.aura = Math.max(0, state.aura - amount);
@@ -3527,7 +3715,8 @@ function updateAura(dt) {
     auraFlames.forEach(({ flame, a, seed }) => {
       const flicker = 0.75 + Math.sin(state.time * 13 + seed * 7) * 0.25;
       const h = (1.05 + state.aura * 0.03) * flicker * (state.auraCharging ? 1.25 : 0.8);
-      flame.scale.set(1, h, 1);
+      const fw = 0.75 + auraFxScale() * 0.55;
+      flame.scale.set(fw, h, fw);
       flame.position.y = h * 0.42;
       flame.position.x = Math.cos(a + state.time * 1.6) * (0.55 + state.aura * 0.002);
       flame.position.z = Math.sin(a + state.time * 1.6) * (0.55 + state.aura * 0.002);
@@ -3539,7 +3728,7 @@ function updateAura(dt) {
     auraRing.material.color.setHex(colour);
     auraRing.material.opacity = 0.3 + strength * 0.4;
     auraLight.color.setHex(colour);
-    auraLight.intensity = state.aura * 0.55;
+    auraLight.intensity = state.aura * 0.55 * auraFxScale();
     auraParticleT -= dt;
     if (auraParticleT <= 0 && particles.length < 210) {
       auraParticleT = state.auraCharging ? 0.045 : 0.12;
@@ -3617,6 +3806,7 @@ function clearMagnet() {
   });
   if (m.link && m.link.arc) scene.remove(m.link.arc);
   if (m.link && m.link.arc2) scene.remove(m.link.arc2);
+  if (m.link && m.link.extraArcs) m.link.extraArcs.forEach(a => scene.remove(a));
   state.magnet = { first: null, link: null, cd: m.cd || 0, firstT: 0 };
 }
 function magnetTap(x, y) {
@@ -3653,9 +3843,20 @@ function magnetTap(x, y) {
     color: 0x77bbff, transparent: true, opacity: 0.4,
     blending: THREE.AdditiveBlending, depthWrite: false }));
   scene.add(arc); scene.add(arc2);
+  const fxScale = auraFxScale();
+  const extraArcs = [];
+  const arcCount = state.aura > 66 ? 4 : state.aura > 33 ? 3 : 2;
+  for (let i = 2; i < arcCount; i++) {
+    const extra = new THREE.Line(arcGeo.clone(), new THREE.LineBasicMaterial({
+      color: i % 2 ? 0xff9ad5 : 0x9adcff, transparent: true, opacity: 0.5,
+      blending: THREE.AdditiveBlending, depthWrite: false }));
+    scene.add(extra); extraArcs.push(extra);
+  }
   [a, b].forEach(e2 => { if (e2.kind !== 'point') e2.ref.magnetized = true; });
-  m.link = { a, b, startDist, t: 0, speed: 2.2, arc, arc2,
-    mult: auraMult(), sparkT: 0 };
+  m.link = { a, b, startDist, t: 0, speed: 2.2, arc, arc2, extraArcs,
+    mult: auraMult(), sparkT: 0, fxScale, arcCount };
+  state.fxMetrics.magnet = { fxScale, arcCount,
+    sparkSize: 0.05 * fxScale };
   m.first = null;
   player.attackT = 1;
   sfx.special();
@@ -3753,26 +3954,29 @@ function updateMagnet(dt) {
   });
   /* thin jagged lightning between the marks */
   const topA = magnetTop(link.a), topB = magnetTop(link.b);
-  [link.arc, link.arc2].forEach((arc, ai) => {
+  const arcs = [link.arc, link.arc2].concat(link.extraArcs || []);
+  arcs.forEach((arc, ai) => {
     const pos = arc.geometry.attributes.position;
+    const spread = 0.34 * (link.fxScale || 1) * (1 + ai * 0.35);
     for (let i = 0; i < 13; i++) {
       const u = i / 12;
       const p = topA.clone().lerp(topB, u);
       if (i > 0 && i < 12) {
-        p.x += (Math.random() - 0.5) * 0.34;
-        p.y += (Math.random() - 0.5) * 0.3 + Math.sin(u * Math.PI) * 0.25;
-        p.z += (Math.random() - 0.5) * 0.34;
+        p.x += (Math.random() - 0.5) * spread;
+        p.y += (Math.random() - 0.5) * spread * 0.9 + Math.sin(u * Math.PI) * 0.25;
+        p.z += (Math.random() - 0.5) * spread;
       }
       pos.setXYZ(i, p.x, p.y, p.z);
     }
     pos.needsUpdate = true;
-    arc.material.opacity = ai === 0 ? 0.95 : 0.4;
+    arc.material.opacity = ai === 0 ? 0.95 : 0.55;
   });
   link.sparkT -= dt;
   if (link.sparkT <= 0) {
-    link.sparkT = 0.05;
-    emberFx(topA, new THREE.Vector3((Math.random() - 0.5) * 2, 1.2, (Math.random() - 0.5) * 2), 0.05, 0.3, MAGNET_RED);
-    emberFx(topB, new THREE.Vector3((Math.random() - 0.5) * 2, 1.2, (Math.random() - 0.5) * 2), 0.05, 0.3, MAGNET_BLUE);
+    link.sparkT = 0.05 / (link.fxScale || 1);
+    const sparkSize = 0.05 * (link.fxScale || 1);
+    emberFx(topA, new THREE.Vector3((Math.random() - 0.5) * 2, 1.2, (Math.random() - 0.5) * 2), sparkSize, 0.3, MAGNET_RED);
+    emberFx(topB, new THREE.Vector3((Math.random() - 0.5) * 2, 1.2, (Math.random() - 0.5) * 2), sparkSize, 0.3, MAGNET_BLUE);
   }
   const touchDist = magnetRadius(link.a) + magnetRadius(link.b) + 0.3;
   if (dist <= touchDist || link.t > 3.2) magnetImpact(link);
@@ -3780,9 +3984,10 @@ function updateMagnet(dt) {
 function flowHelp(ph) {
   const id = player.cfg.id;
   if (ph.id === 'opening') {
-    if (id === 'orb2') return 'Whole field is open. Magnetize: tap a shape red, tap another blue, they smash together.';
-    if (id === 'orb3') return 'Whole field is open. Swap: tap a shape, trade places, it gets a bomb. Plant: tap points, blast there, leave bombs. Dots refill one by one.';
-    return 'Whole field is open. Tap Fire then a shape. Pick Slash and draw to cut. Hold Aura to charge.';
+    if (id === 'orb2') return 'Centre sphere moves, left button dashes. Magnetize: tap a shape red, tap another blue, they smash together.';
+    if (id === 'orb3') return 'Centre sphere moves, left button dashes. Swap: tap a shape or object, trade places, it gets a bomb. Plant: tap points, blast there, leave bombs.';
+    if (id === 'orb4') return 'Centre sphere moves, left button dashes. Bend: draw bent space to block shapes. Circle one to isolate it. Crack: tap to jump.';
+    return 'Centre sphere moves, left button dashes. Tap Fire then a shape. Pick Slash and draw to cut. Hold Aura to charge.';
   }
   if (ph.id === 'pressure' && id === 'orb2') return 'Farther apart means a harder magnet smash. Props work too.';
   if (ph.boss && id === 'orb2') return 'Bosses are heavy. Magnetize them into props and walls.';
@@ -3791,12 +3996,13 @@ function flowHelp(ph) {
 
 
 /* ============================================================
-   SWAP-BOMBER (Orb 3, amber): swap places and leave a bomb,
-   plant bombs while dashing point to point, and at full aura
-   Swap becomes Nuke. Fixed damage values, aura scales radius
-   and damage inside caps. Bosses resist being swapped: the orb
-   blinks to their side and the bomb stays where the orb was,
-   and boss bomb damage is reduced. Fair, still strong.
+   SWAP-BOMBER (Orb 3, amber): swap places with a shape or an
+   object and leave a bomb, plant bombs while dashing point to
+   point, and at full aura Swap becomes Nuke. Small and medium
+   props truly trade places. Buildings stay put: the orb blinks
+   to the front and the bomb left behind still damages it.
+   Bosses resist being swapped the same way. Fixed damage
+   values, aura scales radius and damage inside caps.
    ============================================================ */
 const BOMB_AMBER = 0xffc94d;
 function bombMult() { return 1 + 0.8 * (state.aura / 100); }
@@ -3817,7 +4023,8 @@ function makeBomb(pos, opts) {
     new THREE.MeshBasicMaterial({ color: BOMB_AMBER }));
   light.position.set(0, (opts.big ? 1.18 : 0.68), 0.18);
   g.add(light);
-  const halo = glowSprite(BOMB_AMBER, opts.big ? 2.6 : 1.35, 0.7);
+  const fxScale = opts.big ? 1 : auraFxScale();
+  const halo = glowSprite(BOMB_AMBER, (opts.big ? 2.6 : 1.35) * fxScale, 0.7);
   halo.position.copy(light.position);
   g.add(halo);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 36),
@@ -3833,10 +4040,15 @@ function makeBomb(pos, opts) {
     group: g, light, halo, ring, pos: g.position,
     t: opts.timer || 1.5, maxT: opts.timer || 1.5,
     damage: opts.damage || 55, radius: opts.radius || 3,
-    kind: opts.kind || 'plant', attached: opts.attached || null,
+    kind: opts.kind || 'plant', fxScale, attached: opts.attached || null,
+    attachedProp: opts.attachedProp || null,
+    directProp: opts.directProp || null,
     beepT: 0, big: !!opts.big
   };
+  g.scale.setScalar(fxScale);
   state.bombs.push(bomb);
+  state.fxMetrics.bomb = { fxScale, glowSize: (opts.big ? 2.6 : 1.35) * fxScale,
+    radius: bomb.radius };
   return bomb;
 }
 function clearBombs() {
@@ -3849,9 +4061,11 @@ function clearBombs() {
 }
 function explodeBomb(bomb) {
   const pos = bomb.pos.clone().add(new THREE.Vector3(0, 0.7, 0));
-  fireExplosion(pos, bomb.big);
-  burst(pos, BOMB_AMBER, bomb.big ? 30 : 16, bomb.big ? 7 : 4.6, 0.13, 0.6);
-  burst(pos, 0xffffff, bomb.big ? 16 : 8, 3.6, 0.1, 0.4);
+  fireExplosion(pos, bomb.big, bomb.fxScale || 1);
+  burst(pos, BOMB_AMBER, Math.round((bomb.big ? 30 : 16) * (bomb.fxScale || 1)),
+    (bomb.big ? 7 : 4.6) * (bomb.fxScale || 1), 0.13 * (bomb.fxScale || 1), 0.6);
+  burst(pos, 0xffffff, Math.round((bomb.big ? 16 : 8) * (bomb.fxScale || 1)),
+    3.6 * (bomb.fxScale || 1), 0.1 * (bomb.fxScale || 1), 0.4);
   ringFx(bomb.pos, BOMB_AMBER, bomb.radius, bomb.big ? 0.8 : 0.5);
   state.shake = Math.max(state.shake, bomb.big ? 0.65 : 0.28);
   sfx.boom();
@@ -3862,12 +4076,22 @@ function explodeBomb(bomb) {
       damageEnemy(e, dmg, { knock: 5, big: true, color: BOMB_AMBER });
     }
   });
+  const damagedProps = new Set();
   activeDestructibles().forEach(d => {
     if (!d.dead && d.pos.distanceTo(bomb.pos) < bomb.radius + d.spec.radius) {
+      damagedProps.add(d);
       damageDestructible(d, bomb.damage * 0.9, { big: true,
         at: d.pos.clone().add(new THREE.Vector3(0, d.spec.height * 0.5, 0)) });
     }
   });
+  /* A building swap leaves the bomb at the orb old spot, but the
+     building still takes the swap bomb damage. */
+  if (bomb.directProp && !bomb.directProp.dead &&
+      !damagedProps.has(bomb.directProp)) {
+    const d = bomb.directProp;
+    damageDestructible(d, bomb.damage * 0.9, { big: true,
+      at: d.pos.clone().add(new THREE.Vector3(0, d.spec.height * 0.5, 0)) });
+  }
   /* Own bombs never hurt the orb. The blast is for shapes and props. */
   scene.remove(bomb.group);
 }
@@ -3885,40 +4109,103 @@ function blinkStreak(a, b) {
   burst(a.clone().setY(0.9), BOMB_AMBER, 8, 2.4, 0.09, 0.35);
   burst(b.clone().setY(0.9), 0xffffff, 8, 2.4, 0.09, 0.35);
 }
+function swapTargetAtScreen(x, y) {
+  const rect = frame.getBoundingClientRect();
+  const sx = x - rect.left, sy = y - rect.top;
+  const ndc = new THREE.Vector2((sx / rect.width) * 2 - 1,
+    -(sy / rect.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hitMeshes = enemies.filter(e => !e.dead).map(e => e.model.userData.hit)
+    .concat(activeDestructibles().filter(d => !d.dead).map(d => d.hit));
+  const exactEnemies = new Set(), exactProps = new Set();
+  raycaster.intersectObjects(hitMeshes, false).forEach(hit => {
+    if (hit.object.userData.enemy) exactEnemies.add(hit.object.userData.enemy);
+    if (hit.object.userData.destructible) exactProps.add(hit.object.userData.destructible);
+  });
+  /* Nearest valid shape or object on screen wins. An exact hit
+     counts as very close, so tapping a bin swaps with the bin
+     instead of the bin silently eating the tap. */
+  let best = null, bestScore = 155;
+  enemies.forEach(e => {
+    if (e.dead) return;
+    const c = projectToScreen(enemyCenter(e));
+    const dist = Math.hypot(c.x - sx, c.y - sy);
+    const score = exactEnemies.has(e) ? Math.min(24, dist * 0.25) : dist;
+    if (score < bestScore) { bestScore = score; best = { kind: 'enemy', enemy: e }; }
+  });
+  activeDestructibles().forEach(d => {
+    if (d.dead) return;
+    const c = projectToScreen(d.pos.clone()
+      .add(new THREE.Vector3(0, d.spec.height * 0.55, 0)));
+    const dist = Math.hypot(c.x - sx, c.y - sy);
+    const score = exactProps.has(d) ? Math.min(24, dist * 0.25) : dist;
+    if (score < bestScore) { bestScore = score; best = { kind: 'prop', prop: d }; }
+  });
+  return best;
+}
+const SWAP_HEAVY_PROPS = ['classroom', 'shed'];
 function swapTap(x, y) {
   if (state.screen !== 'game' || state.dialogue || state.auraCharging) return false;
   if (state.swapCd > 0) return true;
-  const e = enemyAtScreen(x, y, 155);
-  if (!e || e.dead) {
+  const target = swapTargetAtScreen(x, y);
+  if (!target) {
     /* Miss keeps Swap armed, no cooldown, small clear feedback. */
     const gp = groundPointAtScreen(x, y);
     ringFx(gp, BOMB_AMBER, 1.1, 0.35);
-    els.abilityStatus.textContent = 'Tap a shape';
+    els.abilityStatus.textContent = 'Tap a shape or object';
     return false;
   }
   const oldPlayer = player.pos.clone();
-  const oldEnemy = e.pos.clone();
-  blinkStreak(oldPlayer, oldEnemy);
-  if (e.spec.boss) {
-    /* Boss resists being moved: orb blinks to the boss side,
-       bomb stays where the orb was. Still instant and responsive. */
-    const dir = oldPlayer.clone().sub(oldEnemy).setY(0);
-    if (dir.lengthSq() < 0.01) dir.set(0, 0, 1);
-    dir.normalize();
-    player.pos.copy(oldEnemy).addScaledVector(dir, e.spec.radius + 1.7).setY(0);
-    player.pos.x = THREE.MathUtils.clamp(player.pos.x, -ARENA.x, ARENA.x);
-    player.pos.z = THREE.MathUtils.clamp(player.pos.z, ARENA.zMin, ARENA.zMax);
-    makeBomb(oldPlayer, { timer: 1.0, kind: 'swap', attached: null,
-      damage: 85 * bombMult(), radius: 3.1 + state.aura * 0.01 });
+  const bombOpts = { timer: 1.0, kind: 'swap',
+    damage: 85 * bombMult(), radius: 3.1 + state.aura * 0.01 };
+  if (target.kind === 'enemy') {
+    const e = target.enemy;
+    const oldEnemy = e.pos.clone();
+    blinkStreak(oldPlayer, oldEnemy);
+    if (e.spec.boss) {
+      /* Boss resists being moved: orb blinks to the boss side,
+         bomb stays where the orb was. Still instant. */
+      const dir = oldPlayer.clone().sub(oldEnemy).setY(0);
+      if (dir.lengthSq() < 0.01) dir.set(0, 0, 1);
+      dir.normalize();
+      player.pos.copy(oldEnemy).addScaledVector(dir, e.spec.radius + 1.7).setY(0);
+      makeBomb(oldPlayer, Object.assign({ attached: null }, bombOpts));
+    } else {
+      player.pos.set(oldEnemy.x, 0, oldEnemy.z);
+      e.pos.set(oldPlayer.x, e.spec.hover, oldPlayer.z);
+      e.home.copy(e.pos);
+      e.vel.set(0, 0, 0);
+      /* Bomb rides on the enemy in its new position. */
+      makeBomb(e.pos.clone(), Object.assign({ attached: e }, bombOpts));
+    }
   } else {
-    player.pos.set(oldEnemy.x, 0, oldEnemy.z);
-    e.pos.set(oldPlayer.x, e.spec.hover, oldPlayer.z);
-    e.home.copy(e.pos);
-    e.vel.set(0, 0, 0);
-    /* Bomb rides on the enemy in its new position. */
-    makeBomb(e.pos.clone(), { timer: 1.0, kind: 'swap', attached: e,
-      damage: 85 * bombMult(), radius: 3.1 + state.aura * 0.01 });
+    const d = target.prop;
+    const oldProp = d.pos.clone();
+    blinkStreak(oldPlayer, oldProp);
+    if (SWAP_HEAVY_PROPS.includes(d.kind)) {
+      /* A building does not move. Orb blinks to its front, bomb
+         stays where the orb was and still damages the building. */
+      const dir = oldPlayer.clone().sub(oldProp).setY(0);
+      if (dir.lengthSq() < 0.01) dir.set(0, 0, 1);
+      dir.normalize();
+      player.pos.copy(oldProp).addScaledVector(dir, d.spec.radius + 1.55).setY(0);
+      makeBomb(oldPlayer, Object.assign({ directProp: d }, bombOpts));
+    } else {
+      /* Small and medium objects truly trade places, then the
+         bomb on the object in its new position explodes. */
+      player.pos.set(oldProp.x, 0, oldProp.z);
+      d.group.position.set(
+        THREE.MathUtils.clamp(oldPlayer.x, -ARENA.x + d.spec.radius * 0.5,
+          ARENA.x - d.spec.radius * 0.5),
+        d.group.position.y,
+        THREE.MathUtils.clamp(oldPlayer.z, ARENA.zMin + d.spec.radius * 0.5,
+          ARENA.zMax - d.spec.radius * 0.5));
+      makeBomb(d.pos.clone(), Object.assign({ attachedProp: d }, bombOpts));
+    }
+    ringFx(d.pos, BOMB_AMBER, Math.max(1.2, d.spec.radius), 0.4);
   }
+  player.pos.x = THREE.MathUtils.clamp(player.pos.x, -ARENA.x, ARENA.x);
+  player.pos.z = THREE.MathUtils.clamp(player.pos.z, ARENA.zMin, ARENA.zMax);
   player.vel.set(0, 0, 0);
   player.attackT = 1;
   player.iframes = Math.max(player.iframes, 0.7);
@@ -4044,12 +4331,16 @@ function updateBombs(dt) {
     if (bomb.attached && !bomb.attached.dead) {
       bomb.pos.set(bomb.attached.pos.x, bomb.attached.pos.y + 0.45, bomb.attached.pos.z);
     }
+    if (bomb.attachedProp && !bomb.attachedProp.dead) {
+      const d = bomb.attachedProp;
+      bomb.pos.set(d.pos.x, Math.min(1.15, d.spec.height * 0.55), d.pos.z);
+    }
     const blinkRate = bomb.t < 0.35 ? 22 : 9;
     const on = Math.sin(state.time * blinkRate) > 0;
     bomb.light.material.color.setHex(on ? BOMB_AMBER : 0x7a5a1d);
     bomb.halo.material.opacity = on ? 0.85 : 0.25;
     const pulse = 1 + Math.sin(state.time * blinkRate) * 0.12;
-    bomb.group.scale.setScalar(pulse);
+    bomb.group.scale.setScalar(pulse * (bomb.fxScale || 1));
     bomb.beepT -= dt;
     if (bomb.beepT <= 0) {
       bomb.beepT = bomb.t < 0.35 ? 0.14 : 0.34;
@@ -4062,6 +4353,511 @@ function updateBombs(dt) {
   }
 }
 
+/* ============================================================
+   SPACE-BENDER (Orb 4, violet): defense. Draw bent space like
+   a mirror mesh wall. Shapes cannot pass, they slide around
+   it. A circle isolates. Space contracts near a bend, pulling
+   shapes together. Long or held bends crack, then explode.
+   A second bend touching the first sets both off. Crack jump
+   teleports the orb to a tapped crack in space.
+   ============================================================ */
+const BEND_VIOLET = 0xa78bfa;
+let bends = [];
+let crackFx = [];
+const bendGridTex = canvasTexture(128, 128, (ctx, w, h) => {
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = 'rgba(124,92,255,0.16)';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(230,220,255,0.85)';
+  ctx.lineWidth = 3;
+  for (let i = 0; i <= 4; i++) {
+    ctx.beginPath(); ctx.moveTo(i * w / 4, 0); ctx.lineTo(i * w / 4, h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, i * h / 4); ctx.lineTo(w, i * h / 4); ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(167,139,250,0.65)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(w, 0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w, h); ctx.stroke();
+});
+bendGridTex.wrapS = bendGridTex.wrapT = THREE.RepeatWrapping;
+function bendHint() {
+  const b = state.bend;
+  if (b.drawing) return b.drawing.strain > 0.72 ? 'Cracking' : 'Bending space';
+  if (b.cd > 0) return 'Bend refilling';
+  return 'Draw a bend';
+}
+function bendMaxLength() { return 22 + state.aura * 0.08; }
+function bendLength(points) {
+  let len = 0;
+  for (let i = 1; i < points.length; i++) {
+    len += Math.hypot(points[i].x - points[i - 1].x,
+      points[i].z - points[i - 1].z);
+  }
+  return len;
+}
+function nearestOnBend(bend, pos) {
+  let best = null, bestD = 1e9;
+  for (let i = 1; i < bend.points.length; i++) {
+    const a = bend.points[i - 1], b = bend.points[i];
+    const abx = b.x - a.x, abz = b.z - a.z;
+    const len2 = abx * abx + abz * abz;
+    let t = len2 > 0 ? ((pos.x - a.x) * abx + (pos.z - a.z) * abz) / len2 : 0;
+    t = THREE.MathUtils.clamp(t, 0, 1);
+    const px = a.x + abx * t, pz = a.z + abz * t;
+    const d = Math.hypot(pos.x - px, pos.z - pz);
+    if (d < bestD) {
+      bestD = d;
+      const segLen = Math.sqrt(len2) || 1;
+      best = { x: px, z: pz, dist: d,
+        tangent: { x: abx / segLen, z: abz / segLen },
+        normal: { x: -abz / segLen, z: abx / segLen } };
+    }
+  }
+  return best;
+}
+function segmentsTouch(a, b, c, d) {
+  const orient = (p, q, r) =>
+    (q.x - p.x) * (r.z - p.z) - (q.z - p.z) * (r.x - p.x);
+  const o1 = orient(a, b, c), o2 = orient(a, b, d);
+  const o3 = orient(c, d, a), o4 = orient(c, d, b);
+  if (o1 * o2 < 0 && o3 * o4 < 0) return true;
+  const near = (p, q, r) => distToSegmentXZ(p, q, r) < 0.65;
+  return near(a, c, d) || near(b, c, d) || near(c, a, b) || near(d, a, b);
+}
+function bendsTouch(a, b) {
+  for (let i = 1; i < a.points.length; i++) {
+    for (let j = 1; j < b.points.length; j++) {
+      if (segmentsTouch(a.points[i - 1], a.points[i],
+          b.points[j - 1], b.points[j])) return true;
+    }
+  }
+  return false;
+}
+function buildBendMesh(bend) {
+  while (bend.group.children.length) {
+    const child = bend.group.children.pop();
+    bend.group.remove(child);
+    if (child.geometry) child.geometry.dispose();
+    if (child.material && child.material !== bend.meshMat &&
+        child.material !== bend.crackMat) child.material.dispose();
+  }
+  const pts = bend.points;
+  if (pts.length < 2) return;
+  const height = bend.height;
+  const verts = [], uvs = [], idx = [];
+  let travelled = 0;
+  pts.forEach((pt, i) => {
+    if (i > 0) travelled += Math.hypot(pt.x - pts[i - 1].x, pt.z - pts[i - 1].z);
+    const next = pts[Math.min(pts.length - 1, i + 1)];
+    const prev = pts[Math.max(0, i - 1)];
+    const dx = next.x - prev.x, dz = next.z - prev.z;
+    const len = Math.hypot(dx, dz) || 1;
+    const warp = Math.sin(i * 1.65) * 0.16 * bend.fxScale;
+    const wx = pt.x + (-dz / len) * warp;
+    const wz = pt.z + (dx / len) * warp;
+    verts.push(wx, 0.06, wz, wx, height, wz);
+    uvs.push(travelled / 1.15, 0, travelled / 1.15, 1);
+    if (i > 0) {
+      const a = (i - 1) * 2;
+      idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(idx);
+  const curtain = new THREE.Mesh(geo, bend.meshMat);
+  curtain.renderOrder = 5;
+  bend.group.add(curtain);
+  /* Mirror shards floating in the warped mesh */
+  const shardMat = new THREE.MeshStandardMaterial({
+    color: 0xd8ccff, roughness: 0.08, metalness: 0.85,
+    emissive: 0x6d4bd8, emissiveIntensity: 0.9, flatShading: true,
+    transparent: true, opacity: 0.92 });
+  bend.shardMat = shardMat;
+  pts.forEach((pt, i) => {
+    if (i % 2) return;
+    const shard = new THREE.Mesh(new THREE.OctahedronGeometry(0.17 * bend.fxScale), shardMat);
+    shard.position.set(pt.x, height * (0.35 + (i % 4) * 0.16), pt.z);
+    shard.scale.set(0.5, 1.6, 0.25);
+    shard.rotation.set(0.4, i * 1.3, 0.5);
+    bend.group.add(shard);
+  });
+  /* Jagged cracks, brighter as strain grows */
+  const crackPts = [];
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    let px = (a.x + b.x) / 2, pz = (a.z + b.z) / 2, py = height * 0.92;
+    for (let k = 0; k < 3; k++) {
+      const nx = px + (Math.random() - 0.5) * 0.5;
+      const nz = pz + (Math.random() - 0.5) * 0.5;
+      const ny = py - height * 0.28;
+      crackPts.push(px, py, pz, nx, ny, nz);
+      px = nx; pz = nz; py = ny;
+    }
+  }
+  const crackGeo = new THREE.BufferGeometry();
+  crackGeo.setAttribute('position', new THREE.Float32BufferAttribute(crackPts, 3));
+  const cracks = new THREE.LineSegments(crackGeo, bend.crackMat);
+  cracks.renderOrder = 6;
+  bend.group.add(cracks);
+  /* Ground shadow strip so the wall reads on the field */
+  const gVerts = [], gIdx = [];
+  pts.forEach((pt, i) => {
+    const next = pts[Math.min(pts.length - 1, i + 1)];
+    const prev = pts[Math.max(0, i - 1)];
+    const dx = next.x - prev.x, dz = next.z - prev.z;
+    const len = Math.hypot(dx, dz) || 1;
+    const nx = -dz / len * 0.34, nz = dx / len * 0.34;
+    gVerts.push(pt.x - nx, 0.07, pt.z - nz, pt.x + nx, 0.07, pt.z + nz);
+    if (i > 0) {
+      const a = (i - 1) * 2;
+      gIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+  });
+  const gGeo = new THREE.BufferGeometry();
+  gGeo.setAttribute('position', new THREE.Float32BufferAttribute(gVerts, 3));
+  gGeo.setIndex(gIdx);
+  const strip = new THREE.Mesh(gGeo, new THREE.MeshBasicMaterial({
+    color: BEND_VIOLET, transparent: true, opacity: 0.2,
+    side: THREE.DoubleSide, depthWrite: false,
+    blending: THREE.AdditiveBlending }));
+  strip.renderOrder = 2;
+  bend.group.add(strip);
+}
+function refreshBendStrain(bend) {
+  bend.length = bendLength(bend.points);
+  bend.strain = bend.length / bendMaxLength() + (bend.holdStrain || 0);
+  if (bend.crackMat) {
+    bend.crackMat.opacity = bend.strain < 0.55 ? 0 :
+      Math.min(0.98, (bend.strain - 0.55) * 1.9);
+  }
+  if (bend.meshMat) {
+    bend.meshMat.opacity = 0.42 + Math.min(0.3, bend.strain * 0.28);
+  }
+}
+function makeBend(point) {
+  const fxScale = auraFxScale();
+  const bend = {
+    points: [point], length: 0, closed: false, drawing: true,
+    life: 7, maxLife: 7, explodeAtEnd: false,
+    strain: 0, holdStrain: 0, lastMoveT: state.time,
+    fxScale, height: 1.65 * fxScale,
+    group: new THREE.Group(),
+    meshMat: new THREE.MeshBasicMaterial({
+      map: bendGridTex, color: 0xc4b5fd, transparent: true, opacity: 0.48,
+      side: THREE.DoubleSide, depthWrite: false,
+      blending: THREE.AdditiveBlending }),
+    crackMat: new THREE.LineBasicMaterial({
+      color: 0xffffff, transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false })
+  };
+  scene.add(bend.group);
+  bends.push(bend);
+  state.fxMetrics.bend = { fxScale, height: bend.height,
+    shardSize: 0.17 * fxScale };
+  return bend;
+}
+function removeBend(bend) {
+  const i = bends.indexOf(bend);
+  if (i >= 0) bends.splice(i, 1);
+  scene.remove(bend.group);
+  if (state.bend.drawing === bend) state.bend.drawing = null;
+}
+function clearBends() {
+  bends.slice().forEach(removeBend);
+  crackFx.forEach(c => scene.remove(c.group));
+  crackFx = [];
+  state.bend = { cd: 0, drawing: null };
+  state.crackCd = 0;
+}
+function explodeBend(bend, reason) {
+  if (!bends.includes(bend)) return;
+  const fxScale = bend.fxScale || 1;
+  bend.points.forEach((pt, i) => {
+    if (i % 2) return;
+    burst(new THREE.Vector3(pt.x, bend.height * 0.55, pt.z),
+      BEND_VIOLET, Math.round(7 * fxScale), 3.6 * fxScale, 0.1 * fxScale, 0.5);
+    burst(new THREE.Vector3(pt.x, bend.height * 0.7, pt.z),
+      0xffffff, Math.round(4 * fxScale), 2.8 * fxScale, 0.07 * fxScale, 0.38);
+  });
+  const mid = bend.points[Math.floor(bend.points.length / 2)];
+  ringFx(new THREE.Vector3(mid.x, 0, mid.z), BEND_VIOLET,
+    2.8 * fxScale, 0.55);
+  state.shake = Math.max(state.shake, 0.3);
+  sfx.boom();
+  scatterBystanders(new THREE.Vector3(mid.x, 0, mid.z), 8);
+  enemies.forEach(e => {
+    if (e.dead) return;
+    const near = nearestOnBend(bend, e.pos);
+    if (near && near.dist < 2.7 + e.spec.radius) {
+      const away = e.pos.clone().sub(new THREE.Vector3(near.x, 0, near.z)).setY(0);
+      if (away.lengthSq() < 0.01) away.set(0, 0, 1);
+      away.normalize();
+      damageEnemy(e, (e.spec.boss ? 34 : 62) * auraMult(),
+        { knock: 6, big: true, color: BEND_VIOLET });
+      e.vel.addScaledVector(away, e.spec.boss ? 2.5 : 7);
+    }
+  });
+  activeDestructibles().forEach(d => {
+    if (d.dead) return;
+    const near = nearestOnBend(bend, d.pos);
+    if (near && near.dist < 2.3 + d.spec.radius) {
+      damageDestructible(d, 52 * auraMult(), { big: true,
+        at: d.pos.clone().add(new THREE.Vector3(0, d.spec.height * 0.5, 0)) });
+    }
+  });
+  removeBend(bend);
+  state.bend.cd = Math.max(state.bend.cd, 0.8);
+  updateAbilityButtons();
+}
+function beginBend(x, y) {
+  if (state.screen !== 'game' || state.dialogue || state.auraCharging) return false;
+  if (state.bend.cd > 0 || state.bend.drawing) return true;
+  const point = groundPointAtScreen(x, y).setY(0);
+  point.x = THREE.MathUtils.clamp(point.x, -ARENA.x, ARENA.x);
+  point.z = THREE.MathUtils.clamp(point.z, ARENA.zMin, ARENA.zMax);
+  state.bend.drawing = makeBend({ x: point.x, z: point.z });
+  sfx.blip(660);
+  updateAbilityButtons();
+  return true;
+}
+function extendBend(x, y) {
+  const bend = state.bend.drawing;
+  if (!bend) return;
+  const point = groundPointAtScreen(x, y).setY(0);
+  point.x = THREE.MathUtils.clamp(point.x, -ARENA.x, ARENA.x);
+  point.z = THREE.MathUtils.clamp(point.z, ARENA.zMin, ARENA.zMax);
+  const last = bend.points[bend.points.length - 1];
+  if (Math.hypot(point.x - last.x, point.z - last.z) < 0.45) return;
+  bend.points.push({ x: point.x, z: point.z });
+  bend.lastMoveT = state.time;
+  buildBendMesh(bend);
+  refreshBendStrain(bend);
+  if (Math.random() < 0.55) {
+    emberFx(new THREE.Vector3(point.x, bend.height * 0.7, point.z),
+      new THREE.Vector3(0, 0.7, 0), 0.055 * bend.fxScale, 0.4, BEND_VIOLET);
+  }
+  updateAbilityButtons();
+  if (bend.strain > 1.12) explodeBend(bend, 'overstretch');
+}
+function finishBend() {
+  const bend = state.bend.drawing;
+  if (!bend) return;
+  state.bend.drawing = null;
+  bend.drawing = false;
+  refreshBendStrain(bend);
+  if (bend.length < 1.2) { removeBend(bend); updateAbilityButtons(); return; }
+  const first = bend.points[0], last = bend.points[bend.points.length - 1];
+  const loopGap = Math.hypot(last.x - first.x, last.z - first.z);
+  if (loopGap < 1.7 && bend.length > 6.5) {
+    /* A closed loop isolates what is inside, cracks growing,
+       then the loop explodes along the bend. */
+    bend.closed = true;
+    bend.points.push({ x: first.x, z: first.z });
+    bend.life = 3.4; bend.maxLife = 3.4;
+    bend.explodeAtEnd = true;
+    bend.holdStrain = Math.max(bend.holdStrain, 0.3);
+    buildBendMesh(bend);
+    refreshBendStrain(bend);
+  }
+  consumeAura(10);
+  state.bend.cd = Math.max(state.bend.cd, 1.15);
+  sfx.special();
+  /* A second bend touching an existing bend sets both off. */
+  const touched = bends.filter(other => other !== bend && bendsTouch(bend, other));
+  if (touched.length) {
+    touched.forEach(other => explodeBend(other, 'touched'));
+    explodeBend(bend, 'touched');
+  }
+  updateAbilityButtons();
+}
+function applyBendBarrier(e, oldPos, dt) {
+  if (!bends.length || e.magnetized) return;
+  if (e.bendPassT > 0) { e.bendPassT -= dt; return; }
+  let contact = false;
+  bends.forEach(bend => {
+    if (!bends.includes(bend)) return;
+    const nearNew = nearestOnBend(bend, e.pos);
+    const nearOld = nearestOnBend(bend, oldPos);
+    if (!nearNew || !nearOld) return;
+    const clear = e.spec.radius + 0.18;
+    let crossed = false;
+    for (let i = 1; i < bend.points.length; i++) {
+      const a = bend.points[i - 1], b = bend.points[i];
+      const sideOld = (b.x - a.x) * (oldPos.z - a.z) -
+        (b.z - a.z) * (oldPos.x - a.x);
+      const sideNew = (b.x - a.x) * (e.pos.z - a.z) -
+        (b.z - a.z) * (e.pos.x - a.x);
+      if (sideOld * sideNew < 0 &&
+          distToSegmentXZ(oldPos, a, b) < 1.4 &&
+          distToSegmentXZ(e.pos, a, b) < 1.4) crossed = true;
+    }
+    if (!crossed && nearNew.dist >= clear) return;
+    if (nearOld.dist < clear * 0.55 && !crossed) return;
+    contact = true;
+    if (e.spec.boss) {
+      e.bendBlockT = (e.bendBlockT || 0) + dt;
+      e.vel.multiplyScalar(0.55);
+      if (e.bendBlockT > 1.1) {
+        /* Bosses are blocked briefly, never trapped forever. */
+        e.bendBlockT = 0;
+        e.bendPassT = 0.9;
+        bend.holdStrain = (bend.holdStrain || 0) + 0.38;
+        refreshBendStrain(bend);
+        if (bend.strain > 1.08) explodeBend(bend, 'boss');
+        return;
+      }
+    }
+    const sideSign = ((e.pos.x - nearNew.x) * nearNew.normal.x +
+      (e.pos.z - nearNew.z) * nearNew.normal.z) >= 0 ? 1 : -1;
+    const oldSign = ((oldPos.x - nearOld.x) * nearOld.normal.x +
+      (oldPos.z - nearOld.z) * nearOld.normal.z) >= 0 ? 1 : -1;
+    const sign = crossed ? oldSign : sideSign;
+    e.pos.x = nearNew.x + nearNew.normal.x * sign * clear;
+    e.pos.z = nearNew.z + nearNew.normal.z * sign * clear;
+    /* Slide along the bend instead of passing through. */
+    const tangentVel = e.vel.x * nearNew.tangent.x +
+      e.vel.z * nearNew.tangent.z;
+    let slide = tangentVel;
+    if (Math.abs(slide) < 0.7) {
+      const toPlayer = player.pos.clone().sub(e.pos).setY(0);
+      const along = toPlayer.x * nearNew.tangent.x +
+        toPlayer.z * nearNew.tangent.z;
+      slide = (along >= 0 ? 1 : -1) * Math.max(1.1, e.spec.speed * 0.55);
+    }
+    e.vel.x = nearNew.tangent.x * slide;
+    e.vel.z = nearNew.tangent.z * slide;
+    e.bendContact = true;
+  });
+  if (!contact) e.bendBlockT = 0;
+}
+function crackVisual(pos, fxScale) {
+  const group = new THREE.Group();
+  const pts = [];
+  for (let branch = 0; branch < 6; branch++) {
+    const a = branch / 6 * Math.PI * 2 + Math.random() * 0.5;
+    let px = pos.x, pz = pos.z, py = 1.15;
+    for (let k = 0; k < 3; k++) {
+      const nx = px + Math.cos(a) * 0.42 * fxScale + (Math.random() - 0.5) * 0.25;
+      const nz = pz + Math.sin(a) * 0.42 * fxScale + (Math.random() - 0.5) * 0.25;
+      const ny = Math.max(0.12, py - 0.38);
+      pts.push(px, py, pz, nx, ny, nz);
+      px = nx; pz = nz; py = ny;
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({
+    color: 0xffffff, transparent: true, opacity: 0.95,
+    blending: THREE.AdditiveBlending, depthWrite: false }));
+  lines.renderOrder = 6;
+  group.add(lines);
+  for (let i = 0; i < 7; i++) {
+    const shard = new THREE.Mesh(new THREE.OctahedronGeometry(0.15 * fxScale),
+      new THREE.MeshStandardMaterial({ color: 0xd8ccff, roughness: 0.08,
+        metalness: 0.85, emissive: 0x6d4bd8, emissiveIntensity: 0.9,
+        flatShading: true, transparent: true, opacity: 0.95 }));
+    const a = i / 7 * Math.PI * 2;
+    shard.position.set(pos.x + Math.cos(a) * 0.55 * fxScale,
+      0.55 + (i % 3) * 0.35, pos.z + Math.sin(a) * 0.55 * fxScale);
+    shard.scale.set(0.5, 1.6, 0.25);
+    shard.rotation.set(0.4, a, 0.5);
+    group.add(shard);
+  }
+  scene.add(group);
+  crackFx.push({ group, t: 1.25, maxT: 1.25 });
+  ringFx(pos, BEND_VIOLET, 2.4 * fxScale, 0.5);
+  burst(pos.clone().add(new THREE.Vector3(0, 0.8, 0)), BEND_VIOLET,
+    Math.round(12 * fxScale), 3.4 * fxScale, 0.09 * fxScale, 0.45);
+}
+function crackJumpTap(x, y) {
+  if (state.screen !== 'game' || state.dialogue || state.auraCharging) return false;
+  if (state.crackCd > 0) return true;
+  const point = groundPointAtScreen(x, y).setY(0);
+  point.x = THREE.MathUtils.clamp(point.x, -ARENA.x + 0.5, ARENA.x - 0.5);
+  point.z = THREE.MathUtils.clamp(point.z, ARENA.zMin + 0.5, ARENA.zMax - 0.5);
+  const fxScale = auraFxScale();
+  crackVisual(player.pos.clone(), fxScale);
+  blinkStreak(player.pos.clone(), point.clone());
+  player.pos.copy(point);
+  player.vel.set(0, 0, 0);
+  player.attackT = 1;
+  player.iframes = Math.max(player.iframes, 0.55);
+  crackVisual(point.clone(), fxScale);
+  enemies.forEach(e => {
+    if (!e.dead && e.pos.distanceTo(point) < 2.6 + e.spec.radius) {
+      damageEnemy(e, (e.spec.boss ? 14 : 26) * auraMult(),
+        { knock: 5, color: BEND_VIOLET });
+    }
+  });
+  scatterBystanders(point, 6);
+  state.crackCd = 2.2;
+  state.shake = Math.max(state.shake, 0.14);
+  sfx.special();
+  consumeAura(8);
+  updateAbilityButtons();
+  return true;
+}
+function updateBends(dt) {
+  state.bend.cd = Math.max(0, state.bend.cd - dt);
+  state.crackCd = Math.max(0, state.crackCd - dt);
+  const drawing = state.bend.drawing;
+  if (drawing && state.time - drawing.lastMoveT > 0.7) {
+    /* Holding strain cracks the bend, then it explodes. */
+    drawing.holdStrain += dt * 0.16;
+    refreshBendStrain(drawing);
+    updateAbilityButtons();
+    if (drawing.strain > 1.12) explodeBend(drawing, 'held');
+  }
+  bends.slice().forEach(bend => {
+    if (bend.drawing) return;
+    bend.life -= dt;
+    if (bend.explodeAtEnd) {
+      bend.holdStrain += dt * 0.1;
+      refreshBendStrain(bend);
+    }
+    const fade = bend.life < 0.8 ? Math.max(0, bend.life / 0.8) : 1;
+    bend.meshMat.opacity = (0.42 + Math.min(0.3, bend.strain * 0.28)) * fade;
+    if (bend.shardMat) bend.shardMat.opacity = 0.92 * fade;
+    bend.group.children.forEach((child, i) => {
+      if (child.geometry && child.geometry.type === 'OctahedronGeometry') {
+        child.rotation.y += dt * 2.2;
+        child.position.y += Math.sin(state.time * 3 + i) * dt * 0.12;
+      }
+    });
+    if (bend.life <= 0) {
+      if (bend.explodeAtEnd) explodeBend(bend, 'loop');
+      else removeBend(bend);
+      updateAbilityButtons();
+      return;
+    }
+    /* Bent space contracts: shapes near the bend are pulled
+       toward it, so a bend between shapes pulls them together. */
+    if (state.screen === 'game' && !state.dialogue && !bend.closed) {
+      enemies.forEach(e => {
+        if (e.dead || e.magnetized) return;
+        const near = nearestOnBend(bend, e.pos);
+        if (!near || near.dist > 4.6 || near.dist < 0.68) return;
+        const pull = 2.3 * bend.fxScale * (1 - near.dist / 5.2) *
+          (e.spec.boss ? 0.3 : 1);
+        const dx = near.x - e.pos.x, dz = near.z - e.pos.z;
+        const len = Math.hypot(dx, dz) || 1;
+        e.pos.x += dx / len * pull * dt;
+        e.pos.z += dz / len * pull * dt;
+      });
+    }
+  });
+  for (let i = crackFx.length - 1; i >= 0; i--) {
+    const c = crackFx[i];
+    c.t -= dt;
+    c.group.children.forEach(child => {
+      if (child.material) child.material.opacity = Math.max(0, c.t / c.maxT) * 0.95;
+    });
+    if (c.t <= 0) { scene.remove(c.group); crackFx.splice(i, 1); }
+  }
+}
+
 /* ---------- HUD and screens ---------- */
 function fmtTime(s) {
   const m = Math.floor(s / 60), sec = Math.floor(s % 60);
@@ -4071,9 +4867,9 @@ function updateHud() {
   const pct = Math.max(0, state.playerHp / state.playerMaxHp * 100);
   els.hpFill.style.width = pct + '%';
   els.hpFill.classList.toggle('low', pct < 32);
-  els.hpName.textContent = player.cfg.name + ' HP';
+  els.hpName.textContent = player.cfg.name;
   els.timer.textContent = fmtTime(state.timer);
-  els.wave.textContent = 'Level ' + state.level.id + ' · ' + currentFlow().name;
+  els.wave.textContent = 'Level ' + state.level.id + ' · ' + (state.level.id === 2 ? 'Park' : 'School');
   els.leftCount.textContent = shapesRemaining();
   const boss = enemies.filter(e => !e.dead && e.spec.boss)
     .sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0];
@@ -4091,7 +4887,7 @@ function updateAbilityButtons() {
     btn.style.display = (name === 'aura' || owned.includes(name)) ? '' : 'none';
     btn.classList.toggle('armed', state.ability === name);
   });
-  const labels = { fireball: 'Fire', slash: 'Slash', magnetize: magnetHint(), swap: state.aura >= 100 ? 'Nuke ready' : 'Tap a shape', plant: plantHint(), pulse: 'Pulse' };
+  const labels = { fireball: 'Fire', slash: 'Slash', magnetize: magnetHint(), swap: state.aura >= 100 ? 'Nuke ready' : 'Tap a shape or object', plant: plantHint(), bend: bendHint(), crack: state.crackCd > 0 ? 'Crack refilling' : 'Tap to crack jump', pulse: 'Pulse' };
   const swapName = document.getElementById('swap-name');
   if (swapName) swapName.textContent = state.aura >= 100 && player.cfg.id === 'orb3' ? 'Nuke' : 'Swap';
   const pips = document.getElementById('plant-pips');
@@ -4100,7 +4896,16 @@ function updateAbilityButtons() {
   const pulse = els.abilityBtns.pulse;
   pulse.style.setProperty('--cd', state.specials[0].cd > 0 ? state.specials[0].cd / state.specials[0].max : 0);
   pulse.classList.toggle('armed', state.specials[0].cd <= 0 && state.screen === 'game');
+  const bendBtn = els.abilityBtns.bend;
+  const bendFrac = state.bend.drawing
+    ? Math.min(1, state.bend.drawing.strain)
+    : (state.bend.cd > 0 ? state.bend.cd / 1.15 : 0);
+  bendBtn.style.setProperty('--cd', bendFrac);
+  els.abilityBtns.crack.style.setProperty('--cd',
+    state.crackCd > 0 ? state.crackCd / 2.2 : 0);
   const colour = hexCss(player.cfg.colors.accent);
+  document.documentElement.style.setProperty('--orb-accent', colour);
+  updateDashButton();
   els.auraFill.style.width = state.aura + '%';
   els.auraFill.style.background = colour;
   els.auraBallFill.style.height = state.aura + '%';
@@ -4165,10 +4970,11 @@ function startLevel(levelId) {
   state.running = false;
   state.ability = player.cfg.abilities[0]; state.fireCd = 0;
   state.aura = 0; state.auraCharging = false; state.auraTier = 0; state.auraFull = false;
-  clearMagnet(); clearBombs();
+  clearMagnet(); clearBombs(); clearBends();
   state.level = { id, flow: 0, phase: 'intro', shapesCleared: 0, spawnedInPhase: 0, bossSpawned: false, bossDown: false, spawnT: 0, graceT: 0, checkpoint: 0, checkpointCleared: 0, spawnLog: [], flowSpeed: 1, flowPaused: false, phaseT: 0 };
   state.dialogue = null;
   els.dialogue.classList.add('hidden');
+  els.hud.classList.remove('dialogue-open');
   clearEnemies();
   placeBystandersWholeField();
   showScreen('game');
@@ -4180,9 +4986,6 @@ function startLevel(levelId) {
        their time before they start coming. */
     state.level.graceT = 3.2;
     state.level.spawnT = 0.7;
-    els.zoneHint.classList.add('show');
-    els.moveLabel.classList.add('show');
-    setTimeout(() => { els.zoneHint.classList.remove('show'); els.moveLabel.classList.remove('show'); }, 4200);
     updateHud();
   });
 }
@@ -4201,6 +5004,7 @@ function retryPhase() {
   clearEnemies();
   clearBombs();
   clearMagnet();
+  clearBends();
   showScreen('game');
   enterFlowPhase(state.level.checkpoint, { firstDelay: 0.9, checkpoint: false });
   state.level.checkpointCleared = state.level.shapesCleared;
@@ -4345,6 +5149,8 @@ els.abilityBtns.slash.addEventListener('pointerdown', e => { e.stopPropagation()
 els.abilityBtns.magnetize.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('magnetize'); });
 els.abilityBtns.swap.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); if (state.aura >= 100 && player.cfg.id === 'orb3') triggerNuke(); else armAbility('swap'); });
 els.abilityBtns.plant.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('plant'); });
+els.abilityBtns.bend.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('bend'); });
+els.abilityBtns.crack.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('crack'); });
 els.abilityBtns.pulse.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); doSpecial(0); });
 els.abilityBtns.aura.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); startAuraCharge(); });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(evName =>
@@ -4354,10 +5160,10 @@ $('d-skip').addEventListener('pointerdown', e => { e.stopPropagation(); endDialo
 
 /* ============================================================
    Controls, exactly as Maxwell described:
-   bottom third = invisible movement joystick, quick flick
-   left or right = dash. Top two thirds = attack zone: tap an
-   enemy for a quick shot, draw across it for a slash, hold on
-   it to charge a bigger blast.
+   a fixed glossy sphere toggle centred at the bottom moves the
+   orb, and only that sphere does. Dash button bottom left.
+   Ability icons right side, clear of the sphere. Everywhere
+   else is attack space. The page itself never scrolls.
    ============================================================ */
 const raycaster = new THREE.Raycaster();
 function enemyAtScreen(x, y, forgivingPx) {
@@ -4383,70 +5189,144 @@ function enemyAtScreen(x, y, forgivingPx) {
   return null;
 }
 
-const movePointer = { id: null, startX: 0, startY: 0, x: 0, y: 0, startT: 0, dashed: false };
+const movePointer = { id: null, dx: 0, dy: 0, mag: 0 };
 const attackPointer = { id: null, startX: 0, startY: 0, x: 0, y: 0, startT: 0, points: [], screenPoints: [], hitIds: new Set(), pathLen: 0 };
 const keys = {};
-const pendingPlantTaps = new Map();
 let lastTapKey = { key: '', t: 0 };
 
-function tryDash(dirX) {
-  if (player.dashCd > 0 || state.screen !== 'game' || state.dialogue) return;
+function updateDashButton() {
+  if (!els.dashBtn) return;
+  const frac = player.dashCd > 0 ? Math.min(1, player.dashCd / 0.65) : 0;
+  els.dashBtn.style.setProperty('--cd', frac);
+  els.dashBtn.style.opacity = frac > 0 ? '0.72' : '1';
+}
+function tryDashVector(dx, dz) {
+  if (player.dashCd > 0 || state.screen !== 'game' || state.dialogue) return false;
+  const len = Math.hypot(dx, dz);
+  if (len < 0.01) return false;
   player.dashT = 0.18;
   player.dashCd = 0.65;
-  player.dashDir.set(dirX, 0, 0);
-  player.facing = Math.atan2(dirX, 0.35);
+  player.dashDir.set(dx / len, 0, dz / len);
+  player.lastMoveDir.copy(player.dashDir);
+  player.facing = Math.atan2(player.dashDir.x, player.dashDir.z);
   sfx.dash();
+  updateDashButton();
+  return true;
 }
-function startMovePointer(e, rect, y) {
+function tryDash(dirX) { return tryDashVector(dirX, 0); }
+function keyMoveVector() {
+  let x = 0, y = 0;
+  if (keys['a'] || keys['arrowleft']) x -= 1;
+  if (keys['d'] || keys['arrowright']) x += 1;
+  if (keys['w'] || keys['arrowup']) y -= 1;
+  if (keys['s'] || keys['arrowdown']) y += 1;
+  return { x, y };
+}
+function dashFromButton() {
+  if (movePointer.id !== null && movePointer.mag > 0.12) {
+    return tryDashVector(movePointer.dx, movePointer.dy);
+  }
+  const kv = keyMoveVector();
+  if (kv.x || kv.y) return tryDashVector(kv.x, kv.y);
+  if (player.vel.length() > 1) return tryDashVector(player.vel.x, player.vel.z);
+  if (player.lastMoveDir.lengthSq() > 0.01) {
+    return tryDashVector(player.lastMoveDir.x, player.lastMoveDir.z);
+  }
+  return tryDashVector(Math.sin(player.facing), Math.cos(player.facing));
+}
+
+/* Centre sphere toggle: short throw, small deadzone, full speed
+   with a modest thumb drag. The knob clamps inside the sphere
+   even if the thumb slides past it. */
+const JOY_DEADZONE = 5, JOY_FULL = 30, JOY_KNOB_MAX = 34;
+function setJoystickFromEvent(e) {
+  const r = els.joystick.getBoundingClientRect();
+  const dx = e.clientX - (r.left + r.width / 2);
+  const dy = e.clientY - (r.top + r.height / 2);
+  const len = Math.hypot(dx, dy);
+  if (len <= JOY_DEADZONE) {
+    movePointer.dx = 0; movePointer.dy = 0; movePointer.mag = 0;
+  } else {
+    const mag = Math.min(1, Math.pow((len - JOY_DEADZONE) /
+      (JOY_FULL - JOY_DEADZONE), 0.75));
+    movePointer.dx = dx / len; movePointer.dy = dy / len;
+    movePointer.mag = mag;
+  }
+  const knob = Math.min(len, JOY_KNOB_MAX);
+  const kx = len > 0.01 ? dx / len * knob : 0;
+  const ky = len > 0.01 ? dy / len * knob : 0;
+  els.joystickNub.style.transform =
+    'translate(calc(-50% + ' + kx + 'px), calc(-50% + ' + ky + 'px))';
+}
+function resetJoystick() {
+  movePointer.id = null;
+  movePointer.dx = 0; movePointer.dy = 0; movePointer.mag = 0;
+  if (els.joystick) els.joystick.classList.remove('active');
+  if (els.joystickNub) {
+    els.joystickNub.style.transform = 'translate(-50%,-50%)';
+  }
+}
+els.joystick.addEventListener('pointerdown', e => {
+  e.preventDefault(); e.stopPropagation();
+  ensureAudio();
+  if (state.screen !== 'game' || state.dialogue || movePointer.id !== null) return;
   movePointer.id = e.pointerId;
-  movePointer.startX = movePointer.x = e.clientX;
-  movePointer.startY = movePointer.y = e.clientY;
-  movePointer.startT = performance.now();
-  movePointer.dashed = false;
-  els.joystick.style.display = 'block';
-  els.joystick.style.left = (e.clientX - rect.left) + 'px';
-  els.joystick.style.top = y + 'px';
-  els.joystickNub.style.transform = 'translate(-50%,-50%)';
-}
+  els.joystick.classList.add('active');
+  try { els.joystick.setPointerCapture(e.pointerId); } catch (err) {}
+  setJoystickFromEvent(e);
+});
+els.joystick.addEventListener('pointermove', e => {
+  e.preventDefault(); e.stopPropagation();
+  if (e.pointerId === movePointer.id) setJoystickFromEvent(e);
+});
+['pointerup', 'pointercancel'].forEach(evName =>
+  els.joystick.addEventListener(evName, e => {
+    e.preventDefault(); e.stopPropagation();
+    if (e.pointerId === movePointer.id) resetJoystick();
+  }));
+els.dashBtn.addEventListener('pointerdown', e => {
+  e.preventDefault(); e.stopPropagation();
+  ensureAudio();
+  dashFromButton();
+});
+
+/* Page lock: no pull to refresh, no scroll, no pinch zoom
+   stealing play, especially dragging down on the sphere. */
+document.addEventListener('touchmove', e => {
+  if (state.screen === 'game' || state.dialogue) e.preventDefault();
+}, { passive: false });
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
+frame.addEventListener('dblclick', e => e.preventDefault());
+
 frame.addEventListener('pointerdown', e => {
   ensureAudio();
   if (state.screen !== 'game' || state.dialogue) return;
+  if (state.auraCharging) return;
   const rect = frame.getBoundingClientRect();
-  const y = e.clientY - rect.top;
-  const bottom = y > rect.height * (2 / 3);
-  if (state.auraCharging) {
-    if (bottom && movePointer.id === null) startMovePointer(e, rect, y);
-    return;
-  }
-  /* Armed tap abilities work anywhere on screen, including the
-     bottom third where shapes near the orb appear. Every finger
-     counts, so plant points can be tapped together or fast. */
-  if (state.ability === 'plant') {
-    if (bottom && movePointer.id === null) {
-      /* A quick bottom tap plants. A drag becomes the joystick. */
-      pendingPlantTaps.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() });
-      startMovePointer(e, rect, y);
-    } else {
-      plantTap(e.clientX, e.clientY);
+  /* Armed tap abilities work anywhere except the sphere, dash
+     and ability icons, which stop their own pointer events.
+     Every attack finger counts, independent of the toggle. */
+  if (state.ability === 'plant') { plantTap(e.clientX, e.clientY); return; }
+  if (state.ability === 'swap') { swapTap(e.clientX, e.clientY); return; }
+  if (state.ability === 'magnetize') { magnetTap(e.clientX, e.clientY); return; }
+  if (state.ability === 'crack') { crackJumpTap(e.clientX, e.clientY); return; }
+  if (state.ability === 'bend') {
+    if (attackPointer.id === null && beginBend(e.clientX, e.clientY)) {
+      attackPointer.id = e.pointerId;
+      try { frame.setPointerCapture(e.pointerId); } catch (err) {}
     }
     return;
   }
-  if (state.ability === 'swap') {
-    const done = swapTap(e.clientX, e.clientY);
-    if (!done && bottom && movePointer.id === null) startMovePointer(e, rect, y);
-    return;
-  }
-  if (state.ability === 'magnetize') { magnetTap(e.clientX, e.clientY); return; }
   if (state.ability === 'fireball') {
     const info = targetAtScreen(e.clientX, e.clientY) ||
       { kind: 'point', pos: groundPointAtScreen(e.clientX, e.clientY) };
     fireFireball(info, false);
     return;
   }
-  if (bottom && movePointer.id === null) {
-    startMovePointer(e, rect, y);
-  } else if (attackPointer.id === null) {
+  if (attackPointer.id === null) {
     attackPointer.id = e.pointerId;
+    try { frame.setPointerCapture(e.pointerId); } catch (err) {}
     attackPointer.startX = attackPointer.x = e.clientX;
     attackPointer.startY = attackPointer.y = e.clientY;
     attackPointer.startT = performance.now();
@@ -4459,30 +5339,9 @@ frame.addEventListener('pointerdown', e => {
 });
 frame.addEventListener('pointermove', e => {
   const rect = frame.getBoundingClientRect();
-  const pending = pendingPlantTaps.get(e.pointerId);
-  if (pending && Math.hypot(e.clientX - pending.x, e.clientY - pending.y) > 14) {
-    pendingPlantTaps.delete(e.pointerId);
-  }
-  if (e.pointerId === movePointer.id) {
-    const dx = e.clientX - movePointer.startX;
-    const dy = e.clientY - movePointer.startY;
-    const dt = performance.now() - movePointer.startT;
-    if (!movePointer.dashed && dt < 260 && Math.abs(dx) > 52 &&
-        Math.abs(dx) > Math.abs(dy) * 1.5 && Math.abs(dx) / Math.max(1, dt) > 0.38) {
-      tryDash(Math.sign(dx));
-      movePointer.dashed = true;
-      movePointer.startX = e.clientX;
-      movePointer.startY = e.clientY;
-      movePointer.startT = performance.now();
-      els.joystick.style.left = (e.clientX - rect.left) + 'px';
-      els.joystick.style.top = (e.clientY - rect.top) + 'px';
-    }
-    movePointer.x = e.clientX; movePointer.y = e.clientY;
-    const jx = e.clientX - movePointer.startX, jy = e.clientY - movePointer.startY;
-    const len = Math.hypot(jx, jy), cap = 52;
-    const nx = len > cap ? jx / len * cap : jx;
-    const ny = len > cap ? jy / len * cap : jy;
-    els.joystickNub.style.transform = 'translate(calc(-50% + ' + nx + 'px), calc(-50% + ' + ny + 'px))';
+  if (e.pointerId === attackPointer.id && state.ability === 'bend') {
+    extendBend(e.clientX, e.clientY);
+    return;
   }
   if (e.pointerId === attackPointer.id && state.ability === 'slash') {
     const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
@@ -4507,18 +5366,10 @@ frame.addEventListener('pointermove', e => {
   }
 });
 function endPointer(e) {
-  const pending = pendingPlantTaps.get(e.pointerId);
-  if (pending) {
-    pendingPlantTaps.delete(e.pointerId);
-    if (performance.now() - pending.t < 450 &&
-        Math.hypot(e.clientX - pending.x, e.clientY - pending.y) <= 14 &&
-        state.ability === 'plant' && state.screen === 'game' && !state.dialogue) {
-      plantTap(pending.x, pending.y);
-    }
-  }
-  if (e.pointerId === movePointer.id) {
-    movePointer.id = null;
-    els.joystick.style.display = 'none';
+  if (e.pointerId === attackPointer.id && state.ability === 'bend') {
+    finishBend();
+    attackPointer.id = null;
+    return;
   }
   if (e.pointerId === attackPointer.id) {
     if (state.ability === 'slash' && attackPointer.pathLen > 26) {
@@ -4586,7 +5437,9 @@ function renderSwipe(dt) {
       return { x: (pt.x + nx * off) * 2, y: (pt.y + ny * off) * 2 };
     });
     /* soft edge, then thin white core, both tapered */
-    [[9 + stroke.charge * 15, 0.13], [2.6 + stroke.charge * 4.2, 0.95]].forEach(([width, alpha]) => {
+    const auraScale = auraFxScale();
+    [[(9 + stroke.charge * 15) * auraScale, 0.13],
+     [(2.6 + stroke.charge * 4.2) * (0.72 + 0.5 * auraScale), 0.95]].forEach(([width, alpha]) => {
       for (let j = 1; j < pts.length; j++) {
         const u = j / (pts.length - 1);
         const taper = Math.pow(Math.sin(Math.PI * Math.min(0.98, Math.max(0.02, u))), 0.6);
@@ -4614,11 +5467,7 @@ window.addEventListener('keydown', e => {
   if (k === '2' && player.cfg.abilities[1]) armAbility(player.cfg.abilities[1]);
   if (k === '3') doSpecial(0);
   if (k === 'c') startAuraCharge();
-  if (k === 'shift') {
-    const dir = (keys['a'] || keys['arrowleft']) ? -1 : (keys['d'] || keys['arrowright']) ? 1 :
-      (Math.sin(player.facing) >= 0 ? 1 : -1);
-    tryDash(dir);
-  }
+  if (k === 'shift' || k === ' ') dashFromButton();
   if (k === 'a' || k === 'd' || k === 'arrowleft' || k === 'arrowright') {
     const now = performance.now();
     if (lastTapKey.key === k && now - lastTapKey.t < 300) {
@@ -4640,22 +5489,19 @@ let moveTrailTimer = 0;
 function updatePlayer(dt) {
   const cfg = player.cfg;
   const input = new THREE.Vector2();
-  if (movePointer.id !== null) {
-    const dx = movePointer.x - movePointer.startX;
-    const dy = movePointer.y - movePointer.startY;
-    const len = Math.hypot(dx, dy);
-    if (len > 10) {
-      const mag = Math.min(1, (len - 10) / 46);
-      input.set(dx / len * mag, dy / len * mag);
-    }
+  if (movePointer.id !== null && movePointer.mag > 0) {
+    input.set(movePointer.dx * movePointer.mag,
+      movePointer.dy * movePointer.mag);
   }
-  if (keys['a'] || keys['arrowleft']) input.x -= 1;
-  if (keys['d'] || keys['arrowright']) input.x += 1;
-  if (keys['w'] || keys['arrowup']) input.y -= 1;
-  if (keys['s'] || keys['arrowdown']) input.y += 1;
+  const kv = keyMoveVector();
+  input.x += kv.x; input.y += kv.y;
   if (input.length() > 1) input.normalize();
+  if (input.length() > 0.12) {
+    player.lastMoveDir.set(input.x, 0, input.y).normalize();
+  }
 
   player.dashCd = Math.max(0, player.dashCd - dt);
+  updateDashButton();
   player.iframes = Math.max(0, player.iframes - dt);
   player.attackT = Math.max(0, player.attackT - dt * 3.2);
 
@@ -4668,7 +5514,8 @@ function updatePlayer(dt) {
       const ghost = new THREE.Mesh(new THREE.SphereGeometry(ORB_R, 18, 14),
         new THREE.MeshBasicMaterial({ color: 0xe9ecf8, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false }));
       ghost.position.set(player.pos.x, ORB_R * 0.86, player.pos.z);
-      ghost.scale.set(0.9, 0.8, 1.32);
+      const trailScale = 0.85 + auraFxScale() * 0.35;
+      ghost.scale.set(0.9 * trailScale, 0.8 * trailScale, 1.32 * trailScale);
       ghost.rotation.y = player.facing;
       scene.add(ghost);
       trails.push({ m: ghost, t: 0 });
@@ -4692,7 +5539,7 @@ function updatePlayer(dt) {
     moveTrailTimer -= dt;
     if (moveTrailTimer <= 0) {
       moveTrailTimer = 0.09;
-      const puff = glowSprite(0xe9ecf8, 0.7, 0.16);
+      const puff = glowSprite(player.cfg.colors.accent, 0.7 * auraFxScale(), 0.16 + state.aura * 0.0015);
       puff.position.set(player.pos.x, 0.55, player.pos.z);
       scene.add(puff);
       trails.push({ m: puff, t: 0 });
@@ -4770,7 +5617,9 @@ function updateEnemies(dt) {
     } else {
       e.vel.multiplyScalar(Math.pow(0.001, dt));
     }
+    const oldPos = e.pos.clone();
     e.pos.addScaledVector(e.vel, dt);
+    applyBendBarrier(e, oldPos, dt);
     e.pos.x = THREE.MathUtils.clamp(e.pos.x, -ARENA.x, ARENA.x);
     e.pos.z = THREE.MathUtils.clamp(e.pos.z, ARENA.zMin, ARENA.zMax);
     const bobAmt = e.type === 'bulky' ? 0.02 : (baseY > 0.2 ? 0.2 : 0.08);
@@ -4902,22 +5751,23 @@ function updateProjectiles(dt) {
     const step = p.speed * dt;
     // Trail: embers for fire, faint motes for anything else
     if (p.kind === 'fireball') {
-      for (let n = 0; n < 2; n++) {
+      const trailN = Math.round(2 * (p.fxScale || 1));
+      for (let n = 0; n < trailN; n++) {
         emberFx(p.m.position.clone().add(new THREE.Vector3(
             (Math.random() - 0.5) * 0.16, (Math.random() - 0.5) * 0.16, (Math.random() - 0.5) * 0.16)),
           new THREE.Vector3((Math.random() - 0.5) * 0.7, 0.7 + Math.random() * 0.9, (Math.random() - 0.5) * 0.7),
-          0.045 + Math.random() * 0.055, 0.32 + Math.random() * 0.25,
+          (0.045 + Math.random() * 0.055) * (p.fxScale || 1), 0.32 + Math.random() * 0.25,
           Math.random() < 0.35 ? 0xffd9a0 : 0xff8a35);
       }
       p.m.lookAt(targetPos);
       const flicker = 0.92 + Math.sin(state.time * 34 + p.life * 20) * 0.14;
-      p.m.scale.setScalar(flicker);
+      p.m.scale.setScalar(flicker * (p.fxScale || 1));
     } else if (Math.random() < 0.5) {
       burst(p.m.position, 0xe9ecf8, 1, 0.35, 0.07, 0.28);
     }
     if (dist <= Math.max(step, 0.45)) {
       if (p.kind === 'fireball') {
-        fireExplosion(targetPos, p.big);
+        fireExplosion(targetPos, p.big, p.fxScale || 1);
         const info = p.targetInfo;
         if (info.kind === 'enemy' && !info.enemy.dead) {
           damageEnemy(info.enemy, p.damage, { knock: 2.0, color: 0xff8a35 });
@@ -5024,8 +5874,8 @@ function updateChargeRing() {
 function updateCamera(dt) {
   let wantPos, wantLook, wantFov = 47;
   if (state.screen === 'select') {
-    wantPos = new THREE.Vector3(0, 2.3, 10.8);
-    wantLook = new THREE.Vector3(0, 0.72, -0.6);
+    wantPos = new THREE.Vector3(0, 2.6, 11.8);
+    wantLook = new THREE.Vector3(0, 0.95, -2.8);
   } else if (state.screen === 'home' || state.screen === 'settings' || state.screen === 'levels') {
     const a = Math.sin(state.time * 0.2) * 0.14;
     wantPos = new THREE.Vector3(1.9 + Math.sin(a) * 1.8, 3.3, 8.6 + Math.cos(a) * 0.6);
@@ -5081,6 +5931,7 @@ function tick() {
     updateCompanions();
     updateMagnet(dt);
     updateBombs(dt);
+    updateBends(dt);
     updateAura(dt);
     if (Math.floor(state.time * 4) !== Math.floor((state.time - dt) * 4)) updateHud();
   } else if (state.screen === 'home' || state.screen === 'settings' || state.screen === 'levels') {
@@ -5097,9 +5948,9 @@ function tick() {
   } else if (state.screen === 'select') {
     previewModels.forEach((p, i) => {
       const sel = i === selectedIndex;
-      const targetScale = sel ? 1.05 : 0.9;
+      const targetScale = sel ? 0.72 : 0.60;
       p.group.scale.setScalar(p.group.scale.x + (targetScale - p.group.scale.x) * Math.min(1, dt * 8));
-      p.group.position.y = sel ? Math.abs(Math.sin(state.time * 3.2)) * 0.22 : 0;
+      p.group.position.y = 1.72 + (sel ? Math.abs(Math.sin(state.time * 3.2)) * 0.22 : 0);
       p.group.rotation.y = 0.3 + Math.sin(state.time * 0.8 + i) * 0.22;
       poseOrb(p.parts, 'idle', state.time + i * 1.7, 0, sel ? 0.55 + Math.sin(state.time * 2.4) * 0.2 : 0);
     });
@@ -5120,6 +5971,7 @@ function tick() {
 
 /* ---------- Init ---------- */
 resize();
+resetDestructibles();
 setPlayerModel();
 setCompanions();
 buildCards();
@@ -5139,6 +5991,13 @@ window.__game = {
   startGame, startLevel, retryZone, retryPhase, selectCharacter, showScreen, doSpecial, tryDash, armAbility,
   advanceDialogue, endDialogue, currentZone, currentFlow, currentLevel, shapesRemaining, STORY, LEVEL1, LEVEL2, LEVELS, progress, hurtPlayer, beatLines, activeDestructibles,
   magnetTap, clearMagnet, auraMult, startAuraCharge, stopAuraCharge, swapTap, plantTap, triggerNuke,
+  movePointer, resetJoystick, dashFromButton,
+  get bends() { return bends; },
+  clearBends, explodeBend, crackJumpTap, auraFxScale,
+  applySlashStroke, fireFireball,
+  screenPosForWorld(x, z, y) {
+    return projectToScreen(new THREE.Vector3(x, y || 0.8, z));
+  },
   get bombs() { return state.bombs; },
   get magnet() { return state.magnet; },
   setEnemyPos(i, x, z) { const e = enemies[i]; if (e) { e.pos.x = x; e.pos.z = z; e.home.set(x, e.pos.y, z); } },

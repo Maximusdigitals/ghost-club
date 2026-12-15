@@ -95,12 +95,24 @@ live in the `STORY` data in `index.html`, easy to rewrite.
 
 ## Controls
 
-- Bottom third: invisible joystick, hold and drag to move, flick to dash.
-- Armed tap abilities work anywhere on screen, bottom included, so shapes
-  near the orb can be tapped. With Plant armed, a quick bottom tap plants
-  a point and a bottom drag still moves. Slash drawing stays top two thirds.
+- Fixed glossy sphere toggle centred at the bottom moves the orb, and only
+  that sphere does. Short throw: a small drag moves well, full speed at a
+  modest thumb movement. Dash button bottom left, in the toggle direction
+  or last move direction. Ability icons right side, clear of the sphere.
+  The page is locked: no pull to refresh, scroll or pinch zoom in play.
+- Armed tap abilities work anywhere except the sphere, dash and icons, so
+  shapes and objects near the orb can be tapped while moving. Swap trades
+  places with shapes or objects and leaves a bomb; buildings stay put, the
+  orb blinks to the front and the bomb still damages the building.
+- Orb 4 Space-Bender, violet mirror shards, quiet defender: Bend draws a
+  warped mirror mesh wall shapes cannot pass, circles isolate, bent space
+  pulls shapes together, long or held bends crack and explode, a second
+  bend touching the first sets both off. Crack jump teleports to a tapped
+  crack. Pulse and aura violet. Charged aura visibly scales every orb
+  effects: slash streaks, fireball, magnet lightning, bombs, bend mesh,
+  pulse rings, aura flames and trail.
 - Hold the Aura ball to charge. Desktop: WASD, mouse, 1 and 2 arm powers,
-  3 Pulse, hold C for aura, Shift or double tap A/D to dash, Esc pause.
+  3 Pulse, hold C for aura, Space or Shift to dash, Esc pause.
 - Settings: Sound and Vocals toggles saved; vocals gates dialogue blips.
 
 ## Placeholder vs real
@@ -122,6 +134,10 @@ before clear screens, Next Level 2 button starting the Park intro, crossover var
 distance scaling and prop pairing, pulse knockback, bottom-screen swap
 with a prop in the way, swap again after cooldown, plant 4 queued points
 leaving 4 bombs, partial plant use refilling dot by dot back to 4,
-joystick drag while Plant is armed, nuke, saved progress, no damage
-numbers, zero console errors. Screenshots land in `screenshots/`.
+centre sphere toggle in four directions with no page scroll, dash button
+cooldown, simultaneous sphere plus object swap, building swap, plant dots,
+centre sphere drag while Plant is armed, nuke, fireball and slash,
+Space-Bender bend wall, circle isolation, bend pull, overstretch and
+touching bend explosions, crack jump, aura effect scaling, saved progress,
+no damage numbers, zero console errors. Screenshots land in `screenshots/`.
 Phone gesture feel and real pacing still need Maxwell's playtest.
