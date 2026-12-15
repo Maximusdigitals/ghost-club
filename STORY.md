@@ -45,3 +45,14 @@ The only resemblance between the orb stories is the same city. Particular levels
 
 ## Story placement rule
 Story only before and after the level. Intro talk, then pure play with no dialogue interruptions, then outro talk after the clear. No dialogue boxes, pauses, barks or toasts during play, boss fights or death retry. Warnings about places and bosses belong in the intro. Defeat and thanks lines belong in the outro. Objective lines and gameplay hints are not story and may stay during play.
+
+## Chapter one levels (built 2026-12-15)
+- Level 3 City Street, Slash-Fire lead: the city blames the orbs for the school and park damage. A bus driver witnesses the shapes doing it. Street Keeper at the bus stop, Avenue Warden fills the road. Outro: driver will tell the city, shapes pour into the mall.
+- Level 4 The Mall, Magnet lead: Magnet hid here and knows every kiosk. A trapped shopkeeper waits inside. Food Court Keeper, Mall Warden. Outro: doors open, shapes flee to the beach.
+- Level 5 Beach and Pier, Swap-Bomber lead: memory reveal. Swap-Bomber stood on this shore long ago and fought the shapes alone. Pier Keeper, Tide Warden, who remembers him. Outro: their leader builds a fortress from every place they take, shapes flee inland.
+- Level 6 Shape Fortress, Space-Bender lead, full crossover: all five orbs, a freed prisoner, the Shape Sovereign speaks in intro and outro only. Gate Keeper on the throne steps, then the Sovereign. Outro: fortress falls, city free, Sovereign warns angles return in chapter two. Chapter clear screen.
+
+## New orbs and ultimates
+- Time-Stopper, gold and teal clockwork, punctual fixer: a little levitating robot with big fists follows behind the orb at all times, bobbing and turning with it. Time Stop freezes enemies, bystanders, spawns, projectiles, bombs and bend timers for about 3 seconds in black and white, only orb and robot stay coloured, player moves and dashes freely. Dash about double distance. Jackhammer: robot surges in front and punches rapidly with alternating big fists and small forward dashes, front cone melee damage, props destroyed, works during time stop with damage landing while frozen. Pulse teal, aura normal, aura extends the stop and adds punches.
+- Magnet ultimate White Pulse: arm it, tap a point, a little pulse of white light travels there growing bigger. Anything near it becomes electrified with white sparks and arcs and is dragged toward the pulse centre into a cluster, colliding and taking heavy damage. Small shapes can die, props smash. About 42 second cooldown, aura makes radius, pull and damage bigger and is spent. Bosses drag slowly and take reduced damage. Player safe.
+- No names yet for any orb, power labels only: Slash-Fire, Magnet, Swap-Bomber, Space-Bender, Time-Stopper.

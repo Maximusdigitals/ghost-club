@@ -78,7 +78,9 @@
 
   #select { pointer-events:none; }
   #select .panel-head, #select .cards, #select .select-actions { pointer-events:auto; }
-  .cards { margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 16px; }
+  .cards { margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:9px; padding:0 16px; }
+  .cards .card:last-child { grid-column:1 / -1; }
+  #frame.time-stopped #ability-status { color:#f2e6c9; }
   .card {
     cursor:pointer; border-radius:18px; padding:10px 9px 9px; text-align:center;
     background:linear-gradient(180deg, rgba(30,36,86,.72), rgba(14,17,48,.78));
@@ -89,7 +91,7 @@
   .card .dot { width:12px; height:12px; border-radius:50%; margin:0 auto 5px; box-shadow:0 0 14px currentColor; }
   .card .name { font-size:15px; font-weight:850; }
   .card .move { font-size:11px; font-weight:750; color:rgba(240,242,255,.78); margin-top:4px; text-transform:uppercase; letter-spacing:.09em; }
-  .card .desc { font-size:11.5px; color:#c6ccf5; font-weight:550; margin-top:6px; line-height:1.4; min-height:34px; }
+  .card .desc { font-size:11px; color:#c6ccf5; font-weight:550; margin-top:6px; line-height:1.35; min-height:0; }
   .card.selected { border-color:rgba(255,255,255,.9); transform:translateY(-6px);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(255,255,255,.55),
       0 18px 36px rgba(0,0,0,.45); }
@@ -98,7 +100,7 @@
   #settings, #pause { background:linear-gradient(180deg, rgba(7,8,26,.42), rgba(7,8,26,.78) 52%, rgba(7,8,26,.9)); }
   .settings-list { margin:auto 22px; display:flex; flex-direction:column; gap:14px; width:calc(100% - 44px); }
   .setting-row {
-    display:flex; align-items:center; justify-content:space-between; gap:16px; border-radius:20px; padding:19px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; border-radius:18px; padding:13px 16px;
     background:linear-gradient(180deg, rgba(38,44,102,.72), rgba(18,21,58,.8));
     border:1px solid rgba(150,175,255,.3);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 16px 34px rgba(0,0,0,.42);
@@ -297,14 +299,15 @@
   #d-hint { margin-top:6px; text-align:right; font-size:10.5px; font-weight:800;
     letter-spacing:.18em; text-transform:uppercase; color:rgba(220,226,255,.55); }
   #levels { background:linear-gradient(180deg, rgba(7,8,26,.42), rgba(7,8,26,.82) 60%, rgba(7,8,26,.92)); }
-  .level-list { margin:auto 22px; display:flex; flex-direction:column; gap:14px; width:calc(100% - 44px); }
+  .level-list { margin:auto 22px; display:flex; flex-direction:column; gap:9px; width:calc(100% - 44px); max-height:calc(100% - 150px); overflow-y:auto; padding:2px; scrollbar-width:none; }
+  .level-list::-webkit-scrollbar { display:none; }
   .level-card { text-align:left; cursor:pointer; font-family:inherit; border-radius:20px; padding:19px;
     color:#eef1ff; background:linear-gradient(180deg, rgba(38,44,102,.72), rgba(18,21,58,.8));
     border:1px solid rgba(235,238,255,.28);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 16px 34px rgba(0,0,0,.42); }
   .level-card .l-kicker { font-size:10.5px; font-weight:900; letter-spacing:.26em;
     text-transform:uppercase; color:rgba(226,230,248,.7); }
-  .level-card .l-name { font-size:22px; font-weight:900; margin-top:4px; }
+  .level-card .l-name { font-size:19px; font-weight:900; margin-top:4px; }
   .level-card .l-note { font-size:13px; font-weight:600; color:#c6ccf5; margin-top:4px; line-height:1.4; }
   .level-card.locked { opacity:.45; cursor:default; }
   #hurt-flash { position:absolute; inset:0; z-index:6; pointer-events:none; opacity:0;
@@ -352,6 +355,9 @@
       <button class="special-btn" id="ability-magnet" aria-label="Arm magnetize">
         <svg viewBox="0 0 24 24" fill="none"><path d="M6 3v8a6 6 0 0 0 12 0V3" stroke="#f2f4ff" stroke-width="3.4"/><path d="M6 3v5" stroke="#ff4455" stroke-width="3.4"/><path d="M18 3v5" stroke="#4499ff" stroke-width="3.4"/></svg>
         <span class="s-name">Magnet</span><span class="cd"></span></button>
+      <button class="special-btn" id="ability-whitepulse" aria-label="Arm White Pulse ultimate">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" fill="#fff"/><circle cx="12" cy="12" r="6.8" stroke="#fff" stroke-width="1.8" opacity=".85"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4M4.6 4.6l2.8 2.8M16.6 16.6l2.8 2.8M19.4 4.6l-2.8 2.8M7.4 16.6l-2.8 2.8" stroke="#ffe9f5" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="s-name">White Pulse</span><span class="cd"></span></button>
       <button class="special-btn" id="ability-swap" aria-label="Arm swap">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 8h13M13 4l4 4-4 4" stroke="#ffc94d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 16H7M11 12l-4 4 4 4" stroke="#f2f4ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="s-name" id="swap-name">Swap</span><span class="cd"></span></button>
@@ -365,6 +371,12 @@
       <button class="special-btn" id="ability-crack" aria-label="Arm crack jump">
         <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L9 9l4 3-5 10M9 9L3 7M13 12l7-2M12 15l-7 4M12 15l6 6" stroke="#e9e4ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="s-name">Crack</span><span class="cd"></span></button>
+      <button class="special-btn" id="ability-timestop" aria-label="Stop time">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="#f2e6c9" stroke-width="2.2"/><path d="M12 8v5l3.5 2M9.5 2.5h5" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="s-name">Time Stop</span><span class="cd"></span></button>
+      <button class="special-btn" id="ability-jackhammer" aria-label="Jackhammer punches">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 10h5V6h4v4h5v7H5z" fill="#f2e6c9"/><path d="M8 21v-4M12 21v-4M16 21v-4" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="s-name">Jackhammer</span><span class="cd"></span></button>
       <button class="special-btn" id="ability-pulse" aria-label="Pulse">
         <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" stroke="rgba(255,255,255,.75)" stroke-width="2"/><circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,.35)" stroke-width="1.6" opacity=".75"/></svg>
         <span class="s-name">Pulse</span><span class="cd"></span></button>
@@ -408,7 +420,7 @@
       <button class="big-btn secondary" id="btn-select">Character Select</button>
       <button class="big-btn secondary" id="btn-settings">Settings</button>
     </div>
-    <div class="foot">Prototype build. School Grounds and The Park.</div>
+    <div class="foot">Prototype build. Six places, one city. Take them all back.</div>
   </div>
 
   <!-- Level select -->
@@ -436,6 +448,21 @@
         <div class="l-name">City Street</div>
         <div class="l-note" id="level-3-note">Locked. Clear The Park first.</div>
       </button>
+      <button class="level-card locked" id="level-4-card">
+        <div class="l-kicker">Level 4</div>
+        <div class="l-name">The Mall</div>
+        <div class="l-note" id="level-4-note">Locked. Clear City Street first.</div>
+      </button>
+      <button class="level-card locked" id="level-5-card">
+        <div class="l-kicker">Level 5</div>
+        <div class="l-name">Beach and Pier</div>
+        <div class="l-note" id="level-5-note">Locked. Clear The Mall first.</div>
+      </button>
+      <button class="level-card locked" id="level-6-card">
+        <div class="l-kicker">Level 6</div>
+        <div class="l-name">Shape Fortress</div>
+        <div class="l-note" id="level-6-note">Locked. Clear Beach and Pier first.</div>
+      </button>
     </div>
     <div class="panel-foot"></div>
   </div>
@@ -446,7 +473,7 @@
       <button class="back-btn" id="select-back" aria-label="Back">‹</button>
       <div>
         <h2>Choose your orb</h2>
-        <div class="hint">Your team. Pick who you play. The other three come with you.</div>
+        <div class="hint">Your team. Pick who you play. The other four come with you.</div>
       </div>
     </div>
     <div class="cards" id="cards"></div>
@@ -519,9 +546,9 @@ const CHARACTERS = [
     colors: { base: 0x18b7e8, pattern: 0xeaf9ff, accent: 0x54e0ff, feature: 0xffd166 },
   },
   {
-    id: 'orb2', name: 'Magnet', voice: 880, trait: 'dry', moveType: 'magnetize', moveLabel: 'Magnetize + Pulse',
-    desc: 'Dry and funny. Left, then came back. Touch two things, red then blue, and they smash together. Pulse pushes shapes back.',
-    abilities: ['magnetize', 'pulse'],
+    id: 'orb2', name: 'Magnet', voice: 880, trait: 'dry', moveType: 'magnetize', moveLabel: 'Magnetize + White Pulse + Pulse',
+    desc: 'Dry and funny. Left, then came back. Touch two things, red then blue, and they smash together. White Pulse ultimate drags a whole cluster together. Pulse pushes shapes back.',
+    abilities: ['magnetize', 'whitepulse', 'pulse'],
     pattern: 'spots', feature: 'halo', speed: 6.9, power: 1.15,
     colors: { base: 0xe83e9b, pattern: 0xffe3f2, accent: 0xff6ee0, feature: 0xffd166 },
   },
@@ -538,6 +565,13 @@ const CHARACTERS = [
     abilities: ['bend', 'crack', 'pulse'],
     pattern: 'shards', feature: 'mirror', speed: 6.1, power: 1.05,
     colors: { base: 0x6d4bd8, pattern: 0xe6dcff, accent: 0xa78bfa, feature: 0xd8ccff },
+  },
+  {
+    id: 'orb5', name: 'Time-Stopper', voice: 700, trait: 'punctual fixer', moveType: 'timestop', moveLabel: 'Time Stop + Jackhammer + Pulse',
+    desc: 'Punctual fixer. A little robot with big fists levitates behind him. Stop time in black and white, dash twice as far, jackhammer shapes in front. Pulse in teal.',
+    abilities: ['timestop', 'jackhammer', 'pulse'],
+    pattern: 'clock', feature: 'clock', speed: 6.6, power: 1.1,
+    colors: { base: 0xd8a83a, pattern: 0xf2e6c9, accent: 0x2dd4bf, feature: 0xf2e6c9 },
   }
 ];
 
@@ -550,6 +584,17 @@ const ARENA = { x: 15, zMin: -19, zMax: 13 };
    orb4 Space-Bender (quiet defender). No names yet, kid (a bystander), keeper (mini
    boss), warden (main boss). Names are placeholders.
    ============================================================ */
+/* Builds one level of story: shared head and tail, two lines
+   that change with the picked orb. 8 intro, 6 outro, always. */
+function storySet(head, orbIntro, tail, outHead, orbOutro, outTail) {
+  const ids = ['orb1', 'orb2', 'orb3', 'orb4'];
+  const introByOrb = {}, outroByOrb = {};
+  ids.forEach(id => {
+    introByOrb[id] = head.concat(orbIntro[id], tail);
+    outroByOrb[id] = outHead.concat(orbOutro[id], outTail);
+  });
+  return { introByOrb, outroByOrb };
+}
 const STORY = {
   speakers: {
     kid:    { name: 'A student', color: '#d8c9a8', voice: 980 },
@@ -557,7 +602,19 @@ const STORY = {
     warden: { name: 'The Warden', color: '#e8a09a', voice: 130 },
     parkKid: { name: 'A kid', color: '#a8d8b9', voice: 1040 },
     grove: { name: 'The Grove Keeper', color: '#9fd8a8', voice: 165 },
-    bandstand: { name: 'The Bandstand Warden', color: '#e8b09a', voice: 125 }
+    bandstand: { name: 'The Bandstand Warden', color: '#e8b09a', voice: 125 },
+    driver: { name: 'A bus driver', color: '#d8c9a8', voice: 900 },
+    street: { name: 'The Street Keeper', color: '#b9a8e8', voice: 170 },
+    avenue: { name: 'The Avenue Warden', color: '#e8a09a', voice: 120 },
+    shopkeeper: { name: 'A shopkeeper', color: '#a8d8c9', voice: 960 },
+    foodcourt: { name: 'The Food Court Keeper', color: '#e8c9a8', voice: 165 },
+    mallwarden: { name: 'The Mall Warden', color: '#e8a0c9', voice: 122 },
+    lifeguard: { name: 'A lifeguard', color: '#a8c9e8', voice: 940 },
+    pier: { name: 'The Pier Keeper', color: '#9ac9d8', voice: 168 },
+    tide: { name: 'The Tide Warden', color: '#8ab8e8', voice: 118 },
+    prisoner: { name: 'A freed prisoner', color: '#c9c9a8', voice: 920 },
+    gatekeeper: { name: 'The Gate Keeper', color: '#b9a8e8', voice: 160 },
+    sovereign: { name: 'The Shape Sovereign', color: '#e88a9a', voice: 105 }
   },
   /* Story placement: intro before play, pure play during the
      level, outro after the clear. No dialogue interrupts play,
@@ -720,7 +777,231 @@ const STORY = {
           { who: 'orb4', text: 'Together. I will guard the crossings.' }
         ]
       }
-    }
+    }    ,
+    level3: storySet(
+      [
+        { who: 'driver', text: 'Stop. The city says you four broke the school and the park. Cameras everywhere.' },
+        { who: 'orb1', text: 'We saved both. The shapes broke things. We just rolled through the mess.' }
+      ],
+      {
+        orb1: [
+          { who: 'orb1', text: 'This is my street. I learned to slash between these shops. Watch me work.' },
+          { who: 'orb2', text: 'Work quieter. The city is already blaming us for the noise.' }
+        ],
+        orb2: [
+          { who: 'orb2', text: 'Great. Saved two places, got blamed for both. Very city of them.' },
+          { who: 'orb1', text: 'Then we save the street too. Loud enough that they see who did it.' }
+        ],
+        orb3: [
+          { who: 'orb3', text: 'Blame is an old shape trick. Break a place, point at the round ones.' },
+          { who: 'orb1', text: 'Then we point back. With fire. Small fire. Controlled.' }
+        ],
+        orb4: [
+          { who: 'orb4', text: 'I will bend the crossings shut. Nobody gets hurt on my watch.' },
+          { who: 'orb1', text: 'And I will cut what climbs over. Street rules.' }
+        ]
+      },
+      [
+        { who: 'driver', text: 'Triangles weave between the parked cars. Cubes sit in the road and will not move.' },
+        { who: 'orb3', text: 'A Street Keeper holds the bus stop. Past him, the Avenue Warden fills the road.' },
+        { who: 'orb2', text: 'Cars make fine magnets. Just saying. Parked ones. Mostly.' },
+        { who: 'orb1', text: 'Whole street is open. Hold it, and mind the shop windows. Mostly.' }
+      ],
+      [
+        { who: 'avenue', text: 'The road is yours. The city will still blame you.' },
+        { who: 'driver', text: 'I saw it. I saw everything. The shapes did this. I will tell them.' },
+        { who: 'orb2', text: 'Street Keeper in pieces, Avenue Warden backing off. And a witness. Nice.' }
+      ],
+      {
+        orb1: [
+          { who: 'orb1', text: 'Told you. My street. Still standing. Mostly.' },
+          { who: 'orb3', text: 'Control, again. It suits you more each place.' }
+        ],
+        orb2: [
+          { who: 'orb2', text: 'One witness. Only took three saved places. City maths.' },
+          { who: 'orb1', text: 'They will believe the driver. He has the hat.' }
+        ],
+        orb3: [
+          { who: 'orb3', text: 'They flee indoors now. Bright places. Crowded places.' },
+          { who: 'orb1', text: 'The mall. Of course. Everything ends up at the mall.' }
+        ],
+        orb4: [
+          { who: 'orb4', text: 'Crossings straight again. The street can breathe.' },
+          { who: 'orb2', text: 'Mall next. Try not to fold the escalators.' }
+        ]
+      },
+      [
+        { who: 'driver', text: 'They are pouring into the mall. All of them. Go. I will hold the road.' }
+      ]
+    ),
+    level4: storySet(
+      [
+        { who: 'shopkeeper', text: 'In here. Quick. The shapes locked the doors and took the food court.' },
+        { who: 'orb2', text: 'A mall. I used to hide here too. Between the planters. Good sight lines.' }
+      ],
+      {
+        orb1: [
+          { who: 'orb1', text: 'Indoor fighting. Fine. Small slashes. Thin ones. I can be careful.' },
+          { who: 'orb2', text: 'Your careful still breaks glass. Aim at shapes, hero.' }
+        ],
+        orb2: [
+          { who: 'orb2', text: 'I know every kiosk here. Magnets love a food court. So much metal.' },
+          { who: 'orb1', text: 'Lead on, then. This one is yours.' }
+        ],
+        orb3: [
+          { who: 'orb3', text: 'Bright places, crowded places. They want an audience this time.' },
+          { who: 'orb2', text: 'Then we give them a show. Tables first. Shapes second.' }
+        ],
+        orb4: [
+          { who: 'orb4', text: 'Glass everywhere. I will bend the walkways so the people stay safe.' },
+          { who: 'orb2', text: 'And I will throw the furniture at the problem. Balanced team.' }
+        ]
+      },
+      [
+        { who: 'shopkeeper', text: 'Triangles run the escalators. Flyers cross the fountain. Cubes block the shops.' },
+        { who: 'orb3', text: 'A Food Court Keeper guards the tables. The Mall Warden holds the far doors.' },
+        { who: 'orb1', text: 'Whole mall is open, top to bottom. No hiding in sections.' },
+        { who: 'orb2', text: 'Hold the mall. And somebody save me a seat when this is done.' }
+      ],
+      [
+        { who: 'mallwarden', text: 'The doors open. The mall is yours. For now.' },
+        { who: 'shopkeeper', text: 'You did it. Every shop is opening again. Look at them go.' },
+        { who: 'orb1', text: 'Food Court Keeper down. Mall Warden down. Glass mostly fine.' }
+      ],
+      {
+        orb1: [
+          { who: 'orb1', text: 'Careful slashes. Told you I could do it.' },
+          { who: 'orb2', text: 'Three windows. But yes. Growth.' }
+        ],
+        orb2: [
+          { who: 'orb2', text: 'My mall. My planters. Still standing. Do not make it a thing.' },
+          { who: 'orb3', text: 'You keep saving the places you hid in. It is a pattern now.' }
+        ],
+        orb3: [
+          { who: 'orb3', text: 'They run to open air and water. The old road. I remember it.' },
+          { who: 'orb2', text: 'Beach next, then. You owe us that story soon.' }
+        ],
+        orb4: [
+          { who: 'orb4', text: 'The walkways feel straight again. People can pass.' },
+          { who: 'orb1', text: 'Beach next. Bring the quiet wall. Sand folds easy.' }
+        ]
+      },
+      [
+        { who: 'shopkeeper', text: 'They are heading for the beach and the pier. Go, before the tide turns.' }
+      ]
+    ),
+    level5: storySet(
+      [
+        { who: 'lifeguard', text: 'They came out of the water at dawn. Took the pier, the umbrellas, everything.' },
+        { who: 'orb3', text: 'I know this shore. I stood here once, a long time ago, and watched them come.' }
+      ],
+      {
+        orb1: [
+          { who: 'orb1', text: 'You never talk about before. Is today the day?' },
+          { who: 'orb3', text: 'After the pier is safe. Hold the beach first.' }
+        ],
+        orb2: [
+          { who: 'orb2', text: 'Sand in my magnets already. This place had better be worth it.' },
+          { who: 'orb3', text: 'It is where I learned what they want. Places people love. Then the next.' }
+        ],
+        orb3: [
+          { who: 'orb3', text: 'I swapped with a cube on that pier and it changed everything. Stay close.' },
+          { who: 'orb1', text: 'We are close. We are always close now.' }
+        ],
+        orb4: [
+          { who: 'orb4', text: 'The tide bends and comes back. Space does the same, if you hold it right.' },
+          { who: 'orb3', text: 'Then hold the shoreline with me. Like I once held it alone.' }
+        ]
+      },
+      [
+        { who: 'lifeguard', text: 'Triangles run the sand. Cubes sit on the pier planks. Flyers dive from the boats.' },
+        { who: 'orb2', text: 'A Pier Keeper at the end of the boards. And something big in the shallows.' },
+        { who: 'orb3', text: 'The Tide Warden. He remembers me too. Be ready for that.' },
+        { who: 'orb1', text: 'Whole beach is open. Sand to pier. Hold it all.' }
+      ],
+      [
+        { who: 'tide', text: 'The tide goes out. The shore is yours. He remembers you, little orb.' },
+        { who: 'lifeguard', text: 'The water is clear again. Swimmers are coming back already.' },
+        { who: 'orb2', text: 'Pier Keeper down. Tide Warden gone. Now. The story. All of it.' }
+      ],
+      {
+        orb1: [
+          { who: 'orb3', text: 'Long ago they took this city place by place. I fought alone, and I lost the last place.' },
+          { who: 'orb1', text: 'You are not alone this time. That is the whole difference.' }
+        ],
+        orb2: [
+          { who: 'orb3', text: 'I hid after. Watched the city forget. Then a school bell rang, and I came back.' },
+          { who: 'orb2', text: 'Old habits. I know the feeling. Fine. We finish it together.' }
+        ],
+        orb3: [
+          { who: 'orb3', text: 'Their leader builds a fortress from every place they take. That is where they run now.' },
+          { who: 'orb4', text: 'Then we take the fortress apart. Piece by piece. Together.' }
+        ],
+        orb4: [
+          { who: 'orb3', text: 'I held this shore alone and the line broke. A wall needs more than one stone.' },
+          { who: 'orb4', text: 'You have four stones now. The line will hold.' }
+        ]
+      },
+      [
+        { who: 'lifeguard', text: 'They are fleeing inland, to the dark fortress past the city. End this.' }
+      ]
+    ),
+    level6: storySet(
+      [
+        { who: 'prisoner', text: 'You came. Four round ones, inside the fortress. He said you would never dare.' },
+        { who: 'sovereign', text: 'Little orbs. You took back a school, a park, a street. Trinkets. This place is mine.' }
+      ],
+      {
+        orb1: [
+          { who: 'orb1', text: 'I used to charge in alone. Not today. Today we hold the whole field together.' },
+          { who: 'orb2', text: 'Look at that. Growth. Now cut something, hero.' }
+        ],
+        orb2: [
+          { who: 'orb2', text: 'I left this city once. I am not leaving it to a shape with a throne.' },
+          { who: 'orb3', text: 'Staying suits you. It always did.' }
+        ],
+        orb3: [
+          { who: 'orb3', text: 'I lost here before, alone. I came back with three reasons it ends different.' },
+          { who: 'orb4', text: 'Four stones. One line. We hold.' }
+        ],
+        orb4: [
+          { who: 'orb4', text: 'I can feel every wall he bent wrong. I will straighten this place as we go.' },
+          { who: 'orb1', text: 'And we will be right behind your wall. All of us.' }
+        ]
+      },
+      [
+        { who: 'prisoner', text: 'Every shape serves here. Triangles, flyers, cubes. A Gate Keeper holds the throne steps.' },
+        { who: 'sovereign', text: 'Come, then. Angles against circles. Let the city watch you break.' },
+        { who: 'orb3', text: 'Gate Keeper first. Then the Sovereign himself. No running this time.' },
+        { who: 'orb2', text: 'Whole fortress is open. Every corner. Hold it all, together.' }
+      ],
+      [
+        { who: 'sovereign', text: 'Enough. The fortress falls. But angles remember, little orbs. We always return.' },
+        { who: 'prisoner', text: 'The gates are open. Everyone is free. The city is yours again.' },
+        { who: 'orb1', text: 'School, park, street, mall, beach, fortress. We took it all back.' }
+      ],
+      {
+        orb1: [
+          { who: 'orb1', text: 'And the gate is still standing. I checked. Twice.' },
+          { who: 'orb2', text: 'Proud of you. Do not make it a thing.' }
+        ],
+        orb2: [
+          { who: 'orb2', text: 'I am staying. In this city. For good this time. There. I said it.' },
+          { who: 'orb1', text: 'We know. We always knew.' }
+        ],
+        orb3: [
+          { who: 'orb3', text: 'The old road ends here. Whatever comes next, we meet it together.' },
+          { who: 'orb4', text: 'Together. The line holds.' }
+        ],
+        orb4: [
+          { who: 'orb4', text: 'The field feels straight. All of it. For the first time in years.' },
+          { who: 'orb3', text: 'You held the line, quiet one. We all did.' }
+        ]
+      },
+      [
+        { who: 'sovereign', text: 'Rest, little orbs. Chapter two will find you.' }
+      ]
+    )
   }
 };
 
@@ -782,10 +1063,75 @@ const LEVEL2 = {
       budget: 3, interval: 4.2, cap: 5, mix: ['flyer', 'runner', 'flyer'] }
   ]
 };
-const LEVELS = [LEVEL1, LEVEL2];
+function makeLevel(id, name, clearTitle, miniName, bossName, hold, helps, budgets, intervals, caps, mixes) {
+  return {
+    id, name, clearTitle, start: { x: 0, z: 11.6 }, miniName, bossName,
+    phases: [
+      { id: 'opening', name, objective: hold, help: helps[0],
+        budget: budgets[0], interval: intervals[0], cap: caps[0], mix: mixes[0] },
+      { id: 'pressure', name: 'Shapes Closing In', objective: hold, help: helps[1],
+        budget: budgets[1], interval: intervals[1], cap: caps[1], mix: mixes[1] },
+      { id: 'mini', name: miniName, objective: miniName + ' is coming', boss: 'mini', help: helps[2],
+        budget: budgets[2], interval: intervals[2], cap: caps[2], mix: mixes[2] },
+      { id: 'surge', name: 'Final Surge', objective: hold, help: helps[3],
+        budget: budgets[3], interval: intervals[3], cap: caps[3], mix: mixes[3] },
+      { id: 'boss', name: bossName, objective: 'Defeat ' + bossName.replace(/^The /, 'the '),
+        boss: 'boss', help: helps[4],
+        budget: budgets[4], interval: intervals[4], cap: caps[4], mix: mixes[4] }
+    ]
+  };
+}
+const MIX_A = ['runner', 'flyer', 'runner', 'runner', 'flyer', 'runner', 'flyer', 'runner'];
+const MIX_B = ['runner', 'flyer', 'bulky', 'runner', 'flyer', 'runner', 'bulky', 'flyer', 'runner', 'bulky'];
+const MIX_C = ['runner', 'bulky', 'flyer', 'runner', 'runner', 'bulky', 'flyer', 'runner', 'bulky', 'runner'];
+const MIX_E = ['flyer', 'runner', 'flyer', 'runner'];
+const LEVEL3 = makeLevel(3, 'City Street', 'Street safe', 'The Street Keeper', 'The Avenue Warden',
+  'Hold the street',
+  ['The whole street is open. Shapes come from the edges. Mind the parked cars.',
+   'Cars and shopfronts break. Shapes break faster. The city is watching.',
+   'Watch the ring by the bus stop.',
+   'Heaviest flow. Use the whole street, crosswalk to crosswalk.',
+   'Watch the ring. Dash through it.'],
+  [8, 10, 3, 9, 3], [3.2, 2.6, 3.6, 2.2, 4.0], [5, 7, 6, 8, 5],
+  [MIX_A, MIX_B, MIX_E, MIX_C, MIX_E]);
+const LEVEL4 = makeLevel(4, 'The Mall', 'Mall safe', 'The Food Court Keeper', 'The Mall Warden',
+  'Hold the mall',
+  ['The whole mall is open. Shapes come from the edges. Keep shoppers behind you.',
+   'Glass and tables break. Shapes break faster.',
+   'Watch the ring by the fountain.',
+   'Heaviest flow. Use the whole floor, escalators to food court.',
+   'Watch the ring. Dash through it.'],
+  [8, 10, 3, 9, 4], [3.1, 2.5, 3.5, 2.15, 3.9], [6, 7, 6, 8, 6],
+  [MIX_A, MIX_C, MIX_E, MIX_B, MIX_E]);
+const LEVEL5 = makeLevel(5, 'Beach and Pier', 'Beach safe', 'The Pier Keeper', 'The Tide Warden',
+  'Hold the beach',
+  ['The whole beach is open. Shapes come from the edges and the water side.',
+   'Umbrellas and sandcastles break. Shapes break faster.',
+   'Watch the ring at the end of the pier.',
+   'Heaviest flow. Use the whole shore, sand to pier.',
+   'Watch the ring. Dash through it.'],
+  [9, 11, 4, 10, 4], [3.0, 2.45, 3.4, 2.1, 3.8], [6, 8, 6, 8, 6],
+  [MIX_A, MIX_B, MIX_E, MIX_C, MIX_E]);
+const LEVEL6 = makeLevel(6, 'Shape Fortress', 'Chapter clear', 'The Gate Keeper', 'The Shape Sovereign',
+  'Hold the fortress',
+  ['The whole fortress is open. Every shape serves here. Hold it together.',
+   'Pillars and crystals break. Shapes break faster.',
+   'Watch the ring by the throne steps.',
+   'Heaviest flow. Use the whole fortress, gate to throne.',
+   'The Sovereign himself. Watch the ring. Dash through it.'],
+  [9, 12, 4, 11, 4], [2.9, 2.35, 3.3, 2.0, 3.6], [6, 8, 7, 8, 6],
+  [MIX_C, MIX_B, MIX_E, MIX_C, MIX_E]);
+const LEVELS = [LEVEL1, LEVEL2, LEVEL3, LEVEL4, LEVEL5, LEVEL6];
+const LEVEL_SHORT = { 1: 'School', 2: 'Park', 3: 'City Street', 4: 'Mall', 5: 'Beach', 6: 'Fortress' };
+const LEVEL_FLEE = {
+  1: 'The shapes fled to the park.', 2: 'The shapes fled toward the city street.',
+  3: 'The shapes fled into the mall.', 4: 'The shapes fled to the beach.',
+  5: 'The shapes fled to the fortress.',
+  6: 'Chapter two will find you.'
+};
 
 /* Level progress, saved on the device */
-const progress = Object.assign({ level1Cleared: false, level2Cleared: false, bestTime: 0, bestTime2: 0 },
+const progress = Object.assign({ level1Cleared: false, level2Cleared: false, level3Cleared: false, level4Cleared: false, level5Cleared: false, level6Cleared: false, bestTime: 0, bestTime2: 0, bestTime3: 0, bestTime4: 0, bestTime5: 0, bestTime6: 0 },
   JSON.parse(localStorage.getItem('ghostgame_progress') || '{}'));
 function saveProgress() {
   localStorage.setItem('ghostgame_progress', JSON.stringify(progress));
@@ -1848,6 +2194,421 @@ materialMode = 'lambert';
   });
   mergeStatic(parkArena);
 }
+/* ---------- Levels 3 to 6 scenery ---------- */
+function makeArena(skyCols) {
+  const g = new THREE.Group();
+  g.visible = false;
+  scene.add(g);
+  const skyTex = canvasTexture(64, 512, (ctx, w, h) => {
+    const gr = ctx.createLinearGradient(0, 0, 0, h);
+    skyCols.forEach(([stop, col]) => gr.addColorStop(stop, col));
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+  });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(105, 24, 16),
+    new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false }));
+  sky.position.y = 6; g.add(sky);
+  return g;
+}
+function flat(g, w, d, color, x, z, y, opts) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
+    (opts && opts.mat) || new THREE.MeshLambertMaterial({ color }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(x, y === undefined ? 0.015 : y, z);
+  m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+function disc(g, r, color, x, z, y, sx, sz) {
+  const m = new THREE.Mesh(new THREE.CircleGeometry(r, 36),
+    new THREE.MeshLambertMaterial({ color }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(x, y === undefined ? 0.02 : y, z);
+  if (sx) m.scale.set(sx, sz || 1, 1);
+  m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+function finishArena(g) {
+  g.traverse(o => {
+    if (o.isMesh && o.material && (o.material.isMeshStandardMaterial || o.material.isMeshLambertMaterial) &&
+        !o.material.transparent && o.geometry.type !== 'PlaneGeometry') {
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const size = o.geometry.boundingBox.getSize(new THREE.Vector3());
+      o.castShadow = Math.max(size.x, size.y, size.z) > 0.55;
+    }
+  });
+  mergeStatic(g);
+  return g;
+}
+function lampPost(g, x, z, color) {
+  const lamp = new THREE.Group();
+  lamp.add(cyl(0.07, 0.1, 4.2, 0x23264a, 0, 2.1, 0, { seg: 8 }));
+  const bulb = sph(0.2, 0xffe0ae, 0, 4.35, 0,
+    { mat: { emissive: color || 0xffa63d, emissiveIntensity: 2.6 } });
+  bulb.castShadow = false; lamp.add(bulb);
+  const halo = glowSprite(color || 0xffb45e, 3.0, 0.5); halo.position.y = 4.35; lamp.add(halo);
+  lamp.position.set(x, 0, z);
+  g.add(lamp);
+}
+function simpleTree(g, x, z, s, leaf) {
+  const t = new THREE.Group();
+  t.add(cyl(0.16 * s, 0.36 * s, 2.8 * s, 0x4a3226, 0, 1.4 * s, 0, { seg: 8 }));
+  [[0, 3.9, 0, 1.6], [1.0, 3.2, 0.3, 1.1], [-1.0, 3.3, -0.3, 1.15], [0.3, 4.8, -0.3, 1.0]]
+    .forEach(([bx, by, bz, r], i) => {
+      const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 1),
+        mat(i % 2 ? leaf : 0x1e5c3e, { flatShading: true, roughness: 0.95 }));
+      blob.position.set(bx * s, by * s, bz * s);
+      blob.rotation.set(i * 1.3, i * 2.1, i * 0.7);
+      t.add(blob);
+    });
+  t.position.set(x, 0, z);
+  g.add(t);
+}
+function skyline(g, seed) {
+  const tex = canvasTexture(256, 384, (ctx, w, h) => {
+    ctx.fillStyle = '#191c40'; ctx.fillRect(0, 0, w, h);
+    for (let r = 0; r < 16; r++) for (let c = 0; c < 7; c++) {
+      ctx.fillStyle = Math.random() < 0.36 ? (Math.random() < 0.7 ? '#ffca7a' : '#a8dcff') : '#232858';
+      ctx.fillRect(18 + c * 33, 18 + r * 22, 18, 13);
+    }
+  });
+  const m = new THREE.MeshBasicMaterial({ map: tex, fog: false });
+  [[-34, -54, 10, 23], [-20, -62, 11, 29], [22, -60, 10, 26], [36, -50, 9, 19],
+   [-46, -32, 9, 17], [46, -30, 10, 20], [8, -70, 12, 32]].forEach(([x, z, w, h], i) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 0.8), m);
+    b.position.set(x + (seed || 0), h / 2 - 1, z);
+    g.add(b);
+  });
+  const moon = sph(2.6, 0xf5ecd2, 24, 27, -68,
+    { mat: { emissive: 0xe8d9ae, emissiveIntensity: 0.9, fog: false } });
+  moon.castShadow = false; g.add(moon);
+}
+
+/* Level 3: City Street at dusk */
+const cityArena = makeArena([[0, '#0a0e33'], [0.45, '#2a2060'], [0.75, '#7a3a6e'], [0.92, '#e87e52'], [1, '#2a2148']]);
+materialMode = 'lambert';
+{
+  flat(cityArena, 110, 110, 0x33365e, 0, -8, -0.02);
+  /* road down the middle, sidewalks both sides */
+  flat(cityArena, 13, 46, 0x2b2e4e, 0, -3, 0.01);
+  flat(cityArena, 9, 46, 0x5a5f8e, -11, -3, 0.02);
+  flat(cityArena, 9, 46, 0x5a5f8e, 11, -3, 0.02);
+  for (let i = 0; i < 11; i++) flat(cityArena, 0.28, 1.7, 0xdfe6ff, 0, 12 - i * 3.4, 0.03);
+  [-6.2, 6.2].forEach(x => flat(cityArena, 0.22, 44, 0xffc94d, x, -3, 0.03));
+  /* crosswalks */
+  [8.5, -3.5, -14.5].forEach(z => {
+    for (let i = 0; i < 7; i++) flat(cityArena, 1.15, 2.3, 0xe8ecf7, -5.4 + i * 1.8, z, 0.035);
+  });
+  /* shop fronts both sides: bodies, awnings, glowing signs, glass */
+  const shopCols = [0x5d4c74, 0x4a5a7a, 0x6d4c5e, 0x3f5a66, 0x5e5a44, 0x54406e];
+  const signCols = [0x54e0ff, 0xff7ad9, 0xffc94d, 0x7ac86d, 0xff8a5c, 0xa78bfa];
+  [-1, 1].forEach(side => {
+    for (let i = 0; i < 4; i++) {
+      const z = 9 - i * 9.5, x = side * 19.5;
+      const body = rbox(7, 8.5 + (i % 2) * 2.2, 8.6, shopCols[(i + (side > 0 ? 3 : 0)) % 6], x, 4.4, z, { r: 0.08 });
+      cityArena.add(body);
+      const glass = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 2.9),
+        new THREE.MeshLambertMaterial({ color: 0xffc978, emissive: 0xcc7d24, emissiveIntensity: 0.85 }));
+      glass.position.set(x - side * 3.56, 1.7, z);
+      glass.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+      cityArena.add(glass);
+      const awning = rbox(1.7, 0.14, 6.6, signCols[(i + 2) % 6], x - side * 4.2, 3.45, z, { r: 0.04 });
+      awning.rotation.z = side * 0.32;
+      cityArena.add(awning);
+      const sign = rbox(0.24, 0.85, 5.4, signCols[i % 6], x - side * 3.62, 4.35, z,
+        { r: 0.05, mat: { emissive: signCols[i % 6], emissiveIntensity: 0.9 } });
+      cityArena.add(sign);
+      for (let wnd = 0; wnd < 3; wnd++) {
+        const win = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.6),
+          new THREE.MeshLambertMaterial({ color: wnd === 1 ? 0x2a3568 : 0xffd98a,
+            emissive: wnd === 1 ? 0x101a44 : 0xcc7d24, emissiveIntensity: 0.8 }));
+        win.position.set(x - side * 3.56, 6.4, z - 2.4 + wnd * 2.4);
+        win.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+        cityArena.add(win);
+      }
+    }
+  });
+  /* far end: avenue towers and a lit arch */
+  cityArena.add(rbox(17, 12, 4, 0x3d3560, 0, 6, -27.5, { r: 0.1 }));
+  for (let i = 0; i < 6; i++) {
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.0),
+      new THREE.MeshLambertMaterial({ color: i % 2 ? 0xffd98a : 0x3d4a86,
+        emissive: i % 2 ? 0xcc7d24 : 0x16204e, emissiveIntensity: 0.9 }));
+    win.position.set(-6.5 + i * 2.6, 7.6, -25.45);
+    cityArena.add(win);
+  }
+  const archSign = rbox(9.5, 1.0, 0.3, 0x54e0ff, 0, 4.6, -25.4,
+    { r: 0.06, mat: { emissive: 0x1d7d99, emissiveIntensity: 1.4 } });
+  cityArena.add(archSign);
+  [[-7, 11], [7, 11], [-7, 0], [7, 0], [-7, -10], [7, -10], [-7, -17.5], [7, -17.5]]
+    .forEach(([x, z]) => lampPost(cityArena, x, z));
+  simpleTree(cityArena, -13.5, 5, 0.95, 0x2a7a4e);
+  simpleTree(cityArena, 13.5, -6, 1.0, 0x2a7a4e);
+  simpleTree(cityArena, -13.5, -15, 0.9, 0x2a7a4e);
+  skyline(cityArena, 2);
+  finishArena(cityArena);
+}
+
+/* Level 4: The Mall, bright indoors */
+const mallArena = makeArena([[0, '#1a1c44'], [0.5, '#3a3a72'], [0.85, '#8a6a9a'], [1, '#4a3a5e']]);
+materialMode = 'lambert';
+{
+  const tileTex = canvasTexture(512, 512, (ctx, w, h) => {
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      ctx.fillStyle = (r + c) % 2 ? '#c9c2d8' : '#a89ec2';
+      ctx.fillRect(c * w / 8, r * h / 8, w / 8, h / 8);
+      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      ctx.fillRect(c * w / 8, r * h / 8, w / 8, 5);
+    }
+    ctx.strokeStyle = 'rgba(60,50,90,0.55)'; ctx.lineWidth = 3;
+    for (let i = 0; i <= 8; i++) {
+      ctx.beginPath(); ctx.moveTo(i * w / 8, 0); ctx.lineTo(i * w / 8, h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i * h / 8); ctx.lineTo(w, i * h / 8); ctx.stroke();
+    }
+  });
+  tileTex.wrapS = tileTex.wrapT = THREE.RepeatWrapping;
+  tileTex.repeat.set(7, 9);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 80),
+    new THREE.MeshLambertMaterial({ map: tileTex }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -0.01, -3);
+  floor.receiveShadow = true; mallArena.add(floor);
+  /* carpet runner and food court mat */
+  flat(mallArena, 6.5, 42, 0x7a3a5e, 0, -3, 0.015);
+  flat(mallArena, 21, 10, 0x8a5a3a, 0, -13.5, 0.02);
+  disc(mallArena, 4.6, 0x54b8d8, 0, -5.5, 0.025, 1.35, 0.7);
+  /* shopfronts both sides with bright glass and signs */
+  const mallCols = [0xe8e2f4, 0xd8e8f4, 0xf4e2d8, 0xd8f4e2, 0xf4d8e8, 0xe2e8d8];
+  const mallSigns = [0xff7ad9, 0x54e0ff, 0xffc94d, 0x7ac86d, 0xff8a5c, 0xa78bfa];
+  [-1, 1].forEach(side => {
+    for (let i = 0; i < 4; i++) {
+      const z = 9.5 - i * 9.5, x = side * 19;
+      mallArena.add(rbox(7, 7.6, 8.8, mallCols[(i + (side > 0 ? 3 : 0)) % 6], x, 3.8, z, { r: 0.08 }));
+      const glass = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 3.6),
+        new THREE.MeshLambertMaterial({ color: 0xbfe8ff, emissive: 0x5a9ec8, emissiveIntensity: 0.75 }));
+      glass.position.set(x - side * 3.56, 2.0, z);
+      glass.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+      mallArena.add(glass);
+      const sign = rbox(0.24, 0.95, 6.2, mallSigns[i % 6], x - side * 3.62, 4.55, z,
+        { r: 0.05, mat: { emissive: mallSigns[i % 6], emissiveIntensity: 1.0 } });
+      mallArena.add(sign);
+      mallArena.add(rbox(1.5, 0.14, 7.4, mallSigns[(i + 3) % 6], x - side * 4.1, 3.95, z, { r: 0.04 }));
+    }
+  });
+  /* far doors wall */
+  mallArena.add(rbox(19, 9.5, 3.5, 0xd8d2e8, 0, 4.75, -27, { r: 0.1 }));
+  for (let i = 0; i < 5; i++) {
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 4.2),
+      new THREE.MeshLambertMaterial({ color: 0x9ad8f4, emissive: 0x3d7ea8, emissiveIntensity: 0.8 }));
+    door.position.set(-5.6 + i * 2.8, 2.1, -25.2);
+    mallArena.add(door);
+  }
+  const mallSign = rbox(11, 1.1, 0.3, 0xff7ad9, 0, 6.2, -25.2,
+    { r: 0.06, mat: { emissive: 0x99206e, emissiveIntensity: 1.2 } });
+  mallArena.add(mallSign);
+  /* escalators as scenery ramps, both sides mid field */
+  [-1, 1].forEach(side => {
+    const esc = new THREE.Group();
+    const ramp = rbox(2.2, 0.35, 8.5, 0x8d99b8, 0, 1.55, 0, { r: 0.05 });
+    ramp.rotation.x = 0.34; esc.add(ramp);
+    for (let i = 0; i < 7; i++) {
+      esc.add(rbox(1.9, 0.14, 0.85, 0x6d7a9a, 0, 0.55 + i * 0.42, 3.1 - i * 1.02, { r: 0.03 }));
+    }
+    [-1.15, 1.15].forEach(dx => {
+      const rail = rbox(0.14, 0.5, 8.5, 0xbfe8ff, dx, 2.0, 0,
+        { r: 0.04, mat: { emissive: 0x3d7ea8, emissiveIntensity: 0.45 } });
+      rail.rotation.x = 0.34; esc.add(rail);
+    });
+    esc.position.set(side * 12.6, 0, -4.5);
+    mallArena.add(esc);
+  });
+  /* pillars, hanging lights, banners */
+  [[-9, 8], [9, 8], [-9, -1], [9, -1], [-9, -10], [9, -10]].forEach(([x, z]) => {
+    mallArena.add(cyl(0.42, 0.5, 8.2, 0xe8e2f4, x, 4.1, z, { seg: 14 }));
+    mallArena.add(cyl(0.62, 0.62, 0.4, 0xffc94d, x, 7.6, z, { seg: 14 }));
+  });
+  [[0, 10], [0, 2], [0, -6], [0, -14], [-6, -6], [6, -6]].forEach(([x, z], i) => {
+    mallArena.add(cyl(0.03, 0.03, 2.2, 0x8d99b8, x, 8.6, z, { seg: 6 }));
+    const orb = sph(0.42, 0xfff2d8, x, 7.35, z,
+      { mat: { emissive: 0xffd9a0, emissiveIntensity: 1.9 } });
+    orb.castShadow = false; mallArena.add(orb);
+    const halo = glowSprite(0xffe0ae, 3.6, 0.45); halo.position.set(x, 7.35, z); mallArena.add(halo);
+    if (i < 4) {
+      const banner = rbox(1.15, 2.6, 0.08, mallSigns[i % 6], x + 2.6, 6.4, z, { r: 0.03 });
+      mallArena.add(banner);
+    }
+  });
+  finishArena(mallArena);
+}
+
+/* Level 5: Beach and Pier at dusk */
+const beachArena = makeArena([[0, '#0e1a44'], [0.42, '#2a3a72'], [0.7, '#9a4a72'], [0.9, '#f49a5c'], [1, '#3a2a4a']]);
+materialMode = 'lambert';
+{
+  const sandTex = canvasTexture(256, 256, (ctx, w, h) => {
+    ctx.fillStyle = '#d8b98a'; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 4200; i++) {
+      ctx.fillStyle = 'rgba(' + (170 + Math.random() * 70) + ',' + (130 + Math.random() * 50) + ',80,0.5)';
+      ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+    }
+  });
+  sandTex.wrapS = sandTex.wrapT = THREE.RepeatWrapping;
+  sandTex.repeat.set(9, 9);
+  const sand = new THREE.Mesh(new THREE.PlaneGeometry(110, 80),
+    new THREE.MeshLambertMaterial({ map: sandTex }));
+  sand.rotation.x = -Math.PI / 2; sand.position.set(0, -0.02, 2);
+  sand.receiveShadow = true; beachArena.add(sand);
+  /* water at the far end, foam lines, wet sand band */
+  flat(beachArena, 110, 34, 0x2a6d9f, 0, -32, 0.0);
+  flat(beachArena, 70, 3.2, 0xb98a68, 0, -16.2, 0.012);
+  [-17.6, -19.4, -22.5].forEach((z, i) => {
+    flat(beachArena, 64 - i * 8, 0.55, 0xeaf6ff, (i - 1) * 3, z, 0.03 + i * 0.004);
+  });
+  /* pier: planks down the middle over the water, posts, rails */
+  for (let i = 0; i < 13; i++) {
+    beachArena.add(rbox(4.6, 0.22, 1.05, i % 2 ? 0x8a6a4a : 0x7a5c3e, 0, 0.32, -12.5 - i * 1.12, { r: 0.03 }));
+  }
+  [-2.05, 2.05].forEach(x => {
+    for (let i = 0; i < 6; i++) {
+      beachArena.add(cyl(0.13, 0.15, 1.6, 0x5d4630, x, 0.1, -13 - i * 2.6, { seg: 8 }));
+    }
+    const rail = rbox(0.1, 0.1, 14.5, 0x9a7a56, x, 1.25, -19.4, { r: 0.03 });
+    beachArena.add(rail);
+  });
+  beachArena.add(rbox(6.4, 0.3, 3.4, 0x8a6a4a, 0, 0.36, -27.6, { r: 0.04 }));
+  /* boats on the water */
+  [[-11, -24, 0.5, 0xd95d4a], [12, -27, -0.6, 0x3d9db8], [-17, -30, 0.9, 0xffc94d]].forEach(([x, z, ry, col]) => {
+    const boat = new THREE.Group();
+    const hull = rbox(1.9, 0.85, 4.6, col, 0, 0.45, 0, { r: 0.18 });
+    boat.add(hull);
+    boat.add(rbox(1.5, 0.7, 1.4, 0xf4f0e8, 0, 1.15, -0.9, { r: 0.08 }));
+    boat.add(cyl(0.05, 0.06, 3.6, 0x5d4630, 0, 2.4, 0.7, { seg: 7 }));
+    const sail = new THREE.Mesh(new THREE.ConeGeometry(1.05, 2.7, 3),
+      new THREE.MeshLambertMaterial({ color: 0xf8f4ea, side: THREE.DoubleSide }));
+    sail.position.set(0, 2.7, 0.75); sail.scale.z = 0.16;
+    boat.add(sail);
+    boat.position.set(x, 0.1, z); boat.rotation.y = ry;
+    beachArena.add(boat);
+  });
+  /* palm trees */
+  function palm(x, z, s, lean) {
+    const p = new THREE.Group();
+    const trunk = cyl(0.13 * s, 0.26 * s, 4.4 * s, 0x7a5c3e, 0, 2.2 * s, 0, { seg: 8 });
+    trunk.rotation.z = lean; p.add(trunk);
+    const topX = -Math.sin(lean) * 4.4 * s;
+    for (let i = 0; i < 7; i++) {
+      const a = i / 7 * Math.PI * 2;
+      const frond = cone(0.34 * s, 2.6 * s, i % 2 ? 0x2a8a52 : 0x1e6d42,
+        topX + Math.cos(a) * 1.05 * s, 4.55 * s, Math.sin(a) * 1.05 * s, { seg: 6 });
+      frond.rotation.set(Math.sin(a) * 1.25, 0, -Math.cos(a) * 1.25);
+      p.add(frond);
+    }
+    p.add(sph(0.2 * s, 0x6d4a2e, topX + 0.25, 4.25 * s, 0.15, { seg: 8 }));
+    p.position.set(x, 0, z);
+    beachArena.add(p);
+  }
+  palm(-13, 7, 1.05, 0.14); palm(13.2, 3, 1.15, -0.12);
+  palm(-13.4, -6, 1.0, 0.1); palm(13.4, -11, 1.1, -0.15);
+  palm(-11, -14.5, 0.95, 0.18); palm(17, 10, 1.2, -0.1); palm(-17.5, 11, 1.15, 0.12);
+  /* boardwalk at south, dune grass tufts */
+  flat(beachArena, 30, 3.4, 0x9a7a56, 0, 14.6, 0.02);
+  for (let i = 0; i < 16; i++) {
+    const x = -14 + (i * 1.87) % 28, z = 11.5 - (i % 4) * 6.5;
+    beachArena.add(cone(0.32, 0.85, 0x7a9a52, x, 0.4, z, { seg: 7 }));
+  }
+  [[-8, 11.5], [8, 11.5], [-3.4, -11], [3.4, -11]].forEach(([x, z]) => lampPost(beachArena, x, z));
+  skyline(beachArena, -4);
+  finishArena(beachArena);
+}
+
+/* Level 6: Shape Fortress, dark angular chapter finale */
+const fortressArena = makeArena([[0, '#07071e'], [0.45, '#1c1440'], [0.78, '#4a2060'], [0.95, '#8a3a52'], [1, '#1a1028']]);
+materialMode = 'lambert';
+{
+  const stoneTex2 = canvasTexture(256, 256, (ctx, w, h) => {
+    ctx.fillStyle = '#2c2844'; ctx.fillRect(0, 0, w, h);
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) {
+      const v = 38 + Math.random() * 22;
+      ctx.fillStyle = 'rgb(' + v + ',' + (v - 2) + ',' + (v + 26) + ')';
+      ctx.fillRect(c * w / 4 + 3 + (r % 2) * 14, r * h / 6 + 3, w / 4 - 6, h / 6 - 6);
+    }
+    ctx.strokeStyle = 'rgba(167,139,250,0.28)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(20, 230); ctx.lineTo(90, 150); ctx.lineTo(70, 80); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(210, 240); ctx.lineTo(160, 140); ctx.stroke();
+  });
+  stoneTex2.wrapS = stoneTex2.wrapT = THREE.RepeatWrapping;
+  stoneTex2.repeat.set(8, 9);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 90),
+    new THREE.MeshLambertMaterial({ map: stoneTex2 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -0.01, -4);
+  floor.receiveShadow = true; fortressArena.add(floor);
+  /* violet carpet to the throne */
+  flat(fortressArena, 6.5, 42, 0x4a2060, 0, -3, 0.015);
+  flat(fortressArena, 0.3, 42, 0xa78bfa, -3.4, -3, 0.025);
+  flat(fortressArena, 0.3, 42, 0xa78bfa, 3.4, -3, 0.025);
+  /* obsidian side walls with crystal teeth */
+  [-1, 1].forEach(side => {
+    fortressArena.add(rbox(3.2, 9, 44, 0x1e1a36, side * 18.6, 4.5, -3, { r: 0.1 }));
+    for (let i = 0; i < 7; i++) {
+      const tooth = cone(0.85, 3.4, 0x2c2450, side * 17.4, 10.2, 13 - i * 6.2, { seg: 4 });
+      tooth.rotation.y = Math.PI / 4;
+      fortressArena.add(tooth);
+      const crystal = cone(0.4, 1.7, 0xa78bfa, side * 16.6, 1.1, 10 - i * 6.2,
+        { seg: 5, mat: { emissive: 0x6d4bd8, emissiveIntensity: 0.85 } });
+      crystal.rotation.z = side * 0.35;
+      fortressArena.add(crystal);
+    }
+  });
+  /* throne platform far end: steps, throne, banners, braziers */
+  for (let i = 0; i < 3; i++) {
+    fortressArena.add(rbox(13 - i * 2.2, 0.5, 2.0, 0x36305a, 0, 0.25 + i * 0.5, -21.5 - i * 1.1, { r: 0.05 }));
+  }
+  fortressArena.add(rbox(16, 11, 3.2, 0x241e42, 0, 5.5, -28.5, { r: 0.1 }));
+  const throne = new THREE.Group();
+  throne.add(rbox(3.4, 1.1, 2.6, 0x2c2450, 0, 0.55, 0, { r: 0.08 }));
+  const back = rbox(3.4, 6.4, 0.7, 0x36305a, 0, 3.6, -1.05, { r: 0.08 });
+  throne.add(back);
+  [-1.35, 0, 1.35].forEach((x, i) => {
+    const spike = cone(0.42, i === 1 ? 2.6 : 1.8, 0x4a3a72, x, 7.4, -1.05, { seg: 4 });
+    spike.rotation.y = Math.PI / 4; throne.add(spike);
+  });
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.62),
+    new THREE.MeshLambertMaterial({ color: 0xff4d6e, emissive: 0xcc1e42, emissiveIntensity: 1.3 }));
+  gem.position.set(0, 5.6, -0.55); throne.add(gem);
+  throne.position.set(0, 1.5, -25.6);
+  fortressArena.add(throne);
+  [-6.4, 6.4].forEach(x => {
+    fortressArena.add(cyl(0.09, 0.11, 8.6, 0x4a3a72, x, 4.3, -24.8, { seg: 8 }));
+    const banner = rbox(1.7, 4.6, 0.1, 0x5e2a72, x, 5.9, -24.8, { r: 0.03 });
+    fortressArena.add(banner);
+    const mark = new THREE.Mesh(new THREE.OctahedronGeometry(0.5),
+      new THREE.MeshLambertMaterial({ color: 0xa78bfa, emissive: 0x6d4bd8, emissiveIntensity: 0.9 }));
+    mark.position.set(x, 6.6, -24.68); mark.scale.z = 0.25;
+    fortressArena.add(mark);
+  });
+  /* corner towers */
+  [[-14.5, -22], [14.5, -22], [-14.5, 12.5], [14.5, 12.5]].forEach(([x, z]) => {
+    fortressArena.add(cyl(2.3, 2.7, 11, 0x2a2450, x, 5.5, z, { seg: 10 }));
+    const cap = cone(3.0, 3.2, 0x1c1638, x, 12.6, z, { seg: 10 });
+    fortressArena.add(cap);
+    const win = sph(0.3, 0xff9a5c, x * 0.88, 8.4, z + (z < 0 ? 2.2 : -2.2),
+      { mat: { emissive: 0xcc5a1e, emissiveIntensity: 1.8 } });
+    win.castShadow = false; fortressArena.add(win);
+  });
+  /* braziers with flame glow along the carpet */
+  [[-5.2, 9], [5.2, 9], [-5.2, 0], [5.2, 0], [-5.2, -9], [5.2, -9], [-5.2, -16.5], [5.2, -16.5]]
+    .forEach(([x, z]) => {
+      fortressArena.add(cyl(0.16, 0.34, 1.5, 0x36305a, x, 0.75, z, { seg: 8 }));
+      fortressArena.add(cyl(0.62, 0.34, 0.45, 0x4a3a72, x, 1.7, z, { seg: 10 }));
+      const flame = cone(0.4, 1.05, 0xff8a3d, x, 2.35, z,
+        { seg: 8, mat: { emissive: 0xcc5a1e, emissiveIntensity: 1.7 } });
+      flame.castShadow = false; fortressArena.add(flame);
+      const halo = glowSprite(0xff9a5c, 2.8, 0.5); halo.position.set(x, 2.4, z); fortressArena.add(halo);
+    });
+  skyline(fortressArena, 6);
+  finishArena(fortressArena);
+}
+const LEVEL_ARENAS = { 1: arena, 2: parkArena, 3: cityArena, 4: mallArena, 5: beachArena, 6: fortressArena };
+
 materialMode = 'standard';
 
 /* ============================================================
@@ -1874,6 +2635,26 @@ function orbTexture(cfg) {
       const spots = [[40,50,26],[130,150,34],[210,60,22],[300,170,30],[390,70,36],
         [470,160,24],[90,215,20],[250,225,26],[430,225,18],[340,30,20],[170,105,16],[30,140,18]];
       spots.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); });
+    } else if (cfg.pattern === 'clock') {
+      /* clockwork cream bands and tick marks over gold */
+      ctx.globalAlpha = 0.92;
+      ctx.fillRect(0, h * 0.4, w, h * 0.2);
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 5; ctx.lineCap = 'round';
+      for (let i = 0; i < 24; i++) {
+        const x = i * w / 24;
+        ctx.beginPath();
+        ctx.moveTo(x, h * 0.4);
+        ctx.lineTo(x, h * (i % 2 ? 0.5 : 0.58));
+        ctx.strokeStyle = hexCss(0x2c2a3a);
+        ctx.stroke();
+      }
+      ctx.fillStyle = hexCss(cfg.colors.pattern);
+      for (let i = 0; i < 8; i++) {
+        ctx.beginPath();
+        ctx.arc(32 + i * 64, i % 2 ? h * 0.78 : h * 0.2, 15, 0, Math.PI * 2);
+        ctx.fill();
+      }
     } else if (cfg.pattern === 'shards') {
       /* mirror facets: pale angular shards over violet */
       const facets = [[20,30,90,10,55,95],[130,60,205,25,175,125],[250,20,330,70,285,140],
@@ -1980,6 +2761,25 @@ function buildOrb(cfg) {
     const haloGlow = glowSprite(c.feature, 1.5, 0.4);
     haloGlow.position.y = 1.0;
     feature.add(haloGlow);
+  } else if (cfg.feature === 'clock') {
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.07, 12, 36),
+      mat(0xd8a83a, { roughness: 0.22, metalness: 0.65, emissive: 0x8a5a10, emissiveIntensity: 0.7 }));
+    ring2.position.y = 0.98;
+    ring2.rotation.x = 0.5;
+    ring2.castShadow = true;
+    feature.add(ring2);
+    const face2 = new THREE.Mesh(new THREE.CircleGeometry(0.4, 28),
+      mat(0xfff8e6, { emissive: 0xccb98a, emissiveIntensity: 0.55 }));
+    face2.position.set(0, 0.98, 0.03);
+    face2.rotation.x = -0.5 + Math.PI / 2 - Math.PI / 2;
+    feature.add(face2);
+    const handA = rbox(0.05, 0.3, 0.03, 0x2c2a3a, 0.05, 1.06, 0.06, { r: 0.015 });
+    handA.rotation.z = -0.7; feature.add(handA);
+    const handB = rbox(0.04, 0.24, 0.03, 0x1f8a7a, -0.07, 0.94, 0.06, { r: 0.015 });
+    handB.rotation.z = 1.15; feature.add(handB);
+    const clockGlow = glowSprite(c.accent, 1.6, 0.45);
+    clockGlow.position.y = 0.98;
+    feature.add(clockGlow);
   } else if (cfg.feature === 'mirror') {
     const mirrorMat = { roughness: 0.08, metalness: 0.85,
       emissive: 0x6d4bd8, emissiveIntensity: 0.75, flatShading: true };
@@ -2274,7 +3074,22 @@ const DESTRUCTIBLE_SPECS = {
   seesaw:    { hp: 40,  radius: 1.5, height: 1.1, label: 'Seesaw' },
   picnic:    { hp: 46,  radius: 1.35, height: 1.15, label: 'Picnic table' },
   fountain:  { hp: 95,  radius: 1.7, height: 2.0, label: 'Fountain' },
-  toycrate:  { hp: 34,  radius: 0.85, height: 1.25, label: 'Toy crates' }
+  toycrate:  { hp: 34,  radius: 0.85, height: 1.25, label: 'Toy crates' },
+  car:       { hp: 95, radius: 1.55, height: 1.55, label: 'Parked car' },
+  shopfront: { hp: 150, radius: 2.4, height: 3.5, label: 'Shopfront' },
+  busstop:   { hp: 55, radius: 1.7, height: 2.9, label: 'Bus stop' },
+  kiosk:     { hp: 60, radius: 1.25, height: 3.1, label: 'Kiosk' },
+  glasspanel:{ hp: 36, radius: 1.25, height: 2.8, label: 'Glass panel' },
+  foodtable: { hp: 44, radius: 1.45, height: 1.25, label: 'Food court table' },
+  umbrella:  { hp: 34, radius: 1.35, height: 2.9, label: 'Beach umbrella' },
+  beachchair:{ hp: 30, radius: 0.75, height: 1.2, label: 'Beach chair' },
+  lifeguard: { hp: 95, radius: 1.5, height: 4.0, label: 'Lifeguard stand' },
+  sandcastle:{ hp: 40, radius: 1.15, height: 2.1, label: 'Sandcastle' },
+  palm:      { hp: 80, radius: 1.0, height: 4.6, label: 'Palm tree' },
+  pillar:    { hp: 110, radius: 0.95, height: 4.6, label: 'Fortress pillar' },
+  crystal:   { hp: 65, radius: 1.05, height: 3.1, label: 'Crystal cluster' },
+  obsidian:  { hp: 120, radius: 1.5, height: 2.4, label: 'Obsidian block' },
+  bannerpole:{ hp: 55, radius: 0.85, height: 5.4, label: 'Banner pole' }
 };
 let destructibles = [];
 let dangerEvents = [];
@@ -2288,6 +3103,7 @@ function part(geo, material, x, y, z) {
   m.castShadow = true; m.receiveShadow = true;
   return m;
 }
+let carSeq = 0;
 function buildDestructible(kind) {
   const g = new THREE.Group();
   const bodyMats = [];
@@ -2449,6 +3265,172 @@ function buildDestructible(kind) {
     const b = part(rboxGeo(0.8, 0.8, 0.8, 0.04), body(0x3d9db8), 0.48, 0.4, 0.12); b.rotation.y = -0.3; g.add(b);
     g.add(part(new THREE.SphereGeometry(0.34, 14, 10), body(0xffc94d), 0.05, 1.12, 0));
     g.add(part(new THREE.TorusGeometry(0.3, 0.09, 8, 18), body(0x7ac86d), -0.55, 1.0, 0.35));
+  } else if (kind === 'car') {
+    const cols = [0xd95d4a, 0x3d9db8, 0xffc94d, 0x7ac86d, 0xe8e2f4, 0x8a6ad8];
+    const paint = body(cols[(carSeq++) % cols.length], { metalness: 0.35, roughness: 0.4 });
+    g.add(part(rboxGeo(1.85, 0.62, 4.1, 0.16), paint, 0, 0.58, 0));
+    g.add(part(rboxGeo(1.65, 0.58, 2.0, 0.14), body(0x2a3568, { roughness: 0.25 }), 0, 1.12, -0.15));
+    g.add(part(rboxGeo(1.7, 0.1, 2.05, 0.04), paint, 0, 1.44, -0.15));
+    [[-0.82, 1.35], [0.82, 1.35], [-0.82, -1.35], [0.82, -1.35]].forEach(([x, z]) => {
+      const wheel = part(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 14), mat(0x17192a), x, 0.36, z);
+      wheel.rotation.z = Math.PI / 2; g.add(wheel);
+      const hub = part(new THREE.CylinderGeometry(0.15, 0.15, 0.26, 10), mat(0xc9d2e8), x, 0.36, z);
+      hub.rotation.z = Math.PI / 2; g.add(hub);
+    });
+    [-0.58, 0.58].forEach(x => {
+      g.add(part(new THREE.SphereGeometry(0.13, 10, 8),
+        mat(0xfff2c9, { emissive: 0xcc9a2e, emissiveIntensity: 1.2 }), x, 0.66, 2.06));
+      g.add(part(rboxGeo(0.34, 0.14, 0.06, 0.02),
+        mat(0xff4d5e, { emissive: 0x99202e, emissiveIntensity: 0.9 }), x, 0.7, -2.06));
+    });
+  } else if (kind === 'shopfront') {
+    g.add(part(rboxGeo(4.6, 3.4, 1.1, 0.06), body(0x6d5a7a), 0, 1.7, 0));
+    const glass = part(new THREE.PlaneGeometry(3.9, 2.0),
+      mat(0xffc978, { emissive: 0xcc7d24, emissiveIntensity: 0.9, roughness: 0.3 }), 0, 1.35, 0.58);
+    glass.castShadow = false; g.add(glass);
+    [-1.3, 0, 1.3].forEach(x => g.add(part(new THREE.BoxGeometry(0.09, 2.0, 0.06), mat(0x2e2444), x, 1.35, 0.6)));
+    const awning = part(rboxGeo(4.9, 0.13, 1.5, 0.04), body(0xd95d7a), 0, 2.62, 0.75);
+    awning.rotation.x = 0.3; g.add(awning);
+    g.add(part(rboxGeo(4.2, 0.55, 0.14, 0.04),
+      mat(0x54e0ff, { emissive: 0x1d7d99, emissiveIntensity: 1.1 }), 0, 3.15, 0.58));
+  } else if (kind === 'busstop') {
+    const metal = body(0x3d9db8, { metalness: 0.5, roughness: 0.4 });
+    [-1.5, 1.5].forEach(x => g.add(part(new THREE.CylinderGeometry(0.06, 0.06, 2.6, 8), metal, x, 1.3, -0.5)));
+    const roof2 = part(rboxGeo(3.6, 0.14, 1.6, 0.05), body(0x2c4a66), 0, 2.68, 0);
+    roof2.rotation.x = 0.1; g.add(roof2);
+    const glass = part(new THREE.PlaneGeometry(3.2, 1.7),
+      mat(0x9ad8f4, { emissive: 0x3d7ea8, emissiveIntensity: 0.5, transparent: true, opacity: 0.55 }),
+      0, 1.35, -0.55);
+    glass.castShadow = false; g.add(glass);
+    g.add(part(rboxGeo(2.9, 0.1, 0.45, 0.03), body(0x8a5c3a), 0, 0.62, -0.2));
+    g.add(part(new THREE.CylinderGeometry(0.05, 0.05, 3.1, 8), metal, 1.85, 1.55, 0.3));
+    g.add(part(rboxGeo(0.62, 0.62, 0.08, 0.04),
+      mat(0xffc94d, { emissive: 0xcc8f1a, emissiveIntensity: 0.7 }), 1.85, 2.9, 0.3));
+  } else if (kind === 'kiosk') {
+    g.add(part(rboxGeo(2.2, 1.15, 1.5, 0.06), body(0xe8e2f4), 0, 0.58, 0));
+    g.add(part(rboxGeo(2.4, 0.12, 1.7, 0.04), body(0xff7ad9), 0, 1.22, 0));
+    [-0.95, 0.95].forEach(x => [-0.6, 0.6].forEach(z =>
+      g.add(part(new THREE.CylinderGeometry(0.045, 0.045, 1.15, 7), mat(0x8d99b8), x, 1.8, z))));
+    const roof2 = part(new THREE.ConeGeometry(1.85, 0.85, 4), body(0xd95d7a), 0, 2.75, 0);
+    roof2.rotation.y = Math.PI / 4; g.add(roof2);
+    g.add(part(new THREE.SphereGeometry(0.3, 12, 10), body(0xffc94d), -0.55, 1.55, 0.2));
+    g.add(part(rboxGeo(0.55, 0.55, 0.55, 0.04), body(0x3d9db8), 0.55, 1.55, -0.1));
+  } else if (kind === 'glasspanel') {
+    const frame = body(0x8d99b8, { metalness: 0.6, roughness: 0.35 });
+    [-1.15, 1.15].forEach(x => g.add(part(rboxGeo(0.14, 2.7, 0.14, 0.03), frame, x, 1.35, 0)));
+    g.add(part(rboxGeo(2.45, 0.14, 0.14, 0.03), frame, 0, 2.72, 0));
+    g.add(part(rboxGeo(2.45, 0.14, 0.14, 0.03), frame, 0, 0.1, 0));
+    const glass = part(new THREE.PlaneGeometry(2.2, 2.5),
+      mat(0xbfe8ff, { emissive: 0x5a9ec8, emissiveIntensity: 0.65, transparent: true, opacity: 0.6, side: THREE.DoubleSide }),
+      0, 1.4, 0);
+    glass.castShadow = false; g.add(glass);
+    const shine = part(new THREE.PlaneGeometry(0.5, 2.3),
+      mat(0xffffff, { transparent: true, opacity: 0.35, side: THREE.DoubleSide }), -0.5, 1.4, 0.02);
+    shine.rotation.z = 0.35; shine.castShadow = false; g.add(shine);
+  } else if (kind === 'foodtable') {
+    g.add(part(new THREE.CylinderGeometry(0.85, 0.85, 0.1, 18), body(0xf4f0e8), 0, 0.95, 0));
+    g.add(part(new THREE.CylinderGeometry(0.09, 0.13, 0.95, 10), body(0x8d99b8), 0, 0.48, 0));
+    [0, 1, 2, 3].forEach(i => {
+      const a = i / 4 * Math.PI * 2 + 0.4;
+      const cx = Math.cos(a) * 1.35, cz = Math.sin(a) * 1.35;
+      g.add(part(rboxGeo(0.52, 0.09, 0.52, 0.03), body(i % 2 ? 0x3d9db8 : 0xd95d7a), cx, 0.55, cz));
+      const back = part(rboxGeo(0.52, 0.62, 0.08, 0.03), body(i % 2 ? 0x3d9db8 : 0xd95d7a),
+        cx + Math.cos(a) * 0.26, 0.92, cz + Math.sin(a) * 0.26);
+      back.rotation.y = -a + Math.PI / 2; g.add(back);
+      g.add(part(new THREE.CylinderGeometry(0.05, 0.05, 0.55, 7), mat(0x565da0), cx, 0.28, cz));
+    });
+    g.add(part(new THREE.CylinderGeometry(0.2, 0.15, 0.24, 10), body(0xffc94d), 0.25, 1.12, 0.1));
+  } else if (kind === 'umbrella') {
+    const pole = part(new THREE.CylinderGeometry(0.045, 0.045, 2.5, 8), body(0xe8e2d4), 0, 1.25, 0);
+    pole.rotation.z = 0.16; g.add(pole);
+    const cols = [0xd95d4a, 0x3d9db8, 0xffc94d, 0xd95d7a];
+    const canopy = part(new THREE.ConeGeometry(1.65, 0.62, 10), body(cols[(carSeq++) % 4]), -0.2, 2.55, 0);
+    canopy.rotation.z = 0.16; g.add(canopy);
+    g.add(part(new THREE.SphereGeometry(0.09, 8, 8), body(0xf4f0e8), -0.3, 2.92, 0));
+    const towel = part(rboxGeo(1.5, 0.06, 2.1, 0.02), body(0x54b8d8), 0.35, 0.05, 0.3);
+    towel.rotation.y = 0.3; g.add(towel);
+  } else if (kind === 'beachchair') {
+    const frame = body(0xe8e2d4);
+    const seat = part(rboxGeo(0.72, 0.08, 1.5, 0.03), body(0x7ac86d), 0, 0.42, 0.15);
+    seat.rotation.x = 0.18; g.add(seat);
+    const back = part(rboxGeo(0.72, 1.05, 0.08, 0.03), body(0x7ac86d), 0, 0.85, -0.62);
+    back.rotation.x = -0.5; g.add(back);
+    [-0.32, 0.32].forEach(x => {
+      g.add(part(rboxGeo(0.07, 0.45, 0.07, 0.02), frame, x, 0.22, 0.75));
+      g.add(part(rboxGeo(0.07, 0.45, 0.07, 0.02), frame, x, 0.22, -0.45));
+    });
+  } else if (kind === 'lifeguard') {
+    const wood = body(0xf4f0e8);
+    [-0.75, 0.75].forEach(x => [-0.55, 0.55].forEach(z => {
+      const leg = part(rboxGeo(0.13, 2.5, 0.13, 0.03), wood, x, 1.25, z);
+      leg.rotation.z = x > 0 ? 0.14 : -0.14; g.add(leg);
+    }));
+    g.add(part(rboxGeo(2.0, 0.16, 1.5, 0.04), wood, 0, 2.55, 0));
+    g.add(part(rboxGeo(1.7, 1.15, 1.25, 0.05), body(0xd95d4a), 0, 3.2, -0.05));
+    const win = part(new THREE.PlaneGeometry(1.3, 0.62),
+      mat(0xbfe8ff, { emissive: 0x5a9ec8, emissiveIntensity: 0.7 }), 0, 3.35, 0.6);
+    win.castShadow = false; g.add(win);
+    const roof2 = part(rboxGeo(2.15, 0.14, 1.7, 0.04), body(0xf4f0e8), 0, 3.95, 0);
+    roof2.rotation.x = 0.12; g.add(roof2);
+    for (let i = 0; i < 4; i++) g.add(part(rboxGeo(0.85, 0.09, 0.3, 0.02), wood, 0, 0.55 + i * 0.52, 1.15 - i * 0.28));
+    const ring = part(new THREE.TorusGeometry(0.34, 0.1, 8, 18), body(0xf4f0e8), 0.95, 2.0, 0.4);
+    g.add(ring);
+  } else if (kind === 'sandcastle') {
+    const sand = body(0xd8b98a, { roughness: 0.95 });
+    g.add(part(new THREE.CylinderGeometry(0.95, 1.25, 0.75, 14), sand, 0, 0.38, 0));
+    [[-0.75, -0.5], [0.75, -0.5], [0, 0.65]].forEach(([x, z]) => {
+      g.add(part(new THREE.CylinderGeometry(0.34, 0.42, 1.05, 12), sand, x, 0.53, z));
+      g.add(part(new THREE.ConeGeometry(0.42, 0.5, 12), body(0xc9a876), x, 1.3, z));
+    });
+    g.add(part(new THREE.CylinderGeometry(0.45, 0.55, 1.35, 12), sand, 0, 0.68, -0.1));
+    g.add(part(new THREE.CylinderGeometry(0.03, 0.03, 0.85, 6), mat(0xe8e2d4), 0, 1.75, -0.1));
+    g.add(part(rboxGeo(0.52, 0.32, 0.04, 0.02), body(0xd95d7a), 0.28, 1.98, -0.1));
+  } else if (kind === 'palm') {
+    const trunk = part(new THREE.CylinderGeometry(0.13, 0.26, 4.2, 8), body(0x7a5c3e), 0, 2.1, 0);
+    trunk.rotation.z = 0.13; g.add(trunk);
+    for (let i = 0; i < 7; i++) {
+      const a = i / 7 * Math.PI * 2;
+      const frond = part(new THREE.ConeGeometry(0.34, 2.5, 6),
+        mat(i % 2 ? 0x2a8a52 : 0x1e6d42, { flatShading: true }),
+        -0.55 + Math.cos(a) * 1.0, 4.35, Math.sin(a) * 1.0);
+      frond.rotation.set(Math.sin(a) * 1.25, 0, -Math.cos(a) * 1.25);
+      g.add(frond);
+    }
+  } else if (kind === 'pillar') {
+    const stone = body(0x36305a, { roughness: 0.9 });
+    g.add(part(rboxGeo(1.25, 0.5, 1.25, 0.05), stone, 0, 0.25, 0));
+    g.add(part(new THREE.CylinderGeometry(0.42, 0.5, 3.6, 10), stone, 0, 2.3, 0));
+    g.add(part(rboxGeo(1.2, 0.42, 1.2, 0.05), stone, 0, 4.3, 0));
+    const mark = part(new THREE.OctahedronGeometry(0.3),
+      mat(0xa78bfa, { emissive: 0x6d4bd8, emissiveIntensity: 0.9 }), 0, 3.1, 0.48);
+    mark.scale.z = 0.4; g.add(mark);
+  } else if (kind === 'crystal') {
+    const cols = [0xa78bfa, 0x7a5ae8, 0xc4b5fd];
+    [[0, 1.5, 0, 0.55, 3.0, 0.12], [-0.65, 1.0, 0.3, 0.38, 2.0, -0.3], [0.7, 0.8, -0.25, 0.32, 1.6, 0.38]]
+      .forEach(([x, y, z, r, h, rz], i) => {
+        const c = part(new THREE.ConeGeometry(r, h, 5),
+          body(cols[i % 3], { emissive: 0x6d4bd8, emissiveIntensity: 0.65, flatShading: true }), x, y, z);
+        c.rotation.z = rz; g.add(c);
+      });
+    g.add(part(new THREE.IcosahedronGeometry(0.75, 0), body(0x2c2450, { flatShading: true }), 0, 0.3, 0));
+  } else if (kind === 'obsidian') {
+    const rock = body(0x241e42, { flatShading: true, roughness: 0.85 });
+    const a = part(new THREE.IcosahedronGeometry(1.35, 0), rock, 0, 0.95, 0);
+    a.scale.y = 1.25; a.rotation.set(0.4, 0.8, 0.2); g.add(a);
+    const b = part(new THREE.IcosahedronGeometry(0.85, 0), rock, 0.95, 0.55, 0.4);
+    b.rotation.set(0.9, 0.3, 0.6); g.add(b);
+    const vein = part(new THREE.OctahedronGeometry(0.3),
+      mat(0xff4d6e, { emissive: 0xcc1e42, emissiveIntensity: 1.0 }), -0.4, 1.5, 0.85);
+    vein.scale.z = 0.4; g.add(vein);
+  } else if (kind === 'bannerpole') {
+    g.add(part(new THREE.CylinderGeometry(0.09, 0.12, 5.2, 8), body(0x4a3a72), 0, 2.6, 0));
+    g.add(part(rboxGeo(1.35, 3.1, 0.09, 0.03), body(0x5e2a72), 0.72, 3.5, 0));
+    const mark = part(new THREE.OctahedronGeometry(0.42),
+      mat(0xa78bfa, { emissive: 0x6d4bd8, emissiveIntensity: 0.9 }), 0.72, 4.1, 0.08);
+    mark.scale.z = 0.3; g.add(mark);
+    g.add(part(new THREE.ConeGeometry(0.2, 0.55, 5),
+      mat(0xa78bfa, { emissive: 0x6d4bd8, emissiveIntensity: 0.8 }), 0, 5.45, 0));
+    g.add(part(rboxGeo(0.9, 0.45, 0.9, 0.05), body(0x36305a), 0, 0.23, 0));
   }
   g.userData.bodyMats = bodyMats;
   return g;
@@ -2471,7 +3453,7 @@ function addDestructible(kind, x, z, ry, level) {
   hit.userData.keep = true;
   group.add(hit);
   mergeGroupChildren(group);
-  if (!['classroom', 'shed', 'tree', 'lamp', 'fence'].includes(kind)) {
+  if (!['classroom', 'shed', 'tree', 'lamp', 'fence', 'shopfront', 'lifeguard', 'pillar', 'palm'].includes(kind)) {
     group.traverse(o => { if (o.isMesh) o.castShadow = false; });
   }
   scene.add(group);
@@ -2530,6 +3512,88 @@ function buildParkProps() {
   addDestructible('planter', -4.8, -17.8, 0, L); addDestructible('planter', 4.8, -17.8, 0, L);
 }
 buildParkProps();
+function buildCityProps() {
+  const L = 3;
+  addDestructible('car', -4.6, 6.5, 0.04, L); addDestructible('car', 4.6, 2.5, Math.PI, L);
+  addDestructible('car', -4.6, -6, -0.03, L); addDestructible('car', 4.6, -10.5, Math.PI + 0.05, L);
+  addDestructible('car', -4.6, -15.5, 0.02, L); addDestructible('car', 9.8, 8.8, Math.PI / 2, L);
+  addDestructible('shopfront', -12.8, -1, Math.PI / 2, L);
+  addDestructible('shopfront', 12.8, -8, -Math.PI / 2, L);
+  addDestructible('shopfront', -12.8, -13.5, Math.PI / 2, L);
+  addDestructible('busstop', 9.6, 4.5, -Math.PI / 2, L);
+  addDestructible('busstop', -9.6, -9.5, Math.PI / 2, L);
+  addDestructible('cone', -2.5, 10.5, 0, L); addDestructible('cone', 2.8, 7.2, 0, L);
+  addDestructible('cone', -3.2, -2.2, 0, L); addDestructible('cone', 3.4, -13.2, 0, L);
+  addDestructible('cone', 0.5, -17.2, 0, L);
+  addDestructible('trash', -8.2, 9.5, 0, L); addDestructible('trash', 8.4, -2.5, 0, L);
+  addDestructible('trash', -8.4, -16.5, 0, L);
+  addDestructible('crate', 10.5, -14.5, 0.3, L); addDestructible('crate', -10.8, 7.5, -0.2, L);
+  addDestructible('bench', -9.2, 1.5, Math.PI / 2, L); addDestructible('bench', 9.4, -16, -Math.PI / 2, L);
+  addDestructible('lamp', -7.6, 5, 0, L); addDestructible('lamp', 7.6, -6, 0, L);
+  addDestructible('planter', -9.5, 11.5, 0, L); addDestructible('planter', 9.5, 11.5, 0, L);
+  addDestructible('bikerack', 10.6, 1.2, Math.PI / 2, L);
+  addDestructible('tree', -11.5, -5.5, 0, L); addDestructible('tree', 11.8, 6.5, 0, L);
+}
+buildCityProps();
+function buildMallProps() {
+  const L = 4;
+  addDestructible('kiosk', -6.5, 6.5, 0.3, L); addDestructible('kiosk', 6.8, 3.5, -0.25, L);
+  addDestructible('kiosk', 0.5, -9.5, 0.1, L);
+  addDestructible('glasspanel', -4.5, 0.5, 0.4, L); addDestructible('glasspanel', 5, -1.5, -0.35, L);
+  addDestructible('glasspanel', -6, -8.5, 0.9, L); addDestructible('glasspanel', 6.5, -11, -0.8, L);
+  addDestructible('foodtable', -6, -13.5, 0.2, L); addDestructible('foodtable', 0, -15.5, 0.5, L);
+  addDestructible('foodtable', 6, -13.5, -0.3, L); addDestructible('foodtable', -3.5, -11.5, 0.8, L);
+  addDestructible('foodtable', 3.8, -16.8, 0.1, L);
+  addDestructible('fountain', 0, -5.5, 0, L);
+  addDestructible('planter', -10.5, 9.5, 0, L); addDestructible('planter', 10.5, 9.5, 0, L);
+  addDestructible('planter', -10.8, -6, Math.PI / 2, L); addDestructible('planter', 10.8, -6, Math.PI / 2, L);
+  addDestructible('bench', -8.5, 3, Math.PI / 2, L); addDestructible('bench', 8.8, 7.5, -Math.PI / 2, L);
+  addDestructible('bench', -8.8, -16.5, 0.2, L);
+  addDestructible('trash', -5, 10.8, 0, L); addDestructible('trash', 5.5, 8.8, 0, L);
+  addDestructible('trash', -7.5, -10, 0, L);
+  addDestructible('crate', 10.8, -13, 0.3, L); addDestructible('toycrate', -10.6, 0.5, -0.2, L);
+  addDestructible('toycrate', 9.5, -3.5, 0.4, L);
+  addDestructible('shopfront', -13, -12.5, Math.PI / 2, L);
+  addDestructible('shopfront', 13, 0.5, -Math.PI / 2, L);
+}
+buildMallProps();
+function buildBeachProps() {
+  const L = 5;
+  addDestructible('umbrella', -7, 7, 0.3, L); addDestructible('umbrella', 6.5, 5, -0.4, L);
+  addDestructible('umbrella', -5.5, -3, 0.8, L); addDestructible('umbrella', 7.5, -7.5, -0.2, L);
+  addDestructible('umbrella', -9, -11, 0.5, L);
+  addDestructible('beachchair', -5.6, 6.2, 0.5, L); addDestructible('beachchair', 7.8, 4.2, -0.6, L);
+  addDestructible('beachchair', -4.2, -4.2, 1.1, L); addDestructible('beachchair', 6.2, -8.6, -0.1, L);
+  addDestructible('lifeguard', 10.5, -2.5, -0.35, L);
+  addDestructible('sandcastle', -3.5, 1.5, 0.2, L); addDestructible('sandcastle', 4, -5.5, -0.3, L);
+  addDestructible('sandcastle', -7.5, -8.5, 0.6, L); addDestructible('sandcastle', 2.5, 9.5, 0, L);
+  addDestructible('palm', -11, 2, 0.4, L); addDestructible('palm', 11.5, 8.5, -0.5, L);
+  addDestructible('palm', -10.5, -13, 0.9, L);
+  addDestructible('crate', 8.8, -13.5, 0.3, L); addDestructible('crate', -8.6, 10.5, -0.2, L);
+  addDestructible('crate', 3.2, -14.8, 0.5, L);
+  addDestructible('trash', -4.5, 11, 0, L); addDestructible('trash', 5, 10.5, 0, L);
+  addDestructible('bench', -9.5, 5.5, Math.PI / 2, L); addDestructible('bench', 10, -10.5, -Math.PI / 2, L);
+  addDestructible('cone', -2.8, -11.5, 0, L); addDestructible('cone', 2.8, -11.5, 0, L);
+  addDestructible('fence', -12.5, -4, Math.PI / 2, L);
+}
+buildBeachProps();
+function buildFortressProps() {
+  const L = 6;
+  addDestructible('pillar', -8.5, 7, 0, L); addDestructible('pillar', 8.5, 7, 0, L);
+  addDestructible('pillar', -8.5, -3, 0, L); addDestructible('pillar', 8.5, -3, 0, L);
+  addDestructible('pillar', -8.5, -13, 0, L); addDestructible('pillar', 8.5, -13, 0, L);
+  addDestructible('crystal', -5.5, 3.5, 0.4, L); addDestructible('crystal', 6, -6.5, -0.3, L);
+  addDestructible('crystal', -6.5, -10.5, 0.8, L); addDestructible('crystal', 5.5, 10.5, 0.1, L);
+  addDestructible('crystal', 0.5, -17.5, 0.5, L);
+  addDestructible('obsidian', -11, 0.5, 0.3, L); addDestructible('obsidian', 11.2, -8.5, -0.4, L);
+  addDestructible('obsidian', -10.8, -16, 0.7, L); addDestructible('obsidian', 11, 4.5, 0.2, L);
+  addDestructible('bannerpole', -4.8, 5.5, 0, L); addDestructible('bannerpole', 4.8, 5.5, Math.PI, L);
+  addDestructible('bannerpole', -4.8, -7.5, 0, L); addDestructible('bannerpole', 4.8, -7.5, Math.PI, L);
+  addDestructible('crate', -12, 9.5, 0.3, L); addDestructible('crate', 12.2, -14.5, -0.2, L);
+  addDestructible('fence', -12.8, -6, Math.PI / 2, L); addDestructible('fence', 12.8, 1, Math.PI / 2, L);
+  addDestructible('trash', -6.8, 11.5, 0, L); addDestructible('trash', 6.8, -16.8, 0, L);
+}
+buildFortressProps();
 function activeLevelId() { return (state && state.level && state.level.id) || 1; }
 function activeDestructibles() {
   const id = activeLevelId();
@@ -2745,9 +3809,12 @@ const state = {
   ability: 'fireball', fireCd: 0, slashCharge: 0,
   aura: 0, auraCharging: false, auraIdleT: 0, auraTier: 0, auraFull: false,
   magnet: { first: null, link: null, cd: 0, firstT: 0 },
+  whitePulse: { cd: 0, active: null },
+  timeStop: { active: false, t: 0, cd: 0, grayscale: false },
+  jackhammer: { active: false, t: 0, cd: 0, punchT: 0, punchCount: 0, punches: 0, auraFrac: 0, lastHits: 0 },
   bombs: [], swapCd: 0, plant: { queue: [], active: false, cd: 0, left: 4, target: null, refillT: 0, refillEvery: 2.2, pauseT: 0, markers: [] },
   bend: { cd: 0, drawing: null }, crackCd: 0,
-  fxMetrics: { slash: null, fire: null, magnet: null, bend: null, pulse: null, bomb: null },
+  fxMetrics: { slash: null, fire: null, magnet: null, bend: null, pulse: null, bomb: null, whitePulse: null },
   shake: 0, hitStop: 0
 };
 const player = {
@@ -2777,7 +3844,7 @@ const els = {
   dashBtn: $('dash-btn'),
   chargeRing: $('charge-ring'), hurtFlash: $('hurt-flash'),
   helpLine: $('help-line'),
-  abilityBtns: { fireball: $('ability-fire'), slash: $('ability-slash'), magnetize: $('ability-magnet'), swap: $('ability-swap'), plant: $('ability-plant'), bend: $('ability-bend'), crack: $('ability-crack'), pulse: $('ability-pulse'), aura: $('ability-aura') },
+  abilityBtns: { fireball: $('ability-fire'), slash: $('ability-slash'), magnetize: $('ability-magnet'), whitepulse: $('ability-whitepulse'), swap: $('ability-swap'), plant: $('ability-plant'), bend: $('ability-bend'), crack: $('ability-crack'), timestop: $('ability-timestop'), jackhammer: $('ability-jackhammer'), pulse: $('ability-pulse'), aura: $('ability-aura') },
   auraFill: $('aura-fill'), auraBallFill: $('aura-ball-fill'),
   abilityStatus: $('ability-status'), slashCharge: $('slash-charge'), slashChargeFill: $('slash-charge-fill')
 };
@@ -2809,7 +3876,7 @@ function updateCompanions() {
   companions.forEach((c, i) => {
     c.model.visible = show;
     if (!show) return;
-    const offsets = [-2.35, -1.18, 1.18];
+    const offsets = [-2.7, -1.45, 1.45, 2.7];
     const side = offsets[i] || 2.35;
     c.model.position.set(
       player.pos.x + side, 0,
@@ -2823,7 +3890,7 @@ function updateCompanions() {
 /* Select screen preview orbs, one per character */
 const previewModels = CHARACTERS.map((cfg, i) => {
   const built = buildOrb(cfg);
-  built.group.position.set((i - 1.5) * 1.18, 0, -3.1);
+  built.group.position.set((i - 2) * 1.08, 0, -3.1);
   built.group.rotation.y = 0.3;
   built.group.visible = false;
   scene.add(built.group);
@@ -2877,8 +3944,7 @@ function currentFlow() { return currentLevel().phases[state.level.flow] || curre
 /* Kept as an alias so older hooks still read the current phase. */
 function currentZone() { return currentFlow(); }
 function setArenaForLevel(id) {
-  arena.visible = id !== 2;
-  parkArena.visible = id === 2;
+  Object.entries(LEVEL_ARENAS).forEach(([k, g]) => { g.visible = Number(k) === id; });
 }
 function placeBystandersWholeField() {
   const spots = [[-8, 10], [8.5, 8], [-11, 0], [11, -4], [-5, -8], [5, -14],
@@ -2888,7 +3954,7 @@ function placeBystandersWholeField() {
     b.pos.set(x, 0, z);
     b.target.copy(b.pos);
     b.vel.set(0, 0, 0);
-    b.model.scale.setScalar(state.level.id === 2 ? 0.62 + (i % 3) * 0.09 : 1);
+    b.model.scale.setScalar(state.level.id === 2 || state.level.id === 6 ? 0.62 + (i % 3) * 0.09 : 1);
   });
 }
 /* Spawn points live on the field edges. A point only counts if
@@ -3763,9 +4829,9 @@ function magnetMass(ent) {
   if (ent.kind === 'enemy') {
     return { flyer: 0.8, runner: 1, bulky: 3, mini: 6, boss: 10 }[ent.ref.type] || 1;
   }
-  const heavy = ['classroom', 'shed', 'tree', 'lamp', 'fence', 'fountain'];
+  const heavy = ['classroom', 'shed', 'tree', 'lamp', 'fence', 'fountain', 'shopfront', 'lifeguard', 'pillar', 'obsidian', 'palm'];
   if (heavy.includes(ent.ref.kind)) return 999;
-  return { cone: 0.7, trash: 1, bench: 1.8, planter: 2, crate: 2.4, bikerack: 3 }[ent.ref.kind] || 2;
+  return { cone: 0.7, trash: 1, bench: 1.8, planter: 2, crate: 2.4, bikerack: 3, car: 4.5, glasspanel: 1.6, umbrella: 1.2, beachchair: 0.9, sandcastle: 1.8, crystal: 2.6 }[ent.ref.kind] || 2;
 }
 function magnetRadius(ent) {
   if (ent.kind === 'enemy') return ent.ref.spec.radius;
@@ -3981,12 +5047,278 @@ function updateMagnet(dt) {
   const touchDist = magnetRadius(link.a) + magnetRadius(link.b) + 0.3;
   if (dist <= touchDist || link.t > 3.2) magnetImpact(link);
 }
+/* ============================================================
+   WHITE PULSE (Magnet ultimate): arm it, tap a point. A little
+   pulse of white light shoots out and grows as it travels.
+   Anything it passes near turns electrified and gets dragged
+   toward the pulse centre, enemies and props together, until
+   they crash into each other. Aura makes it bigger and
+   stronger and is spent. Cooldown about 42 seconds. Bosses
+   drag slow and take reduced damage. The player is safe.
+   ============================================================ */
+const WHITE_PULSE_CD = 42;
+function whitePulseHint() {
+  if (state.whitePulse.cd > 0) return 'White Pulse refilling';
+  if (state.whitePulse.active) return 'White Pulse pulling';
+  return 'Tap a point, White Pulse';
+}
+function clearWhitePulse() {
+  const wp = state.whitePulse;
+  if (wp.active) {
+    scene.remove(wp.active.group);
+    wp.active.arcs.forEach(a => scene.remove(a));
+    wp.active.captured.forEach(ent => { if (ent.ref) ent.ref.magnetized = false; });
+  }
+  state.whitePulse = { cd: wp.cd || 0, active: null };
+}
+function fireWhitePulseAt(point) {
+  const wp = state.whitePulse;
+  if (wp.cd > 0 || wp.active || state.screen !== 'game' || state.dialogue) return false;
+  const auraFrac = state.aura / 100;
+  const maxRadius = 5.4 + auraFrac * 3.4;
+  const target = point.clone ? point.clone() : new THREE.Vector3(point.x, 0, point.z);
+  target.x = THREE.MathUtils.clamp(target.x, -ARENA.x, ARENA.x);
+  target.z = THREE.MathUtils.clamp(target.z, ARENA.zMin, ARENA.zMax);
+  target.y = 0;
+  const start = player.pos.clone(); start.y = 0;
+  const dir = target.clone().sub(start);
+  const travel = Math.max(2.5, dir.length());
+  dir.normalize();
+  const group = new THREE.Group();
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.34, 18, 14),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.98,
+      blending: THREE.AdditiveBlending, depthWrite: false }));
+  core.position.y = 1.0;
+  group.add(core);
+  const halo = glowSprite(0xffffff, 2.6, 0.95);
+  halo.position.y = 1.0;
+  group.add(halo);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 44),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8,
+      side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.12;
+  group.add(ring);
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 16),
+    new THREE.MeshBasicMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.13,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  shell.position.y = 1.0;
+  group.add(shell);
+  group.position.copy(start);
+  scene.add(group);
+  wp.active = {
+    group, core, halo, ring, shell, arcs: [],
+    pos: group.position, dir, target, travel, travelled: 0,
+    phase: 'travel', t: 0, radius: 0.7, maxRadius,
+    mult: 1 + auraFrac * 1.15, auraFrac,
+    captured: [], sparkT: 0, crashed: false
+  };
+  wp.cd = WHITE_PULSE_CD;
+  state.fxMetrics.whitePulse = { radius: maxRadius, capturedEnemies: 0, capturedProps: 0, phase: 'travel' };
+  player.attackT = 1;
+  faceToward(target);
+  sfx.special();
+  tone(320, 1560, 0.5, 'sine', 0.1);
+  consumeAura(35);
+  updateAbilityButtons();
+  return true;
+}
+function whitePulseTap(x, y) {
+  return fireWhitePulseAt(groundPointAtScreen(x, y).setY(0));
+}
+function whitePulseCapture(wp) {
+  const addEnt = (kind, ref) => {
+    if (wp.captured.some(e => e.ref === ref)) return;
+    wp.captured.push({ kind, ref, hitT: 0 });
+    ref.magnetized = true;
+    const top = kind === 'enemy'
+      ? ref.pos.clone().add(new THREE.Vector3(0, ref.spec.centerY + 0.6, 0))
+      : ref.pos.clone().add(new THREE.Vector3(0, ref.spec.height + 0.25, 0));
+    burst(top, 0xffffff, 8, 2.6, 0.08, 0.4);
+    sfx.blip(1320);
+  };
+  enemies.forEach(e => {
+    if (!e.dead && Math.hypot(e.pos.x - wp.pos.x, e.pos.z - wp.pos.z) < wp.radius + 0.7) {
+      addEnt('enemy', e);
+    }
+  });
+  activeDestructibles().forEach(d => {
+    if (!d.dead && Math.hypot(d.pos.x - wp.pos.x, d.pos.z - wp.pos.z) < wp.radius + d.spec.radius * 0.5) {
+      addEnt('prop', d);
+    }
+  });
+  state.fxMetrics.whitePulse.capturedEnemies =
+    wp.captured.filter(e => e.kind === 'enemy').length;
+  state.fxMetrics.whitePulse.capturedProps =
+    wp.captured.filter(e => e.kind === 'prop').length;
+}
+function whitePulseCrash(wp) {
+  if (wp.crashed) return;
+  wp.crashed = true;
+  const centre = wp.pos.clone(); centre.y = 1.0;
+  burst(centre, 0xffffff, 30, 6.5, 0.13, 0.6);
+  burst(centre, 0xff9ad5, 14, 4.5, 0.1, 0.5);
+  burst(centre, 0x9adcff, 14, 4.5, 0.1, 0.5);
+  ringFx(wp.pos, 0xffffff, wp.maxRadius * 0.85, 0.55);
+  state.shake = Math.max(state.shake, 0.4);
+  sfx.boom();
+  scatterBystanders(wp.pos, 10);
+  wp.captured.forEach(ent => {
+    if (!ent.ref || ent.ref.dead) return;
+    if (ent.kind === 'enemy') {
+      const reduced = ent.ref.spec.boss ? 0.32 : 1;
+      damageEnemy(ent.ref, 52 * wp.mult * reduced,
+        { knock: 4, big: true, color: 0xffffff });
+    } else {
+      damageDestructible(ent.ref, 58 * wp.mult, { big: true });
+    }
+  });
+}
+function updateWhitePulse(dt) {
+  const wp = state.whitePulse;
+  wp.cd = Math.max(0, wp.cd - dt);
+  const a = wp.active;
+  if (!a) return;
+  a.t += dt;
+  if (a.phase === 'travel') {
+    const speed = 11.5;
+    const step = Math.min(speed * dt, a.travel - a.travelled);
+    a.travelled += step;
+    a.pos.addScaledVector(a.dir, step);
+    a.radius = 0.7 + (a.maxRadius - 0.7) * Math.min(1, a.travelled / a.travel);
+    whitePulseCapture(a);
+    if (a.travelled >= a.travel - 0.01) {
+      a.phase = 'pull';
+      a.t = 0;
+      ringFx(a.pos, 0xffffff, a.maxRadius, 0.6);
+      sfx.special();
+    }
+  } else if (a.phase === 'pull') {
+    a.radius = Math.min(a.maxRadius * 1.12, a.radius + dt * 1.1);
+    whitePulseCapture(a);
+    /* Drag everything captured toward the centre. Heavy things
+       and bosses move slow. Collision damage ticks as the
+       cluster tightens, then one crash at the end. */
+    a.captured.forEach(ent => {
+      if (!ent.ref || ent.ref.dead) return;
+      const ref = ent.ref;
+      const toCentre = a.pos.clone().sub(ref.pos).setY(0);
+      const dist = toCentre.length();
+      const mass = magnetMass({ kind: ent.kind, ref });
+      const heavy = mass >= 999;
+      const boss = ent.kind === 'enemy' && ref.spec.boss;
+      if (dist > 0.55 && !heavy) {
+        const pull = (boss ? 1.15 : 5.2 / Math.sqrt(Math.min(mass, 6))) * (0.75 + a.auraFrac * 0.6);
+        const step = Math.min(dist - 0.45, pull * dt * (0.6 + a.t));
+        ref.pos.add(toCentre.normalize().multiplyScalar(step));
+        ref.pos.x = THREE.MathUtils.clamp(ref.pos.x, -ARENA.x, ARENA.x);
+        ref.pos.z = THREE.MathUtils.clamp(ref.pos.z, ARENA.zMin, ARENA.zMax);
+        if (ent.kind === 'prop') {
+          ref.group.rotation.x += dt * 1.6;
+          ref.group.rotation.z += dt * 1.1;
+          ref.group.position.y = Math.min(0.55, a.t * 0.5);
+        }
+        if (ent.kind === 'enemy') ref.vel.multiplyScalar(0.86);
+      }
+      ent.hitT -= dt;
+      if (ent.hitT <= 0 && dist < a.maxRadius * 0.72) {
+        ent.hitT = 0.42;
+        if (ent.kind === 'enemy') {
+          const reduced = boss ? 0.3 : 1;
+          damageEnemy(ref, 15 * a.mult * reduced, { color: 0xffffff });
+        } else if (!heavy) {
+          damageDestructible(ref, 16 * a.mult, {});
+        }
+      }
+    });
+    if (a.t > 1.55) {
+      whitePulseCrash(a);
+      a.phase = 'fade';
+      a.t = 0;
+    }
+  } else {
+    a.radius = Math.max(0.2, a.radius - dt * 7);
+    if (a.t > 0.55) {
+      a.captured.forEach(ent => {
+        if (ent.ref) {
+          ent.ref.magnetized = false;
+          if (ent.kind === 'prop' && !ent.ref.dead) {
+            ent.ref.group.rotation.x = 0;
+            ent.ref.group.position.y = 0;
+          }
+        }
+      });
+      scene.remove(a.group);
+      a.arcs.forEach(arc => scene.remove(arc));
+      wp.active = null;
+      updateAbilityButtons();
+      return;
+    }
+  }
+  /* visuals: growing core, halo, ground ring, shell, arcs */
+  const pulse = 1 + Math.sin(state.time * 16) * 0.12;
+  a.core.scale.setScalar((0.7 + a.radius * 0.16) * pulse);
+  a.halo.scale.setScalar(2.2 + a.radius * 1.15);
+  a.ring.scale.setScalar(Math.max(0.3, a.radius));
+  a.ring.material.opacity = a.phase === 'fade' ? 0.35 : 0.75;
+  a.shell.scale.set(a.radius, a.radius * 0.62, a.radius);
+  a.shell.material.opacity = a.phase === 'pull' ? 0.16 : 0.11;
+  while (a.arcs.length < Math.min(10, a.captured.length)) {
+    const geo = new THREE.BufferGeometry().setFromPoints(
+      Array.from({ length: 9 }, () => new THREE.Vector3()));
+    const arc = new THREE.Line(geo, new THREE.LineBasicMaterial({
+      color: 0xffffff, transparent: true, opacity: 0.9,
+      blending: THREE.AdditiveBlending, depthWrite: false }));
+    scene.add(arc);
+    a.arcs.push(arc);
+  }
+  a.arcs.forEach((arc, ai) => {
+    const ent = a.captured[ai];
+    arc.visible = !!ent && !ent.ref.dead;
+    if (!arc.visible) return;
+    const from = a.pos.clone(); from.y = 1.0;
+    const to = ent.ref.pos.clone();
+    to.y = ent.kind === 'enemy' ? ent.ref.pos.y + ent.ref.spec.centerY + 0.5
+      : ent.ref.spec.height + 0.2;
+    const pos = arc.geometry.attributes.position;
+    for (let i = 0; i < 9; i++) {
+      const u = i / 8;
+      const p = from.clone().lerp(to, u);
+      if (i > 0 && i < 8) {
+        p.x += (Math.random() - 0.5) * 0.55;
+        p.y += (Math.random() - 0.5) * 0.45 + Math.sin(u * Math.PI) * 0.3;
+        p.z += (Math.random() - 0.5) * 0.55;
+      }
+      pos.setXYZ(i, p.x, p.y, p.z);
+    }
+    pos.needsUpdate = true;
+  });
+  a.sparkT -= dt;
+  if (a.sparkT <= 0) {
+    a.sparkT = 0.05;
+    const at = a.pos.clone(); at.y = 1.0;
+    emberFx(at, new THREE.Vector3((Math.random() - 0.5) * 4, 1.6, (Math.random() - 0.5) * 4),
+      0.07, 0.35, 0xffffff);
+    a.captured.slice(0, 6).forEach(ent => {
+      if (ent.ref.dead) return;
+      const top = ent.ref.pos.clone();
+      top.y = ent.kind === 'enemy' ? ent.ref.pos.y + ent.ref.spec.centerY + 0.6
+        : ent.ref.spec.height + 0.25;
+      emberFx(top, new THREE.Vector3((Math.random() - 0.5) * 2.4, 1.4, (Math.random() - 0.5) * 2.4),
+        0.055, 0.3, 0xffffff);
+    });
+  }
+  state.fxMetrics.whitePulse.phase = a.phase;
+  state.fxMetrics.whitePulse.radius = a.maxRadius;
+}
+
 function flowHelp(ph) {
   const id = player.cfg.id;
   if (ph.id === 'opening') {
-    if (id === 'orb2') return 'Centre sphere moves, left button dashes. Magnetize: tap a shape red, tap another blue, they smash together.';
+    if (id === 'orb2') return 'Centre sphere moves, left button dashes. Magnetize: tap red, tap blue, they smash. White Pulse: tap a point, drag a whole cluster together.';
     if (id === 'orb3') return 'Centre sphere moves, left button dashes. Swap: tap a shape or object, trade places, it gets a bomb. Plant: tap points, blast there, leave bombs.';
     if (id === 'orb4') return 'Centre sphere moves, left button dashes. Bend: draw bent space to block shapes. Circle one to isolate it. Crack: tap to jump.';
+    if (id === 'orb5') return 'Centre sphere moves, left button dashes twice as far. Time Stop freezes the world. Jackhammer: robot punches everything in front.';
     return 'Centre sphere moves, left button dashes. Tap Fire then a shape. Pick Slash and draw to cut. Hold Aura to charge.';
   }
   if (ph.id === 'pressure' && id === 'orb2') return 'Farther apart means a harder magnet smash. Props work too.';
@@ -4143,7 +5475,7 @@ function swapTargetAtScreen(x, y) {
   });
   return best;
 }
-const SWAP_HEAVY_PROPS = ['classroom', 'shed'];
+const SWAP_HEAVY_PROPS = ['classroom', 'shed', 'shopfront'];
 function swapTap(x, y) {
   if (state.screen !== 'game' || state.dialogue || state.auraCharging) return false;
   if (state.swapCd > 0) return true;
@@ -4858,6 +6190,394 @@ function updateBends(dt) {
   }
 }
 
+/* ============================================================
+   TIME-STOPPER (Orb 5, gold and teal clockwork): a little
+   levitating robot with big fists follows behind the orb at
+   all times. Time Stop freezes the world in black and white
+   for about 3 seconds while orb and robot stay coloured and
+   move freely. Jackhammer sends the robot in front to punch
+   rapidly. Dash goes about double distance. Damage during
+   time stop lands immediately while shapes are frozen.
+   ============================================================ */
+function buildRobot() {
+  const g = new THREE.Group();
+  const cream = mat(0xf2e6c9, { roughness: 0.35, metalness: 0.25 });
+  const gold = mat(0xd8a83a, { roughness: 0.28, metalness: 0.65,
+    emissive: 0x8a5a10, emissiveIntensity: 0.35 });
+  const teal = mat(0x1f8a7a, { roughness: 0.4, metalness: 0.3,
+    emissive: 0x0d5a4e, emissiveIntensity: 0.6 });
+  const dark = mat(0x2c2a3a, { roughness: 0.5, metalness: 0.4 });
+  const body = new THREE.Mesh(rboxGeo(0.72, 0.85, 0.55, 0.12), cream);
+  body.position.y = 0.1; body.castShadow = true; g.add(body);
+  const chestClock = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.07, 24), gold);
+  chestClock.rotation.x = Math.PI / 2; chestClock.position.set(0, 0.18, 0.3); g.add(chestClock);
+  const chestFace = new THREE.Mesh(new THREE.CircleGeometry(0.19, 24),
+    mat(0xfff8e6, { emissive: 0xccb98a, emissiveIntensity: 0.5 }));
+  chestFace.position.set(0, 0.18, 0.345); g.add(chestFace);
+  const hand1 = rbox(0.035, 0.16, 0.02, 0x2c2a3a, 0.03, 0.23, 0.36, { r: 0.01 });
+  hand1.rotation.z = -0.6; g.add(hand1);
+  const hand2 = rbox(0.03, 0.13, 0.02, 0x2c2a3a, -0.04, 0.16, 0.36, { r: 0.01 });
+  hand2.rotation.z = 1.1; g.add(hand2);
+  const head = new THREE.Mesh(rboxGeo(0.62, 0.52, 0.52, 0.12), cream);
+  head.position.y = 0.82; head.castShadow = true; g.add(head);
+  [-1, 1].forEach(s => {
+    const eye = sph(0.075, 0x2dd4bf, 0.14 * s, 0.88, 0.27,
+      { seg: 12, mat: { emissive: 0x14b8a6, emissiveIntensity: 2.2 } });
+    eye.castShadow = false; g.add(eye);
+    const ear = cyl(0.11, 0.11, 0.1, 0xd8a83a, 0.36 * s, 0.82, 0, { seg: 12 });
+    ear.rotation.z = Math.PI / 2; g.add(ear);
+  });
+  const mouth = rbox(0.2, 0.04, 0.03, 0x2c2a3a, 0, 0.68, 0.27, { r: 0.015 });
+  g.add(mouth);
+  const keyStem = cyl(0.04, 0.04, 0.34, 0xd8a83a, 0, 1.24, 0, { seg: 8 });
+  g.add(keyStem);
+  const keyBow = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.045, 8, 20), gold);
+  keyBow.position.y = 1.52; keyBow.castShadow = true; g.add(keyBow);
+  const keyBar = rbox(0.05, 0.3, 0.05, 0xd8a83a, 0, 1.52, 0, { r: 0.02 });
+  g.add(keyBar);
+  const fists = [];
+  [-1, 1].forEach(s => {
+    const arm = new THREE.Group();
+    arm.position.set(0.48 * s, 0.32, 0.05);
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.55, 10), teal);
+    upper.position.set(0.14 * s, -0.18, 0.08);
+    upper.rotation.z = 0.5 * s; upper.castShadow = true; arm.add(upper);
+    const fist = new THREE.Group();
+    fist.position.set(0.3 * s, -0.42, 0.22);
+    const knuckle = new THREE.Mesh(rboxGeo(0.46, 0.42, 0.48, 0.12), gold);
+    knuckle.castShadow = true; fist.add(knuckle);
+    [-0.14, 0, 0.14].forEach(dx => {
+      const bump = sph(0.1, 0xe8bc52, dx, 0.1, 0.24, { seg: 10 });
+      fist.add(bump);
+    });
+    const cuff = cyl(0.17, 0.19, 0.16, 0x1f8a7a, 0, 0.05, -0.3, { seg: 12 });
+    cuff.rotation.x = Math.PI / 2; fist.add(cuff);
+    arm.add(fist);
+    g.add(arm);
+    fists.push({ arm, fist, side: s, base: fist.position.clone() });
+  });
+  const skirt = cyl(0.3, 0.46, 0.34, 0x1f8a7a, 0, -0.48, 0, { seg: 14 });
+  g.add(skirt);
+  const hoverGlow = glowSprite(0x2dd4bf, 1.5, 0.5);
+  hoverGlow.position.y = -0.72; g.add(hoverGlow);
+  const shadow = blobShadow(0.5, 0.26);
+  shadow.position.y = -1.05; shadow.userData.keep = true; g.add(shadow);
+  g.userData.fists = fists;
+  g.userData.keyBow = keyBow;
+  g.userData.keyBar = keyBar;
+  return g;
+}
+const robot = buildRobot();
+robot.visible = false;
+scene.add(robot);
+const robotPreview = buildRobot();
+robotPreview.scale.setScalar(0.62);
+robotPreview.position.set(-0.92, 0.5, -0.55);
+robotPreview.rotation.y = 0.35;
+if (previewModels[4]) previewModels[4].group.add(robotPreview);
+
+function robotWanted() {
+  return player.cfg.id === 'orb5' &&
+    (state.screen === 'game' || state.screen === 'pause' ||
+     state.screen === 'home' || state.screen === 'levels' ||
+     state.screen === 'clear' || state.screen === 'over');
+}
+function updateRobot(dt) {
+  robot.visible = robotWanted();
+  if (!robot.visible) return;
+  const fwd = new THREE.Vector3(Math.sin(player.facing), 0, Math.cos(player.facing));
+  const side = new THREE.Vector3(fwd.z, 0, -fwd.x);
+  const jack = state.jackhammer;
+  let want;
+  if (jack.active) {
+    want = player.pos.clone().addScaledVector(fwd, 1.55);
+  } else {
+    want = player.pos.clone().addScaledVector(fwd, -1.4)
+      .addScaledVector(side, Math.sin(state.time * 1.7) * 0.22);
+  }
+  const k = jack.active ? Math.min(1, dt * 18) : Math.min(1, dt * 7);
+  robot.position.lerp(new THREE.Vector3(want.x, 0, want.z), k);
+  robot.position.y = 1.18 + Math.sin(state.time * 3.1) * 0.11 +
+    (jack.active ? Math.abs(Math.sin(state.time * 26)) * 0.07 : 0);
+  robot.rotation.y = player.facing;
+  robot.rotation.z = Math.sin(state.time * 2.2) * 0.05;
+  robot.userData.keyBow.rotation.y = state.time * (state.timeStop.active ? 9 : 2.4);
+  robot.userData.keyBar.rotation.y = robot.userData.keyBow.rotation.y;
+  robot.userData.fists.forEach((f, i) => {
+    if (jack.active) {
+      const phase = (jack.punchCount + (i === 0 ? 0 : 1)) % 2;
+      const ext = phase === 0 ? 0.85 : 0.08;
+      f.fist.position.set(f.base.x, f.base.y + Math.sin(state.time * 30 + i * 3) * 0.05,
+        f.base.z + ext);
+      const fistScale = 1 + jack.auraFrac * 0.45 + (phase === 0 ? 0.18 : 0);
+      f.fist.scale.setScalar(fistScale);
+    } else {
+      f.fist.position.set(f.base.x,
+        f.base.y + Math.sin(state.time * 3.4 + i * 2.4) * 0.07, f.base.z);
+      f.fist.scale.setScalar(1);
+    }
+  });
+  robot.traverse(o => { if (o.isMesh || o.isSprite) o.layers.enable(1); });
+}
+
+/* Time stop: world frozen, black and white, orb and robot coloured */
+const TIME_STOP_CD = 12;
+const JACKHAMMER_CD = 6;
+const grayOverride = new THREE.MeshStandardMaterial({
+  color: 0x8f8f9c, roughness: 0.92, metalness: 0.02 });
+let grayHidden = [];
+function setGrayscale(on) {
+  if (on) {
+    grayHidden = [];
+    scene.traverse(o => {
+      if ((o.isPoints || o.isSprite || o.isLine) && o.visible) {
+        grayHidden.push(o);
+        o.visible = false;
+      }
+    });
+    scene.overrideMaterial = grayOverride;
+    scene.background = new THREE.Color(0x2a2a30);
+    if (scene.fog) scene.fog.color.setHex(0x3a3a42);
+    document.getElementById('frame').classList.add('time-stopped');
+  } else {
+    grayHidden.forEach(o => { o.visible = true; });
+    grayHidden = [];
+    scene.overrideMaterial = null;
+    scene.background = new THREE.Color(0x2a2c5c);
+    if (scene.fog) scene.fog.color.setHex(0x353468);
+    document.getElementById('frame').classList.remove('time-stopped');
+  }
+  state.timeStop.grayscale = on;
+}
+function triggerTimeStop() {
+  const ts = state.timeStop;
+  if (ts.cd > 0 || ts.active || state.screen !== 'game' || state.dialogue ||
+      player.cfg.id !== 'orb5') return false;
+  ts.active = true;
+  ts.t = 3 + state.aura * 0.015;
+  ts.cd = TIME_STOP_CD;
+  setGrayscale(true);
+  ringFx(player.pos, 0x2dd4bf, 5.5 + state.aura * 0.03, 0.7);
+  burst(player.pos.clone().add(new THREE.Vector3(0, 1.1, 0)), 0xf2e6c9, 20, 4, 0.1, 0.5);
+  state.shake = Math.max(state.shake, 0.22);
+  tone(1400, 180, 0.65, 'sine', 0.12);
+  sfx.special();
+  consumeAura(20);
+  updateAbilityButtons();
+  return true;
+}
+function endTimeStop() {
+  const ts = state.timeStop;
+  if (!ts.active) return;
+  ts.active = false;
+  ts.t = 0;
+  setGrayscale(false);
+  ringFx(player.pos, 0xf2e6c9, 4.5, 0.5);
+  tone(180, 1400, 0.45, 'sine', 0.1);
+  updateAbilityButtons();
+}
+function clearTimeStop() {
+  if (state.timeStop.active) endTimeStop();
+  state.timeStop.cd = 0;
+  state.jackhammer.cd = 0;
+  state.jackhammer.active = false;
+}
+function updateTimeStop(dt) {
+  const ts = state.timeStop;
+  ts.cd = Math.max(0, ts.cd - dt);
+  if (ts.active) {
+    ts.t -= dt;
+    if (ts.t <= 0) endTimeStop();
+  }
+  state.jackhammer.cd = Math.max(0, state.jackhammer.cd - dt);
+}
+
+/* Jackhammer: robot surges in front, big fists alternating.
+   Everything in the front cone takes repeated melee damage.
+   Works in time stop too, damage lands while frozen. */
+function triggerJackhammer() {
+  const jack = state.jackhammer;
+  if (jack.cd > 0 || jack.active || state.screen !== 'game' || state.dialogue ||
+      player.cfg.id !== 'orb5') return false;
+  jack.active = true;
+  jack.t = 0;
+  jack.punchT = 0;
+  jack.punchCount = 0;
+  jack.punches = 9 + Math.round(state.aura / 100 * 5);
+  jack.auraFrac = state.aura / 100;
+  jack.cd = JACKHAMMER_CD;
+  player.attackT = 1;
+  sfx.special();
+  consumeAura(12);
+  updateAbilityButtons();
+  return true;
+}
+function jackhammerPunch() {
+  const jack = state.jackhammer;
+  const fwd = new THREE.Vector3(Math.sin(player.facing), 0, Math.cos(player.facing));
+  /* small dash forward with each punch */
+  player.pos.addScaledVector(fwd, 0.34);
+  player.pos.x = THREE.MathUtils.clamp(player.pos.x, -ARENA.x, ARENA.x);
+  player.pos.z = THREE.MathUtils.clamp(player.pos.z, ARENA.zMin, ARENA.zMax);
+  const reach = 3.4 + jack.auraFrac * 0.9;
+  const centre = player.pos.clone().addScaledVector(fwd, reach * 0.62);
+  centre.y = 0.95;
+  burst(centre, 0xf2e6c9, 7, 3.4, 0.09, 0.32);
+  burst(centre, 0x2dd4bf, 5, 2.6, 0.07, 0.3);
+  ringFx(player.pos.clone().addScaledVector(fwd, 1.7), 0xf2e6c9,
+    1.1 + jack.auraFrac * 0.7, 0.3);
+  tone(240, 90, 0.09, 'triangle', 0.13);
+  let hits = 0;
+  enemies.forEach(e => {
+    if (e.dead) return;
+    const to = e.pos.clone().sub(player.pos).setY(0);
+    const dist = to.length();
+    if (dist < reach + e.spec.radius && dist > 0.01 &&
+        to.normalize().dot(fwd) > 0.28) {
+      damageEnemy(e, (14 + jack.auraFrac * 10) * (e.spec.boss ? 0.55 : 1),
+        { knock: 1.1, color: 0xf2e6c9 });
+      hits++;
+    }
+  });
+  activeDestructibles().forEach(d => {
+    if (d.dead) return;
+    const to = d.pos.clone().sub(player.pos).setY(0);
+    const dist = to.length();
+    if (dist < reach + d.spec.radius * 0.6 && dist > 0.01 &&
+        to.normalize().dot(fwd) > 0.2) {
+      damageDestructible(d, 17 + jack.auraFrac * 12, { at: centre });
+      hits++;
+    }
+  });
+  jack.lastHits = hits;
+  state.shake = Math.max(state.shake, 0.13 + jack.auraFrac * 0.1);
+}
+function updateJackhammer(dt) {
+  const jack = state.jackhammer;
+  if (!jack.active) return;
+  jack.t += dt;
+  jack.punchT -= dt;
+  if (jack.punchT <= 0 && jack.punchCount < jack.punches) {
+    jack.punchT = 0.115;
+    jack.punchCount++;
+    jackhammerPunch();
+  }
+  if (jack.punchCount >= jack.punches && jack.punchT <= -0.12) {
+    jack.active = false;
+    updateAbilityButtons();
+  }
+}
+
+/* Orb 5 story variants for every level */
+STORY.crossover.level1.introByOrb.orb5 = [
+  { who: 'kid', text: 'Help. The shapes came at lunch. They took the whole school.' },
+  { who: 'orb5', text: 'Right on time. That is my whole thing. Robot, fists up.' },
+  { who: 'orb1', text: 'You brought the little robot again. Good. We need those hands.' },
+  { who: 'orb3', text: 'Time bends near you. I have felt it before, long ago.' },
+  { who: 'kid', text: 'Triangles run the court. Cubes and flyers hold the classrooms.' },
+  { who: 'orb5', text: 'If it gets bad, I stop the clock. Three seconds is plenty.' },
+  { who: 'orb2', text: 'Keeper at the way in, Warden at the doors. Try to be punctual.' },
+  { who: 'orb5', text: 'Always am. Hold the whole field. Nobody is late on my watch.' }
+];
+STORY.crossover.level1.outroByOrb.orb5 = [
+  { who: 'warden', text: 'Enough. Enough. The school is yours. For now.' },
+  { who: 'orb2', text: 'Keeper down. Warden down. Right on schedule, apparently.' },
+  { who: 'kid', text: 'They are leaving. Look. They are all rolling to the park.' },
+  { who: 'orb5', text: 'Park next. We will be there before they settle. Robot, roll out.' },
+  { who: 'orb1', text: 'You say that like we are ever early.' },
+  { who: 'orb5', text: 'We are early now. That is new for all of us.' }
+];
+STORY.crossover.level2.introByOrb.orb5 = [
+  { who: 'parkKid', text: 'They took the swings. Then the pond. Please, the little ones are hiding.' },
+  { who: 'orb5', text: 'We are here. Nobody panics on my clock. Robot, watch the pond.' },
+  { who: 'orb2', text: 'My park, my paths. You keep the time, I keep the magnets.' },
+  { who: 'orb3', text: 'Shapes rest where people play. It makes the taking hurt more.' },
+  { who: 'parkKid', text: 'Triangles circle the slide. Cubes sit by the pond. Something spins in the trees.' },
+  { who: 'orb5', text: 'Grove Keeper, then the bandstand. If we need a breath, I will make one.' },
+  { who: 'orb1', text: 'Whole park is open. We hold it all.' },
+  { who: 'orb5', text: 'On time and together. That is how places stay saved.' }
+];
+STORY.crossover.level2.outroByOrb.orb5 = [
+  { who: 'bandstand', text: 'The music stops. The park is yours. For now.' },
+  { who: 'orb2', text: 'Trees safe. Pond safe. Kids safe. Good timing.' },
+  { who: 'parkKid', text: 'They are running to the city street. All of them.' },
+  { who: 'orb5', text: 'City Street next. Traffic will not slow us. I will see to that.' },
+  { who: 'orb3', text: 'They run toward noise and stone. Be ready.' },
+  { who: 'orb5', text: 'Ready is my default setting.' }
+];
+STORY.crossover.level3.introByOrb.orb5 = [
+  { who: 'driver', text: 'Stop. The city says you broke the school and the park. Cameras everywhere.' },
+  { who: 'orb5', text: 'Check your cameras again. We were saving places, on schedule.' },
+  { who: 'orb1', text: 'This is my street. I learned to slash between these shops.' },
+  { who: 'orb2', text: 'Work quieter. The city is already blaming us.' },
+  { who: 'driver', text: 'Triangles weave between the parked cars. Cubes sit in the road.' },
+  { who: 'orb5', text: 'Street Keeper at the bus stop, Avenue Warden past him. Robot, warm up.' },
+  { who: 'orb3', text: 'Blame is an old shape trick. Break a place, point at the round ones.' },
+  { who: 'orb5', text: 'Then we fix the street and the story. Both. On time.' }
+];
+STORY.crossover.level3.outroByOrb.orb5 = [
+  { who: 'avenue', text: 'The road is yours. The city will still blame you.' },
+  { who: 'driver', text: 'I saw it. The shapes did this. I will tell them.' },
+  { who: 'orb2', text: 'Street Keeper in pieces. And a witness. Nice.' },
+  { who: 'orb5', text: 'Mall next. Doors close early there. We will not be late.' },
+  { who: 'orb1', text: 'You and that clock. Fine. Lead on.' },
+  { who: 'driver', text: 'They are pouring into the mall. Go. I will hold the road.' }
+];
+STORY.crossover.level4.introByOrb.orb5 = [
+  { who: 'shopkeeper', text: 'In here. Quick. The shapes locked the doors and took the food court.' },
+  { who: 'orb5', text: 'Doors, clocks, queues. Malls run on time. So do I. Robot, fists up.' },
+  { who: 'orb2', text: 'I know every kiosk here. Magnets love a food court.' },
+  { who: 'orb1', text: 'Indoor fighting. Small slashes. I can be careful.' },
+  { who: 'shopkeeper', text: 'Triangles run the escalators. Flyers cross the fountain. Cubes block the shops.' },
+  { who: 'orb5', text: 'Food Court Keeper, then the Mall Warden. If glass falls, I stop the clock.' },
+  { who: 'orb3', text: 'Bright places, crowded places. They want an audience.' },
+  { who: 'orb5', text: 'Then we finish before the next announcement. Hold the mall.' }
+];
+STORY.crossover.level4.outroByOrb.orb5 = [
+  { who: 'mallwarden', text: 'The doors open. The mall is yours. For now.' },
+  { who: 'shopkeeper', text: 'Every shop is opening again. Look at them go.' },
+  { who: 'orb1', text: 'Food Court Keeper down. Mall Warden down.' },
+  { who: 'orb5', text: 'Beach next. Tide tables wait for nobody, except me.' },
+  { who: 'orb3', text: 'They run to open air and water. The old road.' },
+  { who: 'shopkeeper', text: 'They are heading for the beach and the pier. Go.' }
+];
+STORY.crossover.level5.introByOrb.orb5 = [
+  { who: 'lifeguard', text: 'They came out of the water at dawn. Took the pier, the umbrellas, everything.' },
+  { who: 'orb5', text: 'Dawn patrol. Right on time. Robot, watch the pier planks.' },
+  { who: 'orb3', text: 'I know this shore. I stood here once and watched them come.' },
+  { who: 'orb2', text: 'Sand in my magnets already. This had better be worth it.' },
+  { who: 'lifeguard', text: 'Triangles run the sand. Cubes sit on the pier. Flyers dive from the boats.' },
+  { who: 'orb5', text: 'Pier Keeper, then the Tide Warden. Old memories, new team.' },
+  { who: 'orb1', text: 'Whole beach is open. Sand to pier. Hold it all.' },
+  { who: 'orb5', text: 'And if the tide turns, I will turn it back. Briefly.' }
+];
+STORY.crossover.level5.outroByOrb.orb5 = [
+  { who: 'tide', text: 'The tide goes out. The shore is yours. He remembers you, little orb.' },
+  { who: 'lifeguard', text: 'The water is clear again. Swimmers are coming back.' },
+  { who: 'orb2', text: 'Pier Keeper down. Tide Warden gone. Now the story.' },
+  { who: 'orb3', text: 'Their leader builds a fortress from every place they take.' },
+  { who: 'orb5', text: 'Then we arrive at his door early. He will hate that.' },
+  { who: 'lifeguard', text: 'They are fleeing inland, to the dark fortress. End this.' }
+];
+STORY.crossover.level6.introByOrb.orb5 = [
+  { who: 'prisoner', text: 'You came. Round ones, inside the fortress. He said you would never dare.' },
+  { who: 'sovereign', text: 'Little orbs. Trinkets saved. This place is mine.' },
+  { who: 'orb5', text: 'We are right on time for your fall. Robot, both fists.' },
+  { who: 'orb3', text: 'I lost here before, alone. I came back with reasons it ends different.' },
+  { who: 'prisoner', text: 'Every shape serves here. A Gate Keeper holds the throne steps.' },
+  { who: 'sovereign', text: 'Angles against circles. Let the city watch you break.' },
+  { who: 'orb5', text: 'Gate Keeper, then you. And when I stop the clock, nobody moves but us.' },
+  { who: 'orb2', text: 'Whole fortress is open. Hold it all, together.' }
+];
+STORY.crossover.level6.outroByOrb.orb5 = [
+  { who: 'sovereign', text: 'Enough. The fortress falls. But angles remember. We always return.' },
+  { who: 'prisoner', text: 'The gates are open. Everyone is free. The city is yours again.' },
+  { who: 'orb1', text: 'School, park, street, mall, beach, fortress. We took it all back.' },
+  { who: 'orb5', text: 'And right on schedule. Robot, take a bow. You earned it.' },
+  { who: 'orb3', text: 'Whatever comes next, we meet it together.' },
+  { who: 'sovereign', text: 'Rest, little orbs. Chapter two will find you.' }
+];
+
 /* ---------- HUD and screens ---------- */
 function fmtTime(s) {
   const m = Math.floor(s / 60), sec = Math.floor(s % 60);
@@ -4869,7 +6589,7 @@ function updateHud() {
   els.hpFill.classList.toggle('low', pct < 32);
   els.hpName.textContent = player.cfg.name;
   els.timer.textContent = fmtTime(state.timer);
-  els.wave.textContent = 'Level ' + state.level.id + ' · ' + (state.level.id === 2 ? 'Park' : 'School');
+  els.wave.textContent = 'Level ' + state.level.id + ' · ' + (LEVEL_SHORT[state.level.id] || 'School');
   els.leftCount.textContent = shapesRemaining();
   const boss = enemies.filter(e => !e.dead && e.spec.boss)
     .sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0];
@@ -4887,7 +6607,7 @@ function updateAbilityButtons() {
     btn.style.display = (name === 'aura' || owned.includes(name)) ? '' : 'none';
     btn.classList.toggle('armed', state.ability === name);
   });
-  const labels = { fireball: 'Fire', slash: 'Slash', magnetize: magnetHint(), swap: state.aura >= 100 ? 'Nuke ready' : 'Tap a shape or object', plant: plantHint(), bend: bendHint(), crack: state.crackCd > 0 ? 'Crack refilling' : 'Tap to crack jump', pulse: 'Pulse' };
+  const labels = { fireball: 'Fire', slash: 'Slash', magnetize: magnetHint(), whitepulse: whitePulseHint(), swap: state.aura >= 100 ? 'Nuke ready' : 'Tap a shape or object', plant: plantHint(), bend: bendHint(), crack: state.crackCd > 0 ? 'Crack refilling' : 'Tap to crack jump', timestop: state.timeStop.active ? 'Time stopped' : state.timeStop.cd > 0 ? 'Time Stop refilling' : 'Tap Time Stop', jackhammer: state.jackhammer.cd > 0 ? 'Jackhammer refilling' : 'Tap Jackhammer', pulse: 'Pulse' };
   const swapName = document.getElementById('swap-name');
   if (swapName) swapName.textContent = state.aura >= 100 && player.cfg.id === 'orb3' ? 'Nuke' : 'Swap';
   const pips = document.getElementById('plant-pips');
@@ -4903,6 +6623,12 @@ function updateAbilityButtons() {
   bendBtn.style.setProperty('--cd', bendFrac);
   els.abilityBtns.crack.style.setProperty('--cd',
     state.crackCd > 0 ? state.crackCd / 2.2 : 0);
+  els.abilityBtns.whitepulse.style.setProperty('--cd',
+    state.whitePulse.cd > 0 ? state.whitePulse.cd / WHITE_PULSE_CD : 0);
+  els.abilityBtns.timestop.style.setProperty('--cd',
+    state.timeStop.cd > 0 ? state.timeStop.cd / TIME_STOP_CD : 0);
+  els.abilityBtns.jackhammer.style.setProperty('--cd',
+    state.jackhammer.cd > 0 ? state.jackhammer.cd / JACKHAMMER_CD : 0);
   const colour = hexCss(player.cfg.colors.accent);
   document.documentElement.style.setProperty('--orb-accent', colour);
   updateDashButton();
@@ -4932,27 +6658,31 @@ function showScreen(name) {
   updateHud();
   updateSpecialButtons();
 }
+function levelCleared(id) { return !!progress['level' + id + 'Cleared']; }
+function levelBest(id) { return id === 1 ? progress.bestTime : progress['bestTime' + id]; }
 function refreshLevelCards() {
-  const note1 = $('level-1-note'), note2 = $('level-2-note'), note3 = $('level-3-note');
-  const card2 = $('level-2-card'), card3 = $('level-3-card');
-  if (progress.level1Cleared) {
-    note1.textContent = 'Cleared in ' + fmtTime(progress.bestTime) + '. Play it again any time.';
-    card2.classList.remove('locked');
-    note2.textContent = progress.level2Cleared
-      ? 'Cleared in ' + fmtTime(progress.bestTime2) + '. Play it again any time.'
-      : 'The shapes fled to the park. Take back the playground and pond.';
-  } else {
-    note1.textContent = 'The shapes took the school. Hold the whole field and take it back.';
-    note2.textContent = 'Locked. Clear the School Grounds first.';
-    card2.classList.add('locked');
-  }
-  if (progress.level2Cleared) {
-    card3.classList.remove('locked');
-    note3.textContent = 'Open soon. The shapes fled to the city street.';
-  } else {
-    card3.classList.add('locked');
-    note3.textContent = 'Locked. Clear The Park first.';
-  }
+  const notes = {
+    1: 'The shapes took the school. Hold the whole field and take it back.',
+    2: 'The shapes fled to the park. Take back the playground and pond.',
+    3: 'The city blames you. Save the street and prove them wrong.',
+    4: 'Shapes locked the mall. Take back the food court.',
+    5: 'Shapes came from the water. Hold the beach and pier.',
+    6: 'The fortress. Every shape serves here. End the chapter.'
+  };
+  LEVELS.forEach(lvl => {
+    const card = $('level-' + lvl.id + '-card');
+    const note = $('level-' + lvl.id + '-note');
+    if (!card || !note) return;
+    const unlocked = lvl.id === 1 || levelCleared(lvl.id - 1);
+    card.classList.toggle('locked', !unlocked);
+    if (levelCleared(lvl.id)) {
+      note.textContent = 'Cleared in ' + fmtTime(levelBest(lvl.id)) + '. Play it again any time.';
+    } else if (unlocked) {
+      note.textContent = notes[lvl.id];
+    } else {
+      note.textContent = 'Locked. Clear ' + LEVELS[lvl.id - 2].name + ' first.';
+    }
+  });
 }
 function startGame() { startLevel(1); }
 function startLevel(levelId) {
@@ -4970,7 +6700,7 @@ function startLevel(levelId) {
   state.running = false;
   state.ability = player.cfg.abilities[0]; state.fireCd = 0;
   state.aura = 0; state.auraCharging = false; state.auraTier = 0; state.auraFull = false;
-  clearMagnet(); clearBombs(); clearBends();
+  clearMagnet(); clearBombs(); clearBends(); clearWhitePulse(); clearTimeStop();
   state.level = { id, flow: 0, phase: 'intro', shapesCleared: 0, spawnedInPhase: 0, bossSpawned: false, bossDown: false, spawnT: 0, graceT: 0, checkpoint: 0, checkpointCleared: 0, spawnLog: [], flowSpeed: 1, flowPaused: false, phaseT: 0 };
   state.dialogue = null;
   els.dialogue.classList.add('hidden');
@@ -5015,41 +6745,39 @@ function onLevelClear() {
   state.running = false;
   state.level.phase = 'clear';
   const id = state.level.id;
-  if (id === 1) {
-    progress.level1Cleared = true;
-    if (!progress.bestTime || state.timer < progress.bestTime) progress.bestTime = Math.round(state.timer);
-  } else if (id === 2) {
-    progress.level2Cleared = true;
-    if (!progress.bestTime2 || state.timer < progress.bestTime2) progress.bestTime2 = Math.round(state.timer);
+  progress['level' + id + 'Cleared'] = true;
+  const bestKey = id === 1 ? 'bestTime' : 'bestTime' + id;
+  if (!progress[bestKey] || state.timer < progress[bestKey]) {
+    progress[bestKey] = Math.round(state.timer);
   }
   saveProgress();
   sfx.clear();
   showScreen('clear');
   els.banner.classList.remove('hidden');
-  els.bannerTitle.textContent = currentLevel().clearTitle;
-  els.bannerText.textContent = 'Level ' + id + ' clear in ' + fmtTime(state.timer) + '. ' +
-    state.level.shapesCleared + ' shapes cleared. ' +
-    (id === 1 ? 'The shapes fled to the park.' : 'The shapes fled toward the city street.');
+  const chapterDone = id === 6;
+  els.bannerTitle.textContent = chapterDone ? 'Chapter clear' : currentLevel().clearTitle;
+  els.bannerText.textContent = (chapterDone
+    ? 'The fortress has fallen. The city is yours again. '
+    : 'Level ' + id + ' clear in ' + fmtTime(state.timer) + '. ') +
+    state.level.shapesCleared + ' shapes cleared. ' + LEVEL_FLEE[id];
   els.bannerMenu.innerHTML = '';
-  const next = document.createElement('button');
-  next.className = 'big-btn'; next.id = 'banner-next';
-  if (id === 1) {
-    next.textContent = 'Next, Level 2 The Park';
-    next.onclick = () => { sfx.tap(); startLevel(2); };
-  } else {
-    next.textContent = 'Next, Level 3 City Street';
-    next.onclick = () => {
-      sfx.tap();
-      els.bannerText.textContent = 'City Street is open soon. The shapes are waiting there.';
-    };
+  if (!chapterDone) {
+    const nextLvl = LEVELS[id];
+    const next = document.createElement('button');
+    next.className = 'big-btn'; next.id = 'banner-next';
+    next.textContent = 'Next, Level ' + nextLvl.id + ' ' + nextLvl.name;
+    next.onclick = () => { sfx.tap(); startLevel(nextLvl.id); };
+    els.bannerMenu.append(next);
   }
   const replay = document.createElement('button');
-  replay.className = 'big-btn secondary'; replay.textContent = 'Replay Level ' + id;
+  replay.className = chapterDone ? 'big-btn' : 'big-btn secondary';
+  replay.id = 'banner-replay';
+  replay.textContent = 'Replay Level ' + id;
   replay.onclick = () => { sfx.tap(); startLevel(id); };
   const home = document.createElement('button');
   home.className = 'big-btn secondary'; home.textContent = 'Home';
   home.onclick = () => { sfx.tap(); goHome(); };
-  els.bannerMenu.append(next, replay, home);
+  els.bannerMenu.append(replay, home);
 }
 function onGameOver() {
   state.running = false;
@@ -5075,6 +6803,7 @@ function goHome() {
   state.dialogue = null;
   els.dialogue.classList.add('hidden');
   clearEnemies();
+  clearWhitePulse(); clearTimeStop();
   state.level.id = 1;
   setArenaForLevel(1);
   resetDestructibles();
@@ -5123,17 +6852,15 @@ $('toggle-vocals').onclick = () => { settings.vocals = !settings.vocals; saveSet
 /* Navigation */
 $('btn-start').onclick = () => { ensureAudio(); sfx.tap(); refreshLevelCards(); showScreen('levels'); };
 $('levels-back').onclick = () => { sfx.tap(); showScreen('home'); };
-$('level-1-card').onclick = () => { sfx.tap(); startLevel(1); };
-$('level-2-card').onclick = () => {
-  sfx.tap();
-  if (!progress.level1Cleared) return;
-  startLevel(2);
-};
-$('level-3-card').onclick = () => {
-  sfx.tap();
-  if (!progress.level2Cleared) return;
-  $('level-3-note').textContent = 'City Street is open soon. The shapes are waiting there.';
-};
+LEVELS.forEach(lvl => {
+  const card = $('level-' + lvl.id + '-card');
+  if (!card) return;
+  card.onclick = () => {
+    sfx.tap();
+    if (lvl.id > 1 && !levelCleared(lvl.id - 1)) return;
+    startLevel(lvl.id);
+  };
+});
 $('btn-select').onclick = () => { ensureAudio(); sfx.tap(); buildCards(); showScreen('select'); };
 $('btn-settings').onclick = () => { ensureAudio(); sfx.tap(); syncToggles(); showScreen('settings'); };
 $('select-back').onclick = () => { sfx.tap(); player.cfg = CHARACTERS[selectedIndex]; setPlayerModel(); showScreen('home'); };
@@ -5147,10 +6874,13 @@ $('pause-home').onclick = () => { sfx.tap(); goHome(); };
 els.abilityBtns.fireball.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('fireball'); });
 els.abilityBtns.slash.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('slash'); });
 els.abilityBtns.magnetize.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('magnetize'); });
+els.abilityBtns.whitepulse.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('whitepulse'); });
 els.abilityBtns.swap.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); if (state.aura >= 100 && player.cfg.id === 'orb3') triggerNuke(); else armAbility('swap'); });
 els.abilityBtns.plant.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('plant'); });
 els.abilityBtns.bend.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('bend'); });
 els.abilityBtns.crack.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('crack'); });
+els.abilityBtns.timestop.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); triggerTimeStop(); });
+els.abilityBtns.jackhammer.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); triggerJackhammer(); });
 els.abilityBtns.pulse.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); doSpecial(0); });
 els.abilityBtns.aura.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); startAuraCharge(); });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(evName =>
@@ -5204,7 +6934,7 @@ function tryDashVector(dx, dz) {
   if (player.dashCd > 0 || state.screen !== 'game' || state.dialogue) return false;
   const len = Math.hypot(dx, dz);
   if (len < 0.01) return false;
-  player.dashT = 0.18;
+  player.dashT = player.cfg.id === 'orb5' ? 0.36 : 0.18;
   player.dashCd = 0.65;
   player.dashDir.set(dx / len, 0, dz / len);
   player.lastMoveDir.copy(player.dashDir);
@@ -5310,6 +7040,7 @@ frame.addEventListener('pointerdown', e => {
   if (state.ability === 'plant') { plantTap(e.clientX, e.clientY); return; }
   if (state.ability === 'swap') { swapTap(e.clientX, e.clientY); return; }
   if (state.ability === 'magnetize') { magnetTap(e.clientX, e.clientY); return; }
+  if (state.ability === 'whitepulse') { whitePulseTap(e.clientX, e.clientY); return; }
   if (state.ability === 'crack') { crackJumpTap(e.clientX, e.clientY); return; }
   if (state.ability === 'bend') {
     if (attackPointer.id === null && beginBend(e.clientX, e.clientY)) {
@@ -5507,12 +7238,12 @@ function updatePlayer(dt) {
 
   if (player.dashT > 0) {
     player.dashT -= dt;
-    player.vel.copy(player.dashDir).multiplyScalar(16);
+    player.vel.copy(player.dashDir).multiplyScalar(player.cfg.id === 'orb5' ? 19 : 16);
     trailTimer -= dt;
     if (trailTimer <= 0) {
       trailTimer = 0.03;
       const ghost = new THREE.Mesh(new THREE.SphereGeometry(ORB_R, 18, 14),
-        new THREE.MeshBasicMaterial({ color: 0xe9ecf8, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false }));
+        new THREE.MeshBasicMaterial({ color: player.cfg.id === 'orb5' ? 0x2dd4bf : 0xe9ecf8, transparent: true, opacity: 0.26, blending: THREE.AdditiveBlending, depthWrite: false }));
       ghost.position.set(player.pos.x, ORB_R * 0.86, player.pos.z);
       const trailScale = 0.85 + auraFxScale() * 0.35;
       ghost.scale.set(0.9 * trailScale, 0.8 * trailScale, 1.32 * trailScale);
@@ -5907,7 +7638,7 @@ function updateCamera(dt) {
 function tick() {
   requestAnimationFrame(tick);
   const rawDt = clock.getDelta();
-  const dt = Math.min(0.05, rawDt);
+  const dt = Math.min(location.search.includes('fast') ? 0.15 : 0.05, rawDt);
   state.time += dt;
 
   if (state.screen === 'game' && state.dialogue) {
@@ -5917,21 +7648,29 @@ function tick() {
     updateCompanions();
     updateBystanders(dt);
   } else if (state.screen === 'game') {
-    if (state.running) state.timer += dt;
+    const frozen = state.timeStop.active;
+    if (state.running && !frozen) state.timer += dt;
     els.timer.textContent = fmtTime(state.timer);
-    state.specials.forEach(s => { s.cd = Math.max(0, s.cd - dt); });
-    state.fireCd = Math.max(0, state.fireCd - dt);
+    if (!frozen) {
+      state.specials.forEach(s => { s.cd = Math.max(0, s.cd - dt); });
+      state.fireCd = Math.max(0, state.fireCd - dt);
+    }
     updateAbilityButtons();
     updatePlayer(dt);
-    updateSpawnDirector(dt);
-    updateEnemies(dt);
-    updateDestructibles(dt);
-    updateBystanders(dt);
+    updateTimeStop(dt);
+    updateJackhammer(dt);
+    if (!frozen) {
+      updateSpawnDirector(dt);
+      updateEnemies(dt);
+      updateDestructibles(dt);
+      updateBystanders(dt);
+      updateMagnet(dt);
+      updateWhitePulse(dt);
+      updateBombs(dt);
+      updateBends(dt);
+    }
     updateChargeRing();
     updateCompanions();
-    updateMagnet(dt);
-    updateBombs(dt);
-    updateBends(dt);
     updateAura(dt);
     if (Math.floor(state.time * 4) !== Math.floor((state.time - dt) * 4)) updateHud();
   } else if (state.screen === 'home' || state.screen === 'settings' || state.screen === 'levels') {
@@ -5948,9 +7687,9 @@ function tick() {
   } else if (state.screen === 'select') {
     previewModels.forEach((p, i) => {
       const sel = i === selectedIndex;
-      const targetScale = sel ? 0.72 : 0.60;
+      const targetScale = sel ? 0.56 : 0.47;
       p.group.scale.setScalar(p.group.scale.x + (targetScale - p.group.scale.x) * Math.min(1, dt * 8));
-      p.group.position.y = 1.72 + (sel ? Math.abs(Math.sin(state.time * 3.2)) * 0.22 : 0);
+      p.group.position.y = 2.42 + (sel ? Math.abs(Math.sin(state.time * 3.2)) * 0.22 : 0);
       p.group.rotation.y = 0.3 + Math.sin(state.time * 0.8 + i) * 0.22;
       poseOrb(p.parts, 'idle', state.time + i * 1.7, 0, sel ? 0.55 + Math.sin(state.time * 2.4) * 0.2 : 0);
     });
@@ -5963,10 +7702,32 @@ function tick() {
     arena.userData.motes.rotation.y = state.time * 0.016;
     arena.userData.motes.position.y = Math.sin(state.time * 0.7) * 0.22;
   }
-  updateProjectiles(dt);
+  if (!state.timeStop.active) updateProjectiles(dt);
   updateFx(dt);
+  updateRobot(dt);
   updateCamera(Math.min(0.12, rawDt));
-  renderer.render(scene, camera);
+  if (state.timeStop.active && state.timeStop.grayscale) {
+    /* World in black and white, orb and robot in colour:
+       gray pass with override material, then colour pass for
+       layer 1 (orb and robot) over the top. */
+    if (player.model) player.model.traverse(o => { if (o.isMesh || o.isSprite) o.layers.enable(1); });
+    renderer.render(scene, camera);
+    const prevOverride = scene.overrideMaterial;
+    const prevBg = scene.background;
+    scene.overrideMaterial = null;
+    scene.background = null;
+    renderer.autoClear = false;
+    camera.layers.set(1);
+    renderer.clearDepth();
+    renderer.render(scene, camera);
+    camera.layers.set(0);
+    camera.layers.enable(1);
+    renderer.autoClear = true;
+    scene.overrideMaterial = prevOverride;
+    scene.background = prevBg;
+  } else {
+    renderer.render(scene, camera);
+  }
 }
 
 /* ---------- Init ---------- */
@@ -5988,8 +7749,8 @@ window.__game = {
   get destructibles() { return destructibles; },
   get bystanders() { return bystanders; },
   get projectiles() { return projectiles; },
-  startGame, startLevel, retryZone, retryPhase, selectCharacter, showScreen, doSpecial, tryDash, armAbility,
-  advanceDialogue, endDialogue, currentZone, currentFlow, currentLevel, shapesRemaining, STORY, LEVEL1, LEVEL2, LEVELS, progress, hurtPlayer, beatLines, activeDestructibles,
+  startGame, startLevel, retryZone, retryPhase, selectCharacter, showScreen, doSpecial, tryDash, tryDashVector, armAbility,
+  advanceDialogue, endDialogue, currentZone, currentFlow, currentLevel, shapesRemaining, STORY, LEVEL1, LEVEL2, LEVEL3, LEVEL4, LEVEL5, LEVEL6, LEVELS, progress, hurtPlayer, beatLines, activeDestructibles, whitePulseTap, fireWhitePulseAt, clearWhitePulse, triggerTimeStop, endTimeStop, triggerJackhammer, robot, levelCleared, refreshLevelCards,
   magnetTap, clearMagnet, auraMult, startAuraCharge, stopAuraCharge, swapTap, plantTap, triggerNuke,
   movePointer, resetJoystick, dashFromButton,
   get bends() { return bends; },

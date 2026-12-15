@@ -63,6 +63,13 @@ live in the `STORY` data in `index.html`, easy to rewrite.
   No hard lockout. Own bombs never hurt the orb. At full aura the Swap icon
   becomes Nuke: a giant bomb near the orb, wide shockwave, consumes
   all aura.
+- Magnet ultimate White Pulse: arm, tap a point, white light grows as it
+  travels, electrifies and drags enemies and props into a crashing
+  cluster, about 42 second cooldown, aura scales it.
+- Time-Stopper (gold and teal clockwork): little levitating robot with
+  big fists behind the orb. Time Stop freezes the world about 3 seconds
+  in black and white, orb and robot stay coloured. Double dash.
+  Jackhammer robot punches in front, works in time stop.
 - Pulse for every orb: shockwave ring and particles in the orb colour,
   knockback focused, modest damage, cooldown.
 - Aura energy: hold the energy ball button to charge. Aura flames rise in
@@ -84,8 +91,19 @@ live in the `STORY` data in `index.html`, easy to rewrite.
   shapes flee toward the city street at the end. Destructible swings, slide,
   seesaws, toy crates, fountains, benches, bins, picnic tables, trees,
   lamps, cones and planters. Smaller chess piece kids flee near the
-  playground and pond. Clear screen goes Next to Level 3 City Street
-  (teaser), Replay, Home.
+  playground and pond. Clear screen goes Next to Level 3 City Street.
+- Level 3 City Street: crosswalks, parked cars, shops, bus stops, cones,
+  lamps. Street Keeper and Avenue Warden. City blames the orbs, a bus
+  driver witnesses the truth, shapes flee into the mall.
+- Level 4 The Mall: tiled floor, escalator ramps, food court, shopfronts,
+  glass panels, kiosks, fountain. Food Court Keeper and Mall Warden.
+- Level 5 Beach and Pier: sand, water edge, pier, umbrellas, lifeguard
+  stand, boats, palms, sandcastles. Pier Keeper and Tide Warden.
+  Swap-Bomber memory reveal.
+- Level 6 Shape Fortress: obsidian, crystals, banners, braziers, pillars,
+  throne platform. Gate Keeper and the Shape Sovereign. Chapter clear
+  screen with Replay and Home. Level select shows all six with lock chain,
+  progress and best times save, Next buttons chain 2 to 6.
 - Enemies are solid opaque shapes: flying pyramids, tumbling tetrahedrons,
   stomping cubes, octahedron Keeper, spiked dodecahedron Warden. No damage
   numbers. Thin health bars appear on damage then fade; boss bars stay.
@@ -117,15 +135,14 @@ live in the `STORY` data in `index.html`, easy to rewrite.
 
 ## Placeholder vs real
 
-Placeholder: title (Ghost Club), orb looks, all balance numbers, story lines,
-Level 3 City Street (teaser only). Real: layout, controls, level progression,
+Placeholder: title (Ghost Club), orb looks, all balance numbers, story lines. Real: layout, controls, level progression,
 dialogue system, unique power sets, aura, destructibles, bystanders, saves.
 
 ## Verify
 
     node verify.mjs
 
-Plays Level 1 and Level 2 end to end headless at 390x844 (flow speed
+Plays all six levels end to end headless at 390x844 (flow speed
 test hook plus kill hooks), checks whole field reachable before any
 kill, first spawn far with no opening contact, spawns continuing with
 no section trigger, mini and main bosses entering by phase, intro
