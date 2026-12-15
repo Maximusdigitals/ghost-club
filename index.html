@@ -161,10 +161,10 @@
     margin-top:7px; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,.4); }
   #boss-fill { height:100%; width:100%; background:#f4f6ff; transition:width .18s ease; }
 
-  #specials { position:absolute; right:12px; bottom:36%; display:flex; flex-direction:column; gap:9px; pointer-events:none; z-index:8; }
+  #specials { position:absolute; right:10px; bottom:34%; display:flex; flex-direction:column; gap:7px; pointer-events:none; z-index:8; }
   .special-btn {
     pointer-events:auto; appearance:none; cursor:pointer; font-family:inherit;
-    width:46px; height:46px; border-radius:50%; position:relative; overflow:hidden; color:#fff;
+    width:52px; height:52px; border-radius:50%; position:relative; overflow:hidden; color:#fff;
     background:radial-gradient(circle at 34% 28%, rgba(58,62,92,.88), rgba(22,24,44,.92) 68%);
     border:1px solid rgba(235,238,255,.34);
     box-shadow:inset 0 1px 2px rgba(255,255,255,.28), 0 8px 18px rgba(0,0,0,.42);
@@ -179,7 +179,7 @@
   .special-btn.armed { opacity:1; border-color:rgba(255,255,255,.95); transform:scale(1.04);
     box-shadow:inset 0 1px 2px rgba(255,255,255,.4), 0 0 0 1.5px rgba(255,255,255,.75),
       0 8px 18px rgba(0,0,0,.45); }
-  #ability-status { position:absolute; right:8px; bottom:calc(36% + 276px); width:74px; right:2px; text-align:center;
+  #ability-status { position:absolute; right:8px; bottom:calc(34% + 292px); width:74px; right:2px; text-align:center;
     font-size:8.5px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:rgba(246,247,255,.9);
     text-shadow:0 2px 8px rgba(0,0,0,.9); pointer-events:none; }
   #slash-charge { position:absolute; left:50%; bottom:34.5%; transform:translateX(-50%); width:150px; height:3px;
@@ -344,14 +344,14 @@
     <div class="title-block">
       <div class="kicker">Working title</div>
       <h1>GHOST<br><span class="glow">CLUB</span></h1>
-      <div class="sub">Orbs vs solid shapes. Take back the school.</div>
+      <div class="sub">Orbs vs solid shapes. Take back your city, place by place.</div>
     </div>
     <div class="menu">
       <button class="big-btn" id="btn-start">Start Game</button>
       <button class="big-btn secondary" id="btn-select">Character Select</button>
       <button class="big-btn secondary" id="btn-settings">Settings</button>
     </div>
-    <div class="foot">Prototype build. Level 1: School Grounds.</div>
+    <div class="foot">Prototype build. School Grounds and The Park.</div>
   </div>
 
   <!-- Level select -->
@@ -373,6 +373,11 @@
         <div class="l-kicker">Level 2</div>
         <div class="l-name">The Park</div>
         <div class="l-note" id="level-2-note">Locked. Clear the School Grounds first.</div>
+      </button>
+      <button class="level-card locked" id="level-3-card">
+        <div class="l-kicker">Level 3</div>
+        <div class="l-name">City Street</div>
+        <div class="l-note" id="level-3-note">Locked. Clear The Park first.</div>
       </button>
     </div>
     <div class="panel-foot"></div>
@@ -484,7 +489,10 @@ const STORY = {
   speakers: {
     kid:    { name: 'A student', color: '#d8c9a8', voice: 980 },
     keeper: { name: 'The Keeper', color: '#b9a8e8', voice: 180 },
-    warden: { name: 'The Warden', color: '#e8a09a', voice: 130 }
+    warden: { name: 'The Warden', color: '#e8a09a', voice: 130 },
+    parkKid: { name: 'A kid', color: '#a8d8b9', voice: 1040 },
+    grove: { name: 'The Grove Keeper', color: '#9fd8a8', voice: 165 },
+    bandstand: { name: 'The Bandstand Warden', color: '#e8b09a', voice: 125 }
   },
   /* Story placement: intro before play, pure play during the
      level, outro after the clear. No dialogue interrupts a zone,
@@ -551,6 +559,66 @@ const STORY = {
           { who: 'orb3', text: 'Soon. Rest first. The park will need us whole.' }
         ]
       }
+    },
+    level2: {
+      introByOrb: {
+        orb1: [
+          { who: 'parkKid', text: 'They took the swings. Then the pond. Please, the little ones are hiding.' },
+          { who: 'orb2', text: 'This was my place before it was theirs. I know every path here.' },
+          { who: 'orb1', text: 'Then lead. I will cut what gets close.' },
+          { who: 'orb3', text: 'Shapes rest where people play. It makes the taking hurt more.' },
+          { who: 'parkKid', text: 'Triangles run round the playground. Cubes sit by the pond and will not move.' },
+          { who: 'orb2', text: 'A Grove Keeper waits in the trees. Past him, something big holds the bandstand.' },
+          { who: 'orb1', text: 'Gate, playground, pond, grove. We take it back in order.' },
+          { who: 'orb2', text: 'And try not to break my swing. Again.' }
+        ],
+        orb2: [
+          { who: 'parkKid', text: 'You came back. The shapes took the swings and the pond.' },
+          { who: 'orb2', text: 'I used to hide here when the city got loud. They do not get this place.' },
+          { who: 'orb1', text: 'We are with you. Point us at them.' },
+          { who: 'orb3', text: 'Your magnets remember this ground. Let them work.' },
+          { who: 'parkKid', text: 'Fast ones circle the slide. Flyers cross the pond. A big one waits in the trees.' },
+          { who: 'orb1', text: 'Grove Keeper first. Then the bandstand boss.' },
+          { who: 'orb2', text: 'If I look like I care, ignore it. Park gate first.' },
+          { who: 'orb3', text: 'We will pretend not to notice.' }
+        ],
+        orb3: [
+          { who: 'parkKid', text: 'They took the swings. Then the pond. Please help.' },
+          { who: 'orb3', text: 'Green places draw them. I have seen a park fall silent before.' },
+          { who: 'orb2', text: 'Not this park. Not while I am standing in it.' },
+          { who: 'orb1', text: 'Tell us the pattern, then we move.' },
+          { who: 'parkKid', text: 'Triangles at the playground. Cubes at the pond. Something spins in the grove.' },
+          { who: 'orb3', text: 'The Grove Keeper guards the picnic grounds. The bandstand holds their warden.' },
+          { who: 'orb2', text: 'Good. Two big problems. I brought magnets.' },
+          { who: 'orb3', text: 'Breathe. Free the gate, and keep the children behind us.' }
+        ]
+      },
+      outroByOrb: {
+        orb1: [
+          { who: 'bandstand', text: 'The music stops. The park is yours. For now.' },
+          { who: 'orb2', text: 'Grove Keeper down. Bandstand quiet. My swing survived.' },
+          { who: 'parkKid', text: 'They are running to the city street. All of them.' },
+          { who: 'orb1', text: 'Then we follow. Same city, next place.' },
+          { who: 'orb3', text: 'They run toward noise and stone. Be ready.' },
+          { who: 'orb2', text: 'City Street next. Try to arrive before you charge.' }
+        ],
+        orb2: [
+          { who: 'bandstand', text: 'The music stops. The park is yours. For now.' },
+          { who: 'orb1', text: 'You took your park back.' },
+          { who: 'parkKid', text: 'They are running to the city street. All of them.' },
+          { who: 'orb2', text: 'Let them run. I know those streets too.' },
+          { who: 'orb3', text: 'Staying still suits you less than you think.' },
+          { who: 'orb2', text: 'Do not make it a thing. City Street next.' }
+        ],
+        orb3: [
+          { who: 'bandstand', text: 'The music stops. The park is yours. For now.' },
+          { who: 'orb2', text: 'Trees safe. Pond safe. Kids safe. Good day.' },
+          { who: 'parkKid', text: 'They are running to the city street. All of them.' },
+          { who: 'orb3', text: 'The pattern turns from green to grey. As before.' },
+          { who: 'orb1', text: 'You keep saying before. One day you will tell us.' },
+          { who: 'orb3', text: 'One day soon. City Street will test us first.' }
+        ]
+      }
     }
   }
 };
@@ -608,8 +676,65 @@ const LEVEL1 = {
   ]
 };
 
+
+/* ============================================================
+   LEVEL 2: THE PARK. Magnet lead arc, playable with any orb.
+   Gate, playground, pond, grove mini boss, picnic grounds,
+   bandstand main boss. Story only before and after.
+   ============================================================ */
+const LEVEL2 = {
+  id: 2, name: 'The Park', clearTitle: 'Park safe',
+  start: { x: 0, z: 11.6 },
+  zones: [
+    { id: 'parkgate', name: 'Park Gate', objective: 'Clear the park gate',
+      advanceObjective: 'Push to the playground', zNorth: 6.5, zSouth: 13,
+      help: 'Clear the gate. Keep the kids behind you.',
+      waves: [
+        [['runner', -4, 8.6], ['runner', 4.5, 8.2], ['flyer', 0, 7.4]],
+        [['flyer', -5.5, 7.6], ['runner', 5.5, 8.8], ['runner', -1.5, 7.2]]
+      ] },
+    { id: 'playground', name: 'Playground', objective: 'Clear the playground',
+      advanceObjective: 'Push to the pond', zNorth: -1.5, zSouth: 6.5,
+      help: 'Swings and toys break. Shapes break faster.',
+      waves: [
+        [['runner', -5, 3.4], ['runner', 5, 2.8], ['flyer', -2, 0.8], ['runner', 3.5, 0.2]],
+        [['runner', -6.5, 1.6], ['flyer', 6.5, 1.2], ['bulky', 0, -0.6], ['flyer', -3.5, -0.9]]
+      ] },
+    { id: 'pond', name: 'Pond Edge', objective: 'Clear the pond edge',
+      advanceObjective: 'Push into the grove', zNorth: -8.5, zSouth: -1.5,
+      help: 'Cubes hold the water. Pull them out of place.',
+      waves: [
+        [['flyer', -6, -4.2], ['flyer', 6, -4.6], ['bulky', -3, -6.4], ['runner', 4, -6.8]],
+        [['runner', -7, -5.6], ['runner', 7, -6.2], ['flyer', 0, -7.6], ['bulky', 3.5, -7.9]]
+      ] },
+    { id: 'grove', name: 'Tree Grove', objective: 'Defeat the Grove Keeper',
+      advanceObjective: 'Push to the picnic grounds', zNorth: -13, zSouth: -8.5,
+      help: 'Watch the ring between the trees.',
+      bossName: 'The Grove Keeper',
+      waves: [
+        [['mini', 0, -11.6], ['runner', -6.5, -10.6], ['flyer', 6.5, -10.6]]
+      ] },
+    { id: 'picnic', name: 'Picnic Grounds', objective: 'Clear the picnic grounds',
+      advanceObjective: 'Face the Bandstand Warden', zNorth: -16.2, zSouth: -13,
+      help: 'Almost there. Keep moving through the tables.',
+      waves: [
+        [['runner', -5, -14.6], ['runner', 5, -14.6], ['bulky', 0, -15.4], ['flyer', -3, -15.8]],
+        [['flyer', 4, -15.2], ['runner', -6.5, -15.6], ['bulky', 5.5, -15.9]]
+      ] },
+    { id: 'bandstand', name: 'Bandstand', objective: 'Defeat the Bandstand Warden',
+      advanceObjective: '', zNorth: -19, zSouth: -16.2,
+      help: 'Watch the ring. Dash through it.',
+      bossName: 'The Bandstand Warden',
+      waves: [
+        [['boss', 0, -17.9]]
+      ] }
+  ]
+};
+LEVEL1.id = 1; LEVEL1.clearTitle = 'School safe';
+const LEVELS = [LEVEL1, LEVEL2];
+
 /* Level progress, saved on the device */
-const progress = Object.assign({ level1Cleared: false, bestTime: 0 },
+const progress = Object.assign({ level1Cleared: false, level2Cleared: false, bestTime: 0, bestTime2: 0 },
   JSON.parse(localStorage.getItem('ghostgame_progress') || '{}'));
 function saveProgress() {
   localStorage.setItem('ghostgame_progress', JSON.stringify(progress));
@@ -1518,6 +1643,149 @@ materialMode = 'lambert';
   });
   mergeStatic(arena);
 }
+/* ---------- Level 2 scenery: The Park at dusk ---------- */
+const parkArena = new THREE.Group();
+parkArena.visible = false;
+scene.add(parkArena);
+materialMode = 'lambert';
+{
+  const skyTex = canvasTexture(64, 512, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#0a0e33'); g.addColorStop(0.45, '#263064');
+    g.addColorStop(0.72, '#5a3a72'); g.addColorStop(0.9, '#d97a52');
+    g.addColorStop(1, '#24351f'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(105, 24, 16),
+    new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false }));
+  sky.position.y = 6; parkArena.add(sky);
+  const grassTex2 = canvasTexture(256, 256, (ctx, w, h) => {
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = i % 2 ? '#245c3d' : '#2d6d49';
+      ctx.fillRect(i * w / 8, 0, w / 8, h);
+    }
+    for (let i = 0; i < 3200; i++) {
+      ctx.fillStyle = 'rgba(' + (36 + Math.random() * 44) + ',' + (104 + Math.random() * 66) + ',58,0.5)';
+      ctx.fillRect(Math.random() * w, Math.random() * h, 2, 3);
+    }
+  });
+  grassTex2.wrapS = grassTex2.wrapT = THREE.RepeatWrapping;
+  grassTex2.repeat.set(10, 10);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(110, 110),
+    new THREE.MeshLambertMaterial({ map: grassTex2 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(0, -0.02, -8);
+  ground.receiveShadow = true; parkArena.add(ground);
+  const pathMat = new THREE.MeshLambertMaterial({ color: 0x8a7a68 });
+  const mainPath = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 40), pathMat);
+  mainPath.rotation.x = -Math.PI / 2; mainPath.position.set(0, 0.015, -3);
+  mainPath.receiveShadow = true; parkArena.add(mainPath);
+  [9, 2, -5, -12].forEach(z => {
+    const cross = new THREE.Mesh(new THREE.PlaneGeometry(30, 2.8), pathMat);
+    cross.rotation.x = -Math.PI / 2; cross.position.set(0, 0.012, z);
+    cross.receiveShadow = true; parkArena.add(cross);
+  });
+  /* playground rubber mat */
+  const mat2 = new THREE.Mesh(new THREE.PlaneGeometry(19, 7.6),
+    new THREE.MeshLambertMaterial({ color: 0x4a4a72 }));
+  mat2.rotation.x = -Math.PI / 2; mat2.position.set(0, 0.025, 2.4);
+  mat2.receiveShadow = true; parkArena.add(mat2);
+  /* pond */
+  const pond = new THREE.Mesh(new THREE.CircleGeometry(5.4, 40),
+    new THREE.MeshLambertMaterial({ color: 0x2a6d8f, emissive: 0x123a52, emissiveIntensity: 0.7 }));
+  pond.rotation.x = -Math.PI / 2; pond.position.set(0, 0.035, -5.2);
+  pond.scale.set(1.55, 0.62, 1); pond.receiveShadow = true; parkArena.add(pond);
+  const pondRim = new THREE.Mesh(new THREE.RingGeometry(5.25, 5.65, 40),
+    new THREE.MeshLambertMaterial({ color: 0x9a8a72 }));
+  pondRim.rotation.x = -Math.PI / 2; pondRim.position.set(0, 0.045, -5.2);
+  pondRim.scale.set(1.55, 0.62, 1); parkArena.add(pondRim);
+  /* park gate arch at south */
+  [-3.2, 3.2].forEach(x => {
+    parkArena.add(cyl(0.18, 0.24, 4.6, 0x2c4a3a, x, 2.3, 12.8));
+    parkArena.add(sph(0.3, 0xffc94d, x, 4.85, 12.8, { mat: { emissive: 0xcc8f1a, emissiveIntensity: 0.8 } }));
+  });
+  const arch = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.13, 8, 32, Math.PI),
+    mat(0x2c4a3a, { roughness: 0.6 }));
+  arch.position.set(0, 4.6, 12.8); parkArena.add(arch);
+  /* bandstand at north */
+  const stage = cyl(4.6, 5.0, 0.55, 0x6d5a7a, 0, 0.28, -23.8, { seg: 28 });
+  parkArena.add(stage);
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2;
+    parkArena.add(cyl(0.09, 0.11, 3.6, 0xe8e2d4, Math.cos(a) * 4.1, 2.3, -23.8 + Math.sin(a) * 4.1, { seg: 8 }));
+  }
+  const roof = cone(5.6, 2.2, 0x3a2a5e, 0, 5.2, -23.8, { seg: 28 });
+  parkArena.add(roof);
+  parkArena.add(sph(0.34, 0xffc94d, 0, 6.55, -23.8, { mat: { emissive: 0xcc8f1a, emissiveIntensity: 1 } }));
+  const backWall = rbox(8.6, 3.4, 0.4, 0x4a3a66, 0, 2.2, -27.6, { r: 0.08 });
+  parkArena.add(backWall);
+  /* big tree and grove trees */
+  function parkTree(x, z, s, tone) {
+    const t = new THREE.Group();
+    t.add(cyl(0.18 * s, 0.42 * s, 3.2 * s, 0x4a3226, 0, 1.6 * s, 0, { seg: 8 }));
+    [[0, 4.4, 0, 1.9], [1.2, 3.7, 0.4, 1.3], [-1.2, 3.8, -0.3, 1.35], [0.4, 5.4, -0.4, 1.2]].forEach(([bx, by, bz, r], i) => {
+      const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 1),
+        mat(i % 2 ? 0x2a7a4e : 0x1e5c3e, { flatShading: true, roughness: 0.95 }));
+      blob.position.set(bx * s, by * s, bz * s);
+      blob.rotation.set(i * 1.3 + tone, i * 2.1, i * 0.7);
+      blob.castShadow = true; t.add(blob);
+    });
+    t.position.set(x, 0, z);
+    parkArena.add(t);
+  }
+  parkTree(-8.5, -19.5, 1.45, 0); parkTree(8.5, -19.5, 1.35, 1);
+  parkTree(-12.5, -10.5, 1.2, 2); parkTree(12.5, -10.5, 1.25, 3);
+  parkTree(-13, 4, 1.15, 1); parkTree(13.2, 6, 1.05, 0);
+  parkTree(-12, 11, 1.0, 2); parkTree(12.4, -3, 1.1, 3);
+  parkTree(-18, -16, 1.5, 1); parkTree(18, -15, 1.45, 2);
+  parkTree(-17, 8, 1.25, 3); parkTree(17.5, 10, 1.15, 0);
+  /* lamps, flower beds, low fence */
+  [[-6, 10], [6, 10], [-7, 0], [7, 0], [-7, -12], [7, -12], [-5, -17.5], [5, -17.5]].forEach(([x, z]) => {
+    const lamp = new THREE.Group();
+    lamp.add(cyl(0.07, 0.1, 4.0, 0x23264a, 0, 2.0, 0, { seg: 8 }));
+    const bulb = sph(0.2, 0xffe0ae, 0, 4.15, 0, { mat: { emissive: 0xffa63d, emissiveIntensity: 2.6 } });
+    bulb.castShadow = false; lamp.add(bulb);
+    const halo = glowSprite(0xffb45e, 3.0, 0.5); halo.position.y = 4.15; lamp.add(halo);
+    lamp.position.set(x, 0, z); parkArena.add(lamp);
+  });
+  [[-10, 8.5], [10, 8.5], [-10.5, -14.5], [10.5, -14.5]].forEach(([x, z], bi) => {
+    parkArena.add(rbox(3.6, 0.35, 1.5, 0x4d3a2a, x, 0.18, z, { r: 0.05 }));
+    for (let i = 0; i < 9; i++) {
+      const fx = x - 1.5 + (i % 3) * 1.5, fz = z - 0.4 + Math.floor(i / 3) * 0.4;
+      parkArena.add(sph(0.17, [0xe86a9a, 0xffc94d, 0xe8e2f4][(i + bi) % 3], fx, 0.55, fz, { seg: 8 }));
+      parkArena.add(cyl(0.03, 0.03, 0.35, 0x2a7a4e, fx, 0.35, fz, { seg: 6 }));
+    }
+  });
+  [-15.2, 15.2].forEach(x => {
+    for (let i = 0; i < 12; i++) {
+      parkArena.add(rbox(0.12, 1.0, 0.12, 0x3a5a44, x, 0.5, 12 - i * 2.8, { r: 0.02 }));
+    }
+    const rail = rbox(0.08, 0.1, 32, 0x3a5a44, x, 0.85, -3.4, { r: 0.02 });
+    parkArena.add(rail);
+  });
+  /* distant city edge, same city */
+  const cityTex2 = canvasTexture(256, 384, (ctx, w, h) => {
+    ctx.fillStyle = '#191c40'; ctx.fillRect(0, 0, w, h);
+    for (let r = 0; r < 16; r++) for (let c = 0; c < 7; c++) {
+      ctx.fillStyle = Math.random() < 0.34 ? (Math.random() < 0.7 ? '#ffca7a' : '#a8dcff') : '#232858';
+      ctx.fillRect(18 + c * 33, 18 + r * 22, 18, 13);
+    }
+  });
+  const cityMat2 = new THREE.MeshBasicMaterial({ map: cityTex2, fog: false });
+  [[-30, -54, 10, 22], [30, -54, 10, 20], [-42, -34, 9, 16], [42, -32, 9, 18]].forEach(([x, z, w, h]) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 0.8), cityMat2);
+    b.position.set(x, h / 2 - 1, z); parkArena.add(b);
+  });
+  const moon2 = sph(2.6, 0xf5ecd2, -24, 27, -68, { mat: { emissive: 0xe8d9ae, emissiveIntensity: 0.9, fog: false } });
+  moon2.castShadow = false; parkArena.add(moon2);
+  parkArena.traverse(o => {
+    if (o.isMesh && o.material && (o.material.isMeshStandardMaterial || o.material.isMeshLambertMaterial) &&
+        !o.material.transparent && o.geometry.type !== 'PlaneGeometry') {
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const size = o.geometry.boundingBox.getSize(new THREE.Vector3());
+      o.castShadow = Math.max(size.x, size.y, size.z) > 0.55;
+    }
+  });
+  mergeStatic(parkArena);
+}
 materialMode = 'standard';
 
 /* ============================================================
@@ -1905,7 +2173,13 @@ const DESTRUCTIBLE_SPECS = {
   crate:     { hp: 38,  radius: 0.95, height: 1.7, label: 'Crates' },
   lamp:      { hp: 60,  radius: 0.62, height: 4.7, label: 'Lamp' },
   fence:     { hp: 70,  radius: 2.1, height: 2.0, label: 'Fence' },
-  tree:      { hp: 85,  radius: 1.15, height: 4.6, label: 'Tree' }
+  tree:      { hp: 85,  radius: 1.15, height: 4.6, label: 'Tree' },
+  swing:     { hp: 58,  radius: 1.7, height: 2.8, label: 'Swings' },
+  slide:     { hp: 62,  radius: 1.5, height: 2.6, label: 'Slide' },
+  seesaw:    { hp: 40,  radius: 1.5, height: 1.1, label: 'Seesaw' },
+  picnic:    { hp: 46,  radius: 1.35, height: 1.15, label: 'Picnic table' },
+  fountain:  { hp: 95,  radius: 1.7, height: 2.0, label: 'Fountain' },
+  toycrate:  { hp: 34,  radius: 0.85, height: 1.25, label: 'Toy crates' }
 };
 let destructibles = [];
 let dangerEvents = [];
@@ -2016,11 +2290,75 @@ function buildDestructible(kind) {
       blob.rotation.set(i * 1.3, i * 2.1, i * 0.7);
       g.add(blob);
     });
+  } else if (kind === 'swing') {
+    const metal = body(0x4a6d8f, { metalness: 0.5, roughness: 0.4 });
+    [-1.7, 1.7].forEach(x => {
+      [-0.55, 0.55].forEach(z => {
+        const leg = part(new THREE.CylinderGeometry(0.05, 0.05, 2.9, 8), metal, x, 1.35, z);
+        leg.rotation.x = z > 0 ? 0.38 : -0.38; g.add(leg);
+      });
+    });
+    const bar = part(new THREE.CylinderGeometry(0.055, 0.055, 3.8, 8), metal, 0, 2.72, 0);
+    bar.rotation.z = Math.PI / 2; g.add(bar);
+    [-0.95, 0.95].forEach((x, i) => {
+      [-0.28, 0.28].forEach(dx => {
+        g.add(part(new THREE.CylinderGeometry(0.018, 0.018, 1.55, 6), mat(0xd8dce8), x + dx, 1.95, 0));
+      });
+      g.add(part(rboxGeo(0.78, 0.09, 0.42, 0.03), body(i ? 0xd95d7a : 0x3d9db8), x, 1.14, 0));
+    });
+  } else if (kind === 'slide') {
+    const frameM = body(0x3d9db8, { metalness: 0.35, roughness: 0.45 });
+    g.add(part(rboxGeo(1.0, 0.16, 1.0, 0.04), frameM, -1.15, 2.05, 0));
+    [-0.42, 0.42].forEach(dx => [-0.42, 0.42].forEach(dz =>
+      g.add(part(new THREE.CylinderGeometry(0.05, 0.05, 2.05, 8), frameM, -1.15 + dx, 1.0, dz))));
+    for (let i = 0; i < 4; i++) {
+      g.add(part(rboxGeo(0.72, 0.08, 0.2, 0.02), body(0xffc94d), -1.95, 0.45 + i * 0.48, 0));
+    }
+    const chute = part(rboxGeo(2.9, 0.12, 0.82, 0.04), body(0xd95d4a), 0.45, 1.18, 0);
+    chute.rotation.z = -0.58; g.add(chute);
+    [-0.46, 0.46].forEach(dz => {
+      const rail = part(rboxGeo(2.9, 0.3, 0.08, 0.03), body(0xb84a3a), 0.45, 1.34, dz);
+      rail.rotation.z = -0.58; g.add(rail);
+    });
+    const roof2 = part(new THREE.ConeGeometry(0.95, 0.7, 4), body(0xffc94d), -1.15, 2.95, 0);
+    roof2.rotation.y = Math.PI / 4; g.add(roof2);
+  } else if (kind === 'seesaw') {
+    g.add(part(new THREE.CylinderGeometry(0.16, 0.3, 0.75, 10), body(0x565da0), 0, 0.38, 0));
+    const plank = part(rboxGeo(3.1, 0.11, 0.46, 0.03), body(0x3d9db8), 0, 0.92, 0);
+    plank.rotation.z = 0.14; g.add(plank);
+    [-1.32, 1.32].forEach((x, i) => {
+      g.add(part(rboxGeo(0.55, 0.1, 0.5, 0.03), body(i ? 0xffc94d : 0xd95d7a), x, 0.92 + (i ? 0.2 : -0.2), 0));
+      g.add(part(new THREE.TorusGeometry(0.17, 0.03, 6, 14), mat(0xd8dce8), x * 0.82, 1.12 + (i ? 0.16 : -0.16), 0));
+    });
+  } else if (kind === 'picnic') {
+    const wood = body(0x8a5c3a);
+    g.add(part(rboxGeo(2.3, 0.12, 1.05, 0.03), wood, 0, 0.92, 0));
+    [-0.82, 0.82].forEach(z => g.add(part(rboxGeo(2.3, 0.1, 0.34, 0.03), wood, 0, 0.52, z)));
+    [-0.9, 0.9].forEach(x => [-0.55, 0.55].forEach(z => {
+      const leg = part(rboxGeo(0.12, 1.05, 0.12, 0.02), mat(0x4a3a2a), x, 0.46, z);
+      leg.rotation.x = z > 0 ? 0.35 : -0.35; g.add(leg);
+    }));
+    g.add(part(rboxGeo(0.62, 0.34, 0.45, 0.04), body(0xd95d7a), -0.45, 1.16, 0.1));
+    g.add(part(new THREE.CylinderGeometry(0.14, 0.11, 0.3, 10), body(0x3d9db8), 0.55, 1.14, -0.15));
+  } else if (kind === 'fountain') {
+    const stone = body(0x8d99b8, { roughness: 0.8 });
+    g.add(part(new THREE.CylinderGeometry(1.55, 1.7, 0.55, 22), stone, 0, 0.28, 0));
+    const water = part(new THREE.CylinderGeometry(1.38, 1.38, 0.1, 22),
+      mat(0x3d9dc8, { emissive: 0x1a5a7a, emissiveIntensity: 0.7, roughness: 0.25 }), 0, 0.56, 0);
+    water.castShadow = false; g.add(water);
+    g.add(part(new THREE.CylinderGeometry(0.16, 0.3, 1.35, 10), stone, 0, 1.05, 0));
+    g.add(part(new THREE.CylinderGeometry(0.72, 0.5, 0.24, 16), stone, 0, 1.72, 0));
+    g.add(part(new THREE.SphereGeometry(0.2, 12, 10), body(0xa8b8d8), 0, 2.02, 0));
+  } else if (kind === 'toycrate') {
+    const a = part(rboxGeo(0.85, 0.85, 0.85, 0.04), body(0xd95d7a), -0.42, 0.43, 0); a.rotation.y = 0.25; g.add(a);
+    const b = part(rboxGeo(0.8, 0.8, 0.8, 0.04), body(0x3d9db8), 0.48, 0.4, 0.12); b.rotation.y = -0.3; g.add(b);
+    g.add(part(new THREE.SphereGeometry(0.34, 14, 10), body(0xffc94d), 0.05, 1.12, 0));
+    g.add(part(new THREE.TorusGeometry(0.3, 0.09, 8, 18), body(0x7ac86d), -0.55, 1.0, 0.35));
   }
   g.userData.bodyMats = bodyMats;
   return g;
 }
-function addDestructible(kind, x, z, ry) {
+function addDestructible(kind, x, z, ry, level) {
   const spec = DESTRUCTIBLE_SPECS[kind];
   const group = buildDestructible(kind);
   group.position.set(x, 0, z);
@@ -2043,7 +2381,7 @@ function addDestructible(kind, x, z, ry) {
   }
   scene.add(group);
   const d = {
-    kind, spec, group, crack, hit, pos: group.position, ry: ry || 0,
+    kind, spec, group, crack, hit, pos: group.position, ry: ry || 0, level: level || 1,
     hp: spec.hp, maxHp: spec.hp, dead: false, rubble: null, flash: 0, homeX: x, homeZ: z, magnetized: false,
     smokeT: Math.random() * 0.4,
     baseColors: group.userData.bodyMats.map(m => m.color.getHex())
@@ -2076,10 +2414,36 @@ function buildSchoolFieldProps() {
   addDestructible('tree', -8.4, 12.4);
 }
 buildSchoolFieldProps();
+function buildParkProps() {
+  const L = 2;
+  addDestructible('swing', -6.5, 3.4, 0.15, L); addDestructible('swing', 6.8, 1.2, -0.1, L);
+  addDestructible('slide', 0.5, 4.6, 0.4, L);
+  addDestructible('seesaw', -4.5, 0.2, 0.5, L); addDestructible('seesaw', 5.2, 5.4, -0.4, L);
+  addDestructible('toycrate', -8.5, 5.6, 0.2, L); addDestructible('toycrate', 8.8, 4.2, -0.2, L);
+  addDestructible('toycrate', -3.5, -13.8, 0.3, L);
+  addDestructible('fountain', -8.8, -5.2, 0, L); addDestructible('fountain', 8.8, -5.2, 0, L);
+  addDestructible('bench', -7, 8.8, 0.3, L); addDestructible('bench', 7.4, 8.8, -0.3, L);
+  addDestructible('bench', -9, -2.5, Math.PI / 2, L); addDestructible('bench', 9.2, -8, -Math.PI / 2, L);
+  addDestructible('trash', -5, 10.5, 0, L); addDestructible('trash', 5.5, 6.2, 0, L);
+  addDestructible('trash', -6.5, -9.5, 0, L); addDestructible('trash', 6.8, -15.8, 0, L);
+  addDestructible('picnic', -6, -14.6, 0.2, L); addDestructible('picnic', 6.2, -14.4, -0.2, L);
+  addDestructible('picnic', -8.6, -16.4, 0.5, L); addDestructible('picnic', 8.8, -16.6, -0.5, L);
+  addDestructible('tree', -10.5, -11, 0, L); addDestructible('tree', 10.5, -11.5, 0, L);
+  addDestructible('tree', -11, 1.5, 0, L); addDestructible('tree', 11.2, 9.5, 0, L);
+  addDestructible('lamp', -4.2, -12.8, 0, L); addDestructible('lamp', 4.2, -12.8, 0, L);
+  addDestructible('cone', -3.8, 11, 0, L); addDestructible('cone', 3.8, 11, 0, L);
+  addDestructible('planter', -4.8, -17.8, 0, L); addDestructible('planter', 4.8, -17.8, 0, L);
+}
+buildParkProps();
+function activeLevelId() { return (state && state.level && state.level.id) || 1; }
+function activeDestructibles() {
+  const id = activeLevelId();
+  return destructibles.filter(d => d.level === id);
+}
 function resetDestructibles() {
   destructibles.forEach(d => {
     d.hp = d.maxHp; d.dead = false; d.flash = 0;
-    d.group.visible = true;
+    d.group.visible = d.level === activeLevelId();
     d.group.rotation.set(0, d.ry, 0);
     d.group.position.set(d.homeX, 0, d.homeZ);
     d.magnetized = false;
@@ -2090,6 +2454,7 @@ function resetDestructibles() {
       if (m.emissive) { m.emissive.setHex(0x000000); m.emissiveIntensity = 0; }
     });
     if (d.rubble) { scene.remove(d.rubble); d.rubble = null; }
+    d.group.visible = d.level === activeLevelId();
   });
   dangerEvents = [];
 }
@@ -2148,7 +2513,7 @@ function damageDestructible(d, amount, opts) {
   if (d.hp <= 0) destroyDestructible(d);
 }
 function updateDestructibles(dt) {
-  destructibles.forEach(d => {
+  activeDestructibles().forEach(d => {
     if (d.dead) return;
     if (d.flash > 0) {
       d.flash -= dt;
@@ -2260,7 +2625,7 @@ function updateBystanders(dt) {
     b.pos.addScaledVector(b.vel, dt);
     b.pos.x = THREE.MathUtils.clamp(b.pos.x, -ARENA.x + 0.4, ARENA.x - 0.4);
     b.pos.z = THREE.MathUtils.clamp(b.pos.z, ARENA.zMin + 0.4, ARENA.zMax - 0.4);
-    destructibles.forEach(d => {
+    activeDestructibles().forEach(d => {
       if (d.dead) return;
       const away = b.pos.clone().sub(d.pos).setY(0);
       const dist = away.length(), min = d.spec.radius + 0.35;
@@ -2278,14 +2643,14 @@ function updateBystanders(dt) {
 const state = {
   screen: 'home', // home, levels, select, settings, game, pause, over, clear
   time: 0, timer: 0, running: false,
-  level: { zone: 0, waveInZone: 0, phase: 'idle', shapesCleared: 0 },
+  level: { id: 1, zone: 0, waveInZone: 0, phase: 'idle', shapesCleared: 0 },
   dialogue: null,
   playerHp: 100, playerMaxHp: 100,
   specials: [{ cd: 0, max: 5 }],
   ability: 'fireball', fireCd: 0, slashCharge: 0,
   aura: 0, auraCharging: false, auraIdleT: 0, auraTier: 0, auraFull: false,
   magnet: { first: null, link: null, cd: 0, firstT: 0 },
-  bombs: [], swapCd: 0, plant: { queue: [], active: false, cd: 0, left: 4, target: null },
+  bombs: [], swapCd: 0, plant: { queue: [], active: false, cd: 0, left: 4, target: null, refillT: 0, refillEvery: 2.2, pauseT: 0, markers: [] },
   shake: 0, hitStop: 0
 };
 const player = {
@@ -2418,7 +2783,12 @@ function clearEnemies() {
   enemies.forEach(e => scene.remove(e.model));
   enemies = [];
 }
-function currentZone() { return LEVEL1.zones[state.level.zone]; }
+function currentLevel() { return LEVELS.find(l => l.id === state.level.id) || LEVEL1; }
+function currentZone() { return currentLevel().zones[state.level.zone]; }
+function setArenaForLevel(id) {
+  arena.visible = id !== 2;
+  parkArena.visible = id === 2;
+}
 function placeBystandersInZone(zone) {
   const spots = [[-8, 0.3], [8.5, 0.55], [-5, 0.75], [6, 0.15], [-11, 0.5], [11.5, 0.35]];
   bystanders.forEach((b, i) => {
@@ -2427,6 +2797,8 @@ function placeBystandersInZone(zone) {
     b.pos.set(x + (i > 5 ? 2.5 : 0), 0, z);
     b.target.copy(b.pos);
     b.vel.set(0, 0, 0);
+    /* park kids are smaller than the orb and the shapes */
+    b.model.scale.setScalar(state.level.id === 2 ? 0.62 + (i % 3) * 0.09 : 1);
   });
 }
 function enterZone(index, opts) {
@@ -2435,6 +2807,7 @@ function enterZone(index, opts) {
   state.level.waveInZone = 0;
   state.level.phase = opts.phase || 'fight';
   clearEnemies();
+  clearBombs();
   const zone = currentZone();
   spawnEnemies(zone.waves[0]);
   placeBystandersInZone(zone);
@@ -2454,7 +2827,7 @@ function speakerInfo(who) {
   return STORY.speakers[who] || { name: who, color: '#f4f6ff', voice: 600 };
 }
 function beatLines(name) {
-  const cross = STORY.crossover.level1;
+  const cross = STORY.crossover['level' + state.level.id] || STORY.crossover.level1;
   if (name === 'intro' || name === 'opening') return cross.introByOrb[player.cfg.id] || cross.introByOrb.orb1;
   if (name === 'outro' || name === 'clear') return cross.outroByOrb[player.cfg.id] || cross.outroByOrb.orb1;
   return null;
@@ -2496,7 +2869,7 @@ function endDialogue() {
 }
 function onZoneCleared() {
   const zone = currentZone();
-  if (state.level.zone >= LEVEL1.zones.length - 1) {
+  if (state.level.zone >= currentLevel().zones.length - 1) {
     state.level.phase = 'outro';
     state.running = false;
     setBarrier(zone, true);
@@ -2709,7 +3082,7 @@ function doSpecial(index) {
       damageEnemy(e, 16 * player.cfg.power * mult, { knock: 9 + state.aura * 0.08, big: true, color: colour });
     }
   });
-  destructibles.forEach(d => {
+  activeDestructibles().forEach(d => {
     if (!d.dead && d.pos.distanceTo(player.pos) < radius + d.spec.radius) {
       damageDestructible(d, 18 * mult, { big: true });
     }
@@ -2736,7 +3109,7 @@ function targetAtScreen(x, y) {
     -((y - rect.top) / rect.height) * 2 + 1);
   raycaster.setFromCamera(ndc, camera);
   const hitMeshes = enemies.filter(e => !e.dead).map(e => e.model.userData.hit)
-    .concat(destructibles.filter(d => !d.dead).map(d => d.hit));
+    .concat(activeDestructibles().filter(d => !d.dead).map(d => d.hit));
   const hits = raycaster.intersectObjects(hitMeshes, false);
   if (hits.length) {
     const u = hits[0].object.userData;
@@ -2753,7 +3126,7 @@ function targetAtScreen(x, y) {
     const score = d / 112;
     if (score < bestScore) { bestScore = score; best = { kind: 'enemy', enemy: e, pos: enemyCenter(e) }; }
   });
-  destructibles.forEach(d => {
+  activeDestructibles().forEach(d => {
     if (d.dead) return;
     const c = d.pos.clone().add(new THREE.Vector3(0, d.spec.height * 0.55, 0));
     const s = projectToScreen(c);
@@ -2934,7 +3307,7 @@ function applySlashStroke(points, charge, excludeIds) {
         { knock: 2.4 + charge * 6, big: charge > 0.45, color: 0xf2f4ff });
     }
   });
-  destructibles.forEach(d => {
+  activeDestructibles().forEach(d => {
     if (d.dead) return;
     if (charge < 0.05 && excludeIds && excludeIds.has('p' + d.kind + d.pos.x + ',' + d.pos.z)) return;
     let dist = 1e9;
@@ -2974,7 +3347,7 @@ function quickSlashSegment(a, b, hitIds, sa, sb) {
       player.attackT = 1;
     }
   });
-  destructibles.forEach(d => {
+  activeDestructibles().forEach(d => {
     const key = 'p' + d.kind + d.pos.x + ',' + d.pos.z;
     if (d.dead || hitIds.has(key)) return;
     const sp = projectToScreen(d.pos.clone().add(new THREE.Vector3(0, d.spec.height * 0.55, 0)));
@@ -3124,7 +3497,7 @@ function magnetMass(ent) {
   if (ent.kind === 'enemy') {
     return { flyer: 0.8, runner: 1, bulky: 3, mini: 6, boss: 10 }[ent.ref.type] || 1;
   }
-  const heavy = ['classroom', 'shed', 'tree', 'lamp', 'fence'];
+  const heavy = ['classroom', 'shed', 'tree', 'lamp', 'fence', 'fountain'];
   if (heavy.includes(ent.ref.kind)) return 999;
   return { cone: 0.7, trash: 1, bench: 1.8, planter: 2, crate: 2.4, bikerack: 3 }[ent.ref.kind] || 2;
 }
@@ -3331,7 +3704,7 @@ function zoneHelp(zone) {
   const id = player.cfg.id;
   if (zone.id === 'gate') {
     if (id === 'orb2') return 'Magnetize: tap a shape, it glows red. Tap another, it glows blue. They smash together.';
-    if (id === 'orb3') return 'Swap: tap a shape, trade places, it gets a bomb. Plant: tap points to dash and leave bombs. Full aura makes Swap a Nuke.';
+    if (id === 'orb3') return 'Swap: tap a shape, trade places, it gets a bomb. Plant: tap points, blast there, leave a bomb at each. Dots refill one by one.';
     return 'Tap Fire, then tap a shape. Pick Slash and draw to cut. Hold Aura to charge power.';
   }
   if (zone.id === 'court' && id === 'orb2') {
@@ -3358,15 +3731,15 @@ function zoneHelp(zone) {
 const BOMB_AMBER = 0xffc94d;
 function bombMult() { return 1 + 0.8 * (state.aura / 100); }
 function plantHint() {
-  if (state.plant.cd > 0) return 'Plant cooling';
-  if (state.plant.active) return 'Planting';
-  return 'Tap points ' + state.plant.left + ' left';
+  if (state.plant.left <= 0) return 'Dots refilling';
+  if (state.plant.active || state.plant.queue.length) return 'Planting, ' + state.plant.left + ' dots left';
+  return 'Tap points, ' + state.plant.left + ' dots';
 }
 function makeBomb(pos, opts) {
   opts = opts || {};
   const g = new THREE.Group();
   const body = new THREE.Mesh(new THREE.SphereGeometry(opts.big ? 0.62 : 0.34, 18, 14),
-    new THREE.MeshStandardMaterial({ color: 0x23263a, roughness: 0.55, metalness: 0.25 }));
+    new THREE.MeshStandardMaterial({ color: 0x3a2f1a, roughness: 0.5, metalness: 0.25, emissive: 0xcc8f1a, emissiveIntensity: 0.38 }));
   body.position.y = opts.big ? 0.62 : 0.36;
   body.castShadow = true;
   g.add(body);
@@ -3399,7 +3772,9 @@ function makeBomb(pos, opts) {
 function clearBombs() {
   state.bombs.forEach(b => scene.remove(b.group));
   state.bombs = [];
-  state.plant = { queue: [], active: false, cd: 0, left: 4, target: null };
+  if (state.plant && state.plant.markers) state.plant.markers.forEach(m => scene.remove(m));
+  state.plant = { queue: [], active: false, cd: 0, left: 4, target: null,
+    refillT: 0, refillEvery: 2.2, pauseT: 0, markers: [] };
   state.swapCd = 0;
 }
 function explodeBomb(bomb) {
@@ -3417,15 +3792,13 @@ function explodeBomb(bomb) {
       damageEnemy(e, dmg, { knock: 5, big: true, color: BOMB_AMBER });
     }
   });
-  destructibles.forEach(d => {
+  activeDestructibles().forEach(d => {
     if (!d.dead && d.pos.distanceTo(bomb.pos) < bomb.radius + d.spec.radius) {
       damageDestructible(d, bomb.damage * 0.9, { big: true,
         at: d.pos.clone().add(new THREE.Vector3(0, d.spec.height * 0.5, 0)) });
     }
   });
-  if (player.pos.distanceTo(bomb.pos) < bomb.radius * 0.72) {
-    hurtPlayer(bomb.big ? 22 : 14, bomb.pos);
-  }
+  /* Own bombs never hurt the orb. The blast is for shapes and props. */
   scene.remove(bomb.group);
 }
 function blinkStreak(a, b) {
@@ -3443,18 +3816,28 @@ function blinkStreak(a, b) {
   burst(b.clone().setY(0.9), 0xffffff, 8, 2.4, 0.09, 0.35);
 }
 function swapTap(x, y) {
-  if (state.swapCd > 0 || state.screen !== 'game' || state.dialogue || state.auraCharging) return false;
-  if (state.aura >= 100) return triggerNuke();
-  const info = targetAtScreen(x, y);
-  if (!info || info.kind !== 'enemy' || info.enemy.dead) return false;
-  const e = info.enemy;
+  if (state.screen !== 'game' || state.dialogue || state.auraCharging) return false;
+  if (state.swapCd > 0) return true;
+  const e = enemyAtScreen(x, y, 155);
+  if (!e || e.dead) {
+    /* Miss keeps Swap armed, no cooldown, small clear feedback. */
+    const gp = groundPointAtScreen(x, y);
+    ringFx(gp, BOMB_AMBER, 1.1, 0.35);
+    els.abilityStatus.textContent = 'Tap a shape';
+    return false;
+  }
   const oldPlayer = player.pos.clone();
   const oldEnemy = e.pos.clone();
   blinkStreak(oldPlayer, oldEnemy);
   if (e.spec.boss) {
-    /* Boss resists: orb blinks to the boss side, bomb stays behind */
-    const dir = oldPlayer.clone().sub(oldEnemy).setY(0).normalize();
+    /* Boss resists being moved: orb blinks to the boss side,
+       bomb stays where the orb was. Still instant and responsive. */
+    const dir = oldPlayer.clone().sub(oldEnemy).setY(0);
+    if (dir.lengthSq() < 0.01) dir.set(0, 0, 1);
+    dir.normalize();
     player.pos.copy(oldEnemy).addScaledVector(dir, e.spec.radius + 1.7).setY(0);
+    player.pos.x = THREE.MathUtils.clamp(player.pos.x, -ARENA.x, ARENA.x);
+    player.pos.z = THREE.MathUtils.clamp(player.pos.z, ARENA.zMin, ARENA.zMax);
     makeBomb(oldPlayer, { timer: 1.0, kind: 'swap', attached: null,
       damage: 85 * bombMult(), radius: 3.1 + state.aura * 0.01 });
   } else {
@@ -3462,71 +3845,106 @@ function swapTap(x, y) {
     e.pos.set(oldPlayer.x, e.spec.hover, oldPlayer.z);
     e.home.copy(e.pos);
     e.vel.set(0, 0, 0);
+    /* Bomb rides on the enemy in its new position. */
     makeBomb(e.pos.clone(), { timer: 1.0, kind: 'swap', attached: e,
       damage: 85 * bombMult(), radius: 3.1 + state.aura * 0.01 });
   }
   player.vel.set(0, 0, 0);
   player.attackT = 1;
-  player.iframes = Math.max(player.iframes, 0.5);
-  state.swapCd = 1.6;
+  player.iframes = Math.max(player.iframes, 0.7);
+  state.swapCd = 0.65;
   sfx.special();
-  consumeAura(14);
+  consumeAura(10);
   updateAbilityButtons();
   return true;
 }
+function plantMarker(point) {
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.58, 28),
+    new THREE.MeshBasicMaterial({ color: BOMB_AMBER, transparent: true, opacity: 0.9,
+      side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(point.x, 0.09, point.z);
+  scene.add(ring);
+  return ring;
+}
 function plantTap(x, y) {
   const plant = state.plant;
-  if (plant.cd > 0 || state.screen !== 'game' || state.dialogue || state.auraCharging) return false;
-  if (plant.left <= 0) return false;
+  if (state.screen !== 'game' || state.dialogue || state.auraCharging) return false;
+  if (plant.left <= 0) {
+    updateAbilityButtons();
+    return true;
+  }
+  const zone = currentZone();
   const point = groundPointAtScreen(x, y).setY(0);
-  point.x = THREE.MathUtils.clamp(point.x, -ARENA.x, ARENA.x);
-  point.z = THREE.MathUtils.clamp(point.z, ARENA.zMin, ARENA.zMax);
+  point.x = THREE.MathUtils.clamp(point.x, -ARENA.x + 0.5, ARENA.x - 0.5);
+  /* Stay inside the open area. A point past the gate is pulled to
+     the gate line, so the blast can always reach it. */
+  const zMin = state.level.phase === 'advance' ? ARENA.zMin + 0.5 : zone.zNorth + 0.65;
+  point.z = THREE.MathUtils.clamp(point.z, zMin, Math.min(ARENA.zMax - 0.5, zone.zSouth + 3.5));
   plant.queue.push(point);
+  plant.markers.push(plantMarker(point));
   plant.left--;
   plant.active = true;
+  ringFx(point, BOMB_AMBER, 1.2, 0.35);
+  sfx.blip(980);
   updateAbilityButtons();
   return true;
 }
 function updatePlant(dt) {
   const plant = state.plant;
-  plant.cd = Math.max(0, plant.cd - dt);
-  if (plant.cd <= 0 && !plant.active && plant.left < 4 && state.bombs.length === 0) {
-    plant.left = 4;
+  plant.cd = 0;
+  /* Dots refill one by one on a timer, even after partial use,
+     even while bombs are still blinking. No hard lockout. */
+  if (plant.left < 4) {
+    plant.refillT += dt;
+    if (plant.refillT >= plant.refillEvery) {
+      plant.refillT = 0;
+      plant.left = Math.min(4, plant.left + 1);
+      if (state.ability === 'plant') sfx.blip(1240);
+      updateAbilityButtons();
+    }
+  } else {
+    plant.refillT = 0;
   }
   if (!plant.active) return;
+  if (plant.pauseT > 0) {
+    plant.pauseT -= dt;
+    return;
+  }
   if (!plant.target) {
     if (!plant.queue.length) {
       plant.active = false;
-      plant.cd = 3.2;
       updateAbilityButtons();
       return;
     }
-    /* leave a bomb where the orb stands, then dash to the point */
-    makeBomb(player.pos.clone(), { timer: 1.5, kind: 'plant',
-      damage: 55 * bombMult(), radius: 2.7 + state.aura * 0.009 });
-    consumeAura(7);
     plant.target = plant.queue.shift();
+    const marker = plant.markers.shift();
+    if (marker) scene.remove(marker);
+    blinkStreak(player.pos.clone(), plant.target.clone());
     sfx.dash();
   }
   const to = plant.target.clone().sub(player.pos).setY(0);
   const dist = to.length();
-  const step = 19 * dt;
-  if (dist <= Math.max(step, 0.25)) {
-    player.pos.copy(plant.target);
+  const step = 30 * dt;
+  if (dist <= Math.max(step, 0.3)) {
+    player.pos.copy(plant.target).setY(0);
+    /* One bomb per tapped point, planted on arrival. */
+    makeBomb(player.pos.clone(), { timer: 1.45, kind: 'plant',
+      damage: 58 * bombMult(), radius: 2.8 + state.aura * 0.009 });
+    consumeAura(6);
+    player.attackT = 1;
+    player.iframes = Math.max(player.iframes, 0.45);
+    ringFx(player.pos, BOMB_AMBER, 1.5, 0.4);
     plant.target = null;
+    plant.pauseT = plant.queue.length ? 0.09 : 0;
     if (!plant.queue.length) {
-      /* final point gets its bomb too */
-      makeBomb(player.pos.clone(), { timer: 1.5, kind: 'plant',
-        damage: 55 * bombMult(), radius: 2.7 + state.aura * 0.009 });
-      consumeAura(7);
       plant.active = false;
-      plant.cd = 3.2;
-      updateAbilityButtons();
     }
+    updateAbilityButtons();
   } else {
     player.pos.addScaledVector(to.normalize(), step);
     player.facing = Math.atan2(to.x, to.z);
-    if (Math.random() < dt * 30) {
+    if (Math.random() < dt * 34) {
       emberFx(player.pos.clone().add(new THREE.Vector3(0, 0.5, 0)),
         new THREE.Vector3(0, 0.6, 0), 0.07, 0.4, BOMB_AMBER);
     }
@@ -3558,7 +3976,7 @@ function updateBombs(dt) {
     const bomb = state.bombs[i];
     bomb.t -= dt;
     if (bomb.attached && !bomb.attached.dead) {
-      bomb.pos.set(bomb.attached.pos.x, 0, bomb.attached.pos.z);
+      bomb.pos.set(bomb.attached.pos.x, bomb.attached.pos.y + 0.45, bomb.attached.pos.z);
     }
     const blinkRate = bomb.t < 0.35 ? 22 : 9;
     const on = Math.sin(state.time * blinkRate) > 0;
@@ -3589,13 +4007,13 @@ function updateHud() {
   els.hpFill.classList.toggle('low', pct < 32);
   els.hpName.textContent = player.cfg.name + ' HP';
   els.timer.textContent = fmtTime(state.timer);
-  els.wave.textContent = 'Level 1 · ' + currentZone().name;
+  els.wave.textContent = 'Level ' + state.level.id + ' · ' + currentZone().name;
   els.leftCount.textContent = enemies.filter(e => !e.dead).length;
   const boss = enemies.filter(e => !e.dead && e.spec.boss)
     .sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0];
   if (boss && state.screen === 'game') {
     els.bossWrap.classList.remove('hidden');
-    els.bossName.textContent = boss.type === 'boss' ? 'The Warden' : 'The Keeper';
+    els.bossName.textContent = currentZone().bossName || (boss.type === 'boss' ? 'The Warden' : 'The Keeper');
     els.bossFill.style.width = Math.max(0, boss.hp / boss.maxHp * 100) + '%';
   } else {
     els.bossWrap.classList.add('hidden');
@@ -3611,7 +4029,7 @@ function updateAbilityButtons() {
   const swapName = document.getElementById('swap-name');
   if (swapName) swapName.textContent = state.aura >= 100 && player.cfg.id === 'orb3' ? 'Nuke' : 'Swap';
   const pips = document.getElementById('plant-pips');
-  if (pips) pips.textContent = '●'.repeat(Math.max(0, state.plant.left)) + '○'.repeat(Math.max(0, 4 - state.plant.left));
+  if (pips) { const refilling = state.plant.left < 4 && state.plant.refillT > state.plant.refillEvery * 0.45 ? 1 : 0; pips.textContent = '●'.repeat(Math.max(0, state.plant.left)) + (refilling ? '◐' : '') + '○'.repeat(Math.max(0, 4 - state.plant.left - refilling)); }
   els.abilityStatus.textContent = labels[state.ability] || '';
   const pulse = els.abilityBtns.pulse;
   pulse.style.setProperty('--cd', state.specials[0].cd > 0 ? state.specials[0].cd / state.specials[0].max : 0);
@@ -3644,31 +4062,45 @@ function showScreen(name) {
   updateSpecialButtons();
 }
 function refreshLevelCards() {
-  const note1 = $('level-1-note'), note2 = $('level-2-note'), card2 = $('level-2-card');
+  const note1 = $('level-1-note'), note2 = $('level-2-note'), note3 = $('level-3-note');
+  const card2 = $('level-2-card'), card3 = $('level-3-card');
   if (progress.level1Cleared) {
     note1.textContent = 'Cleared in ' + fmtTime(progress.bestTime) + '. Play it again any time.';
-    note2.textContent = 'Open soon. The shapes are hiding in the park.';
     card2.classList.remove('locked');
+    note2.textContent = progress.level2Cleared
+      ? 'Cleared in ' + fmtTime(progress.bestTime2) + '. Play it again any time.'
+      : 'The shapes fled to the park. Take back the playground and pond.';
   } else {
     note1.textContent = 'The shapes took the school. Push in and take it back.';
     note2.textContent = 'Locked. Clear the School Grounds first.';
     card2.classList.add('locked');
   }
+  if (progress.level2Cleared) {
+    card3.classList.remove('locked');
+    note3.textContent = 'Open soon. The shapes fled to the city street.';
+  } else {
+    card3.classList.add('locked');
+    note3.textContent = 'Locked. Clear The Park first.';
+  }
 }
-function startGame() { startLevel(); }
-function startLevel() {
+function startGame() { startLevel(1); }
+function startLevel(levelId) {
   ensureAudio();
+  const id = levelId || state.level.id || 1;
+  state.level.id = id;
+  setArenaForLevel(id);
   player.cfg = CHARACTERS[selectedIndex];
   setPlayerModel();
   setCompanions();
-  resetPlayer();
+  const start = currentLevel().start;
+  resetPlayer(start.x, start.z);
   resetDestructibles();
   state.timer = 0;
   state.running = false;
   state.ability = player.cfg.abilities[0]; state.fireCd = 0;
   state.aura = 0; state.auraCharging = false; state.auraTier = 0; state.auraFull = false;
   clearMagnet(); clearBombs();
-  state.level = { zone: 0, waveInZone: 0, phase: 'intro', shapesCleared: 0 };
+  state.level = { id, zone: 0, waveInZone: 0, phase: 'intro', shapesCleared: 0 };
   state.dialogue = null;
   els.dialogue.classList.add('hidden');
   showScreen('game');
@@ -3696,25 +4128,42 @@ function onLevelClear() {
   if (state.screen !== 'game') return;
   state.running = false;
   state.level.phase = 'clear';
-  progress.level1Cleared = true;
-  if (!progress.bestTime || state.timer < progress.bestTime) {
-    progress.bestTime = Math.round(state.timer);
+  const id = state.level.id;
+  if (id === 1) {
+    progress.level1Cleared = true;
+    if (!progress.bestTime || state.timer < progress.bestTime) progress.bestTime = Math.round(state.timer);
+  } else if (id === 2) {
+    progress.level2Cleared = true;
+    if (!progress.bestTime2 || state.timer < progress.bestTime2) progress.bestTime2 = Math.round(state.timer);
   }
   saveProgress();
   sfx.clear();
   showScreen('clear');
   els.banner.classList.remove('hidden');
-  els.bannerTitle.textContent = 'School safe';
-  els.bannerText.textContent = 'Level 1 clear in ' + fmtTime(state.timer) + '. ' +
-    state.level.shapesCleared + ' shapes cleared. Level 2, The Park, is open soon.';
+  els.bannerTitle.textContent = currentLevel().clearTitle;
+  els.bannerText.textContent = 'Level ' + id + ' clear in ' + fmtTime(state.timer) + '. ' +
+    state.level.shapesCleared + ' shapes cleared. ' +
+    (id === 1 ? 'The shapes fled to the park.' : 'The shapes fled toward the city street.');
   els.bannerMenu.innerHTML = '';
+  const next = document.createElement('button');
+  next.className = 'big-btn'; next.id = 'banner-next';
+  if (id === 1) {
+    next.textContent = 'Next, Level 2 The Park';
+    next.onclick = () => { sfx.tap(); startLevel(2); };
+  } else {
+    next.textContent = 'Next, Level 3 City Street';
+    next.onclick = () => {
+      sfx.tap();
+      els.bannerText.textContent = 'City Street is open soon. The shapes are waiting there.';
+    };
+  }
   const replay = document.createElement('button');
-  replay.className = 'big-btn'; replay.textContent = 'Replay Level 1';
-  replay.onclick = () => { sfx.tap(); startLevel(); };
+  replay.className = 'big-btn secondary'; replay.textContent = 'Replay Level ' + id;
+  replay.onclick = () => { sfx.tap(); startLevel(id); };
   const home = document.createElement('button');
   home.className = 'big-btn secondary'; home.textContent = 'Home';
   home.onclick = () => { sfx.tap(); goHome(); };
-  els.bannerMenu.append(replay, home);
+  els.bannerMenu.append(next, replay, home);
 }
 function onGameOver() {
   state.running = false;
@@ -3729,7 +4178,7 @@ function onGameOver() {
   retry.onclick = () => { sfx.tap(); retryZone(); };
   const restart = document.createElement('button');
   restart.className = 'big-btn secondary'; restart.textContent = 'Restart level';
-  restart.onclick = () => { sfx.tap(); startLevel(); };
+  restart.onclick = () => { sfx.tap(); startLevel(state.level.id); };
   const home = document.createElement('button');
   home.className = 'big-btn secondary'; home.textContent = 'Home';
   home.onclick = () => { sfx.tap(); goHome(); };
@@ -3740,6 +4189,8 @@ function goHome() {
   state.dialogue = null;
   els.dialogue.classList.add('hidden');
   clearEnemies();
+  state.level.id = 1;
+  setArenaForLevel(1);
   resetDestructibles();
   resetPlayer();
   player.cfg = CHARACTERS[selectedIndex];
@@ -3786,11 +4237,16 @@ $('toggle-vocals').onclick = () => { settings.vocals = !settings.vocals; saveSet
 /* Navigation */
 $('btn-start').onclick = () => { ensureAudio(); sfx.tap(); refreshLevelCards(); showScreen('levels'); };
 $('levels-back').onclick = () => { sfx.tap(); showScreen('home'); };
-$('level-1-card').onclick = () => { sfx.tap(); startLevel(); };
+$('level-1-card').onclick = () => { sfx.tap(); startLevel(1); };
 $('level-2-card').onclick = () => {
   sfx.tap();
   if (!progress.level1Cleared) return;
-  $('level-2-note').textContent = 'The park is being built. The shapes are waiting.';
+  startLevel(2);
+};
+$('level-3-card').onclick = () => {
+  sfx.tap();
+  if (!progress.level2Cleared) return;
+  $('level-3-note').textContent = 'City Street is open soon. The shapes are waiting there.';
 };
 $('btn-select').onclick = () => { ensureAudio(); sfx.tap(); buildCards(); showScreen('select'); };
 $('btn-settings').onclick = () => { ensureAudio(); sfx.tap(); syncToggles(); showScreen('settings'); };
@@ -3800,7 +4256,7 @@ $('settings-back').onclick = () => { sfx.tap(); showScreen('home'); };
 $('settings-done').onclick = () => { sfx.tap(); showScreen('home'); };
 $('pause-btn').onclick = () => { if (state.screen === 'game' && !state.dialogue) { sfx.tap(); showScreen('pause'); } };
 $('pause-resume').onclick = () => { sfx.tap(); showScreen('game'); };
-$('pause-restart').onclick = () => { sfx.tap(); startLevel(); };
+$('pause-restart').onclick = () => { sfx.tap(); startLevel(state.level.id); };
 $('pause-home').onclick = () => { sfx.tap(); goHome(); };
 els.abilityBtns.fireball.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('fireball'); });
 els.abilityBtns.slash.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); sfx.tap(); armAbility('slash'); });
@@ -3848,6 +4304,7 @@ function enemyAtScreen(x, y, forgivingPx) {
 const movePointer = { id: null, startX: 0, startY: 0, x: 0, y: 0, startT: 0, dashed: false };
 const attackPointer = { id: null, startX: 0, startY: 0, x: 0, y: 0, startT: 0, points: [], screenPoints: [], hitIds: new Set(), pathLen: 0 };
 const keys = {};
+const pendingPlantTaps = new Map();
 let lastTapKey = { key: '', t: 0 };
 
 function tryDash(dirX) {
@@ -3858,21 +4315,54 @@ function tryDash(dirX) {
   player.facing = Math.atan2(dirX, 0.35);
   sfx.dash();
 }
+function startMovePointer(e, rect, y) {
+  movePointer.id = e.pointerId;
+  movePointer.startX = movePointer.x = e.clientX;
+  movePointer.startY = movePointer.y = e.clientY;
+  movePointer.startT = performance.now();
+  movePointer.dashed = false;
+  els.joystick.style.display = 'block';
+  els.joystick.style.left = (e.clientX - rect.left) + 'px';
+  els.joystick.style.top = y + 'px';
+  els.joystickNub.style.transform = 'translate(-50%,-50%)';
+}
 frame.addEventListener('pointerdown', e => {
   ensureAudio();
   if (state.screen !== 'game' || state.dialogue) return;
   const rect = frame.getBoundingClientRect();
   const y = e.clientY - rect.top;
-  if (y > rect.height * (2 / 3) && movePointer.id === null) {
-    movePointer.id = e.pointerId;
-    movePointer.startX = movePointer.x = e.clientX;
-    movePointer.startY = movePointer.y = e.clientY;
-    movePointer.startT = performance.now();
-    movePointer.dashed = false;
-    els.joystick.style.display = 'block';
-    els.joystick.style.left = (e.clientX - rect.left) + 'px';
-    els.joystick.style.top = y + 'px';
-    els.joystickNub.style.transform = 'translate(-50%,-50%)';
+  const bottom = y > rect.height * (2 / 3);
+  if (state.auraCharging) {
+    if (bottom && movePointer.id === null) startMovePointer(e, rect, y);
+    return;
+  }
+  /* Armed tap abilities work anywhere on screen, including the
+     bottom third where shapes near the orb appear. Every finger
+     counts, so plant points can be tapped together or fast. */
+  if (state.ability === 'plant') {
+    if (bottom && movePointer.id === null) {
+      /* A quick bottom tap plants. A drag becomes the joystick. */
+      pendingPlantTaps.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() });
+      startMovePointer(e, rect, y);
+    } else {
+      plantTap(e.clientX, e.clientY);
+    }
+    return;
+  }
+  if (state.ability === 'swap') {
+    const done = swapTap(e.clientX, e.clientY);
+    if (!done && bottom && movePointer.id === null) startMovePointer(e, rect, y);
+    return;
+  }
+  if (state.ability === 'magnetize') { magnetTap(e.clientX, e.clientY); return; }
+  if (state.ability === 'fireball') {
+    const info = targetAtScreen(e.clientX, e.clientY) ||
+      { kind: 'point', pos: groundPointAtScreen(e.clientX, e.clientY) };
+    fireFireball(info, false);
+    return;
+  }
+  if (bottom && movePointer.id === null) {
+    startMovePointer(e, rect, y);
   } else if (attackPointer.id === null) {
     attackPointer.id = e.pointerId;
     attackPointer.startX = attackPointer.x = e.clientX;
@@ -3882,20 +4372,15 @@ frame.addEventListener('pointerdown', e => {
     attackPointer.hitIds = new Set();
     attackPointer.screenPoints = [{ x: e.clientX - rect.left, y: e.clientY - rect.top }];
     attackPointer.points = [groundPointAtScreen(e.clientX, e.clientY)];
-    if (state.auraCharging) return;
     if (state.ability === 'slash') beginSwipe(e.clientX - rect.left, e.clientY - rect.top);
-    if (state.ability === 'fireball') {
-      const info = targetAtScreen(e.clientX, e.clientY) ||
-        { kind: 'point', pos: groundPointAtScreen(e.clientX, e.clientY) };
-      fireFireball(info, false);
-    }
-    if (state.ability === 'magnetize') magnetTap(e.clientX, e.clientY);
-    if (state.ability === 'swap') swapTap(e.clientX, e.clientY);
-    if (state.ability === 'plant') plantTap(e.clientX, e.clientY);
   }
 });
 frame.addEventListener('pointermove', e => {
   const rect = frame.getBoundingClientRect();
+  const pending = pendingPlantTaps.get(e.pointerId);
+  if (pending && Math.hypot(e.clientX - pending.x, e.clientY - pending.y) > 14) {
+    pendingPlantTaps.delete(e.pointerId);
+  }
   if (e.pointerId === movePointer.id) {
     const dx = e.clientX - movePointer.startX;
     const dy = e.clientY - movePointer.startY;
@@ -3940,6 +4425,15 @@ frame.addEventListener('pointermove', e => {
   }
 });
 function endPointer(e) {
+  const pending = pendingPlantTaps.get(e.pointerId);
+  if (pending) {
+    pendingPlantTaps.delete(e.pointerId);
+    if (performance.now() - pending.t < 450 &&
+        Math.hypot(e.clientX - pending.x, e.clientY - pending.y) <= 14 &&
+        state.ability === 'plant' && state.screen === 'game' && !state.dialogue) {
+      plantTap(pending.x, pending.y);
+    }
+  }
   if (e.pointerId === movePointer.id) {
     movePointer.id = null;
     els.joystick.style.display = 'none';
@@ -4108,7 +4602,7 @@ function updatePlayer(dt) {
       player.facing += diff * Math.min(1, dt * 14);
     }
   }
-  if (!state.plant.active) player.pos.addScaledVector(player.vel, dt);
+  if (!state.plant.active || !state.plant.target) player.pos.addScaledVector(player.vel, dt);
   player.pos.x = THREE.MathUtils.clamp(player.pos.x, -ARENA.x, ARENA.x);
   player.pos.z = THREE.MathUtils.clamp(player.pos.z, ARENA.zMin, ARENA.zMax);
   if (state.level.phase === 'fight') {
@@ -4330,7 +4824,7 @@ function updateProjectiles(dt) {
             damageEnemy(e, p.damage * 0.45, { knock: 1.6, color: 0xff8a35 });
           }
         });
-        destructibles.forEach(d => {
+        activeDestructibles().forEach(d => {
           if (!d.dead && d !== info.prop && d.pos.distanceTo(targetPos) < p.splash + d.spec.radius) {
             damageDestructible(d, p.damage * 0.5, { at: targetPos });
           }
@@ -4346,7 +4840,7 @@ function updateProjectiles(dt) {
             damageEnemy(e, p.damage, { knock: 4, big: p.big });
           }
         });
-        destructibles.forEach(d => {
+        activeDestructibles().forEach(d => {
           if (!d.dead && d.pos.distanceTo(targetPos) < p.splash + d.spec.radius) {
             damageDestructible(d, p.damage * 0.8, { big: p.big, at: targetPos });
           }
@@ -4541,7 +5035,7 @@ window.__game = {
   get bystanders() { return bystanders; },
   get projectiles() { return projectiles; },
   startGame, startLevel, retryZone, selectCharacter, showScreen, doSpecial, tryDash, armAbility,
-  advanceDialogue, endDialogue, currentZone, STORY, LEVEL1, progress, hurtPlayer, beatLines,
+  advanceDialogue, endDialogue, currentZone, currentLevel, STORY, LEVEL1, LEVEL2, LEVELS, progress, hurtPlayer, beatLines, activeDestructibles,
   magnetTap, clearMagnet, auraMult, startAuraCharge, stopAuraCharge, swapTap, plantTap, triggerNuke,
   get bombs() { return state.bombs; },
   get magnet() { return state.magnet; },

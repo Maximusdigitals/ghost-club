@@ -20,8 +20,9 @@ A progressing level, not waves. About 5 minutes normal, about 3 skilled.
 Journey north through zones: The Gate, The Court, Classroom Blocks, The
 Keeper (mini boss), School Steps, The Warden (main boss). Clear a zone, the
 white gate line opens, objective line tells you where to push. Level clear
-screen shows time and shapes cleared, Level 2 The Park teaser unlocks, and
-progress plus best time save in localStorage. Death retries the current zone.
+screen shows time and shapes cleared, primary button goes Next to Level 2
+The Park, with Replay and Home secondary. Progress plus best times save in
+localStorage. Death retries the current zone.
 
 Story: solid shapes are taking over places people love, one location at a
 time, all in the same city. Each orb has their own arc; crossover levels
@@ -44,12 +45,18 @@ live in the `STORY` data in `index.html`, easy to rewrite.
   together; farther apart means a harder smash. Enemy to enemy, enemy to
   prop, prop to prop, or enemy to a ground anchor. Heavy buildings anchor,
   bosses drag slow and take reduced collision damage.
-- Swap-Bomber (amber, crystal): Swap trades places with a monster and leaves
-  a blinking bomb on it (bosses resist: orb blinks to their side, bomb stays
-  where the orb was, boss bomb damage reduced). Plant: tap up to 4 points,
-  the orb dashes point to point leaving blinking bombs, counter pips on the
-  icon, then cooldown. At full aura the Swap icon becomes Nuke: a giant bomb
-  at the field centre, wide shockwave, consumes all aura.
+- Swap-Bomber (amber, crystal): Swap trades places with a monster instantly
+  and leaves a blinking bomb on it in its new position, exploding in about
+  1 second (bosses resist: orb blinks to their side, bomb stays where the
+  orb was, boss bomb damage reduced). Tap targeting is forgiving and props
+  never steal a swap tap. Plant: 4 dots on the icon. Tap points on the map,
+  several fast or together, they queue. The orb blasts to each point in
+  order and leaves one bomb at each point, exploding about 1.5 seconds
+  after planting. Each jump spends one dot. Dots refill one by one on a
+  timer even after partial use, with a half dot showing refill progress.
+  No hard lockout. Own bombs never hurt the orb. At full aura the Swap icon
+  becomes Nuke: a giant bomb at the field centre, wide shockwave, consumes
+  all aura.
 - Pulse for every orb: shockwave ring and particles in the orb colour,
   knockback focused, modest damage, cooldown.
 - Aura energy: hold the energy ball button to charge. Aura flames rise in
@@ -63,8 +70,15 @@ live in the `STORY` data in `index.html`, easy to rewrite.
 - Real 3D school field at dusk: court as one area, grass, paths, parking
   edge, classroom blocks, sheds, school building with clock tower, lamps,
   trees, fences. 31 destructible school props with cracks, leaning, smoke,
-  rubble. Prop system is scene sets: park gets swings and toys later, city
-  gets parked cars and buildings.
+  rubble.
+- Level 2 The Park: Park Gate, Playground, Pond Edge, Tree Grove mini boss
+  (Grove Keeper), Picnic Grounds, Bandstand main boss (Bandstand Warden).
+  Magnet lead arc, playable with any orb, intro and outro shift by orb,
+  shapes flee toward the city street at the end. Destructible swings, slide,
+  seesaws, toy crates, fountains, benches, bins, picnic tables, trees,
+  lamps, cones and planters. Smaller chess piece kids flee near the
+  playground and pond. Clear screen goes Next to Level 3 City Street
+  (teaser), Replay, Home.
 - Enemies are solid opaque shapes: flying pyramids, tumbling tetrahedrons,
   stomping cubes, octahedron Keeper, spiked dodecahedron Warden. No damage
   numbers. Thin health bars appear on damage then fade; boss bars stay.
@@ -75,7 +89,9 @@ live in the `STORY` data in `index.html`, easy to rewrite.
 ## Controls
 
 - Bottom third: invisible joystick, hold and drag to move, flick to dash.
-- Top two thirds: tap or draw per armed ability icon on the right.
+- Armed tap abilities work anywhere on screen, bottom included, so shapes
+  near the orb can be tapped. With Plant armed, a quick bottom tap plants
+  a point and a bottom drag still moves. Slash drawing stays top two thirds.
 - Hold the Aura ball to charge. Desktop: WASD, mouse, 1 and 2 arm powers,
   3 Pulse, hold C for aura, Shift or double tap A/D to dash, Esc pause.
 - Settings: Sound and Vocals toggles saved; vocals gates dialogue blips.
@@ -83,18 +99,21 @@ live in the `STORY` data in `index.html`, easy to rewrite.
 ## Placeholder vs real
 
 Placeholder: title (Ghost Club), orb looks, all balance numbers, story lines,
-Level 2 Park (teaser only). Real: layout, controls, level progression,
+Level 3 City Street (teaser only). Real: layout, controls, level progression,
 dialogue system, unique power sets, aura, destructibles, bystanders, saves.
 
 ## Verify
 
     node verify.mjs
 
-Plays Level 1 end to end headless at 390x844 (test hooks for zone kills),
-checks intro dialogue advance and skip before play, zero dialogue or barks
-during zones and boss fights, outro dialogue before the clear screen,
-crossover variants, icon sets per orb,
-aura charging, magnetize distance scaling and prop pairing, pulse knockback,
-swap, plant and nuke, bosses in order, level clear and saved progress, no
-damage numbers, zero console errors. Screenshots land in `screenshots/`.
+Plays Level 1 and Level 2 end to end headless at 390x844 (test hooks for
+zone kills), checks intro dialogue before play, zero dialogue or barks
+during zones and boss fights in both levels, outro before clear screens,
+Next Level 2 button starting the Park intro, park zones and bosses in
+order, crossover variants, icon sets per orb, aura charging, magnetize
+distance scaling and prop pairing, pulse knockback, bottom-screen swap
+with a prop in the way, swap again after cooldown, plant 4 queued points
+leaving 4 bombs, partial plant use refilling dot by dot back to 4,
+joystick drag while Plant is armed, nuke, saved progress, no damage
+numbers, zero console errors. Screenshots land in `screenshots/`.
 Phone gesture feel and real pacing still need Maxwell's playtest.
