@@ -26,11 +26,14 @@ progress plus best time save in localStorage. Death retries the current zone.
 Story: solid shapes are taking over places people love, one location at a
 time, all in the same city. Each orb has their own arc; crossover levels
 bring them to the same place. Level 1 is the first crossover: all three
-arrive at the school gate for different reasons. Short talk beats between
-zones, bosses speak, a student warns and thanks you, ending hooks the Park.
-Opening and clear dialogue shift by picked orb. No orb names yet: UI and
-dialogue use power labels. Story bible: `STORY.md`. All lines live in the
-`STORY` data in `index.html`, easy to rewrite.
+arrive at the school gate for different reasons. Story only before and
+after the level: intro talk at the gate (warnings about the court,
+classrooms, Keeper and Warden folded in), then pure play with no dialogue
+boxes, pauses or barks, then outro talk after the Warden falls, with the
+shapes fleeing to the Park. Intro and outro shift by picked orb. Death
+retry goes straight back to the zone with no story replay. No orb names
+yet: UI and dialogue use power labels. Story bible: `STORY.md`. All lines
+live in the `STORY` data in `index.html`, easy to rewrite.
 
 ## Orbs and powers (unique sets, icons change per orb)
 
@@ -88,7 +91,9 @@ dialogue system, unique power sets, aura, destructibles, bystanders, saves.
     node verify.mjs
 
 Plays Level 1 end to end headless at 390x844 (test hooks for zone kills),
-checks dialogue advance and skip, crossover variants, icon sets per orb,
+checks intro dialogue advance and skip before play, zero dialogue or barks
+during zones and boss fights, outro dialogue before the clear screen,
+crossover variants, icon sets per orb,
 aura charging, magnetize distance scaling and prop pairing, pulse knockback,
 swap, plant and nuke, bosses in order, level clear and saved progress, no
 damage numbers, zero console errors. Screenshots land in `screenshots/`.

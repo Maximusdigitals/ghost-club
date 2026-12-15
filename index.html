@@ -221,20 +221,13 @@
   #charge-ring { position:absolute; z-index:6; width:66px; height:66px; border-radius:50%; pointer-events:none;
     border:2px solid rgba(255,255,255,.9); box-shadow:0 0 18px rgba(255,255,255,.45);
     transform:translate(-50%,-50%) scale(.4); display:none; }
-  /* ---------- Objective, bark, dialogue, levels ---------- */
+  /* ---------- Objective, dialogue, levels ---------- */
   #objective { position:absolute; top:calc(82px + env(safe-area-inset-top)); left:50%;
     transform:translateX(-50%); z-index:8; pointer-events:none; white-space:nowrap;
     font-size:12.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
     color:rgba(246,247,255,.95); padding:7px 16px; border-radius:999px;
     background:rgba(10,13,40,.55); border:1px solid rgba(235,238,255,.22);
     text-shadow:0 1px 8px rgba(0,0,0,.85); }
-  #bark { position:absolute; left:50%; bottom:37%; transform:translateX(-50%) translateY(6px);
-    z-index:8; pointer-events:none; max-width:calc(100% - 90px); text-align:center;
-    font-size:13.5px; font-weight:700; color:#fff; padding:8px 16px; border-radius:999px;
-    background:rgba(10,13,40,.68); border:1px solid rgba(235,238,255,.25);
-    opacity:0; transition:opacity .35s ease, transform .35s ease; }
-  #bark.show { opacity:1; transform:translateX(-50%) translateY(0); }
-  #bark b { font-weight:900; }
   #dialogue { position:absolute; left:14px; right:14px;
     bottom:calc(16px + env(safe-area-inset-bottom)); z-index:12; cursor:pointer;
     border-radius:20px; padding:16px 18px 14px;
@@ -295,7 +288,6 @@
       <button id="pause-btn" aria-label="Pause">| |</button>
     </div>
     <div id="objective" class="hidden">Clear the gate</div>
-    <div id="bark"></div>
     <div id="boss-bar-wrap" class="hidden">
       <div id="boss-name">Boss</div>
       <div id="boss-bar"><div id="boss-fill"></div></div>
@@ -494,49 +486,22 @@ const STORY = {
     keeper: { name: 'The Keeper', color: '#b9a8e8', voice: 180 },
     warden: { name: 'The Warden', color: '#e8a09a', voice: 130 }
   },
-  beats: {
-    court: [
-      { who: 'orb2', text: 'The court. They even took the court. Rude.' },
-      { who: 'orb3', text: 'Fast ones here. The triangles zigzag. Watch your feet.' },
-      { who: 'orb1', text: 'Draw your slash wide. Cut them off. Go.' }
-    ],
-    classroom: [
-      { who: 'kid', text: 'You came back. Careful past the classrooms. The big cubes do not move for anyone.' },
-      { who: 'orb3', text: 'Thank you. Get to the gate. It is clear now.' },
-      { who: 'orb2', text: 'Cubes. Flyers. A full set. Lovely.' },
-      { who: 'orb1', text: 'Charged slash breaks more than shapes. Use the buildings if you must.' }
-    ],
-    keeper: [
-      { who: 'keeper', text: 'STOP. No round things past this point.' },
-      { who: 'orb2', text: 'Round things. That is us. He means us.' },
-      { who: 'orb1', text: 'We are going to the school. Move, or be moved.' },
-      { who: 'keeper', text: 'Then roll, little balls. Roll and break.' },
-      { who: 'orb3', text: 'He spins. Hit him between turns. Together now.' }
-    ],
-    finalStretch: [
-      { who: 'orb3', text: 'The doors are just ahead. They know we are coming.' },
-      { who: 'orb2', text: 'Good. I hate sneaking. My halo gives us away anyway.' },
-      { who: 'orb1', text: 'Last push. Clear the steps.' }
-    ],
-    warden: [
-      { who: 'warden', text: 'So. The gate, the court, my keeper. All yours now.' },
-      { who: 'orb1', text: 'And the school next. Let the students go home.' },
-      { who: 'warden', text: 'Home is where the angles are, little orb. This place is mine.' },
-      { who: 'orb2', text: 'He talks like a fridge magnet. Hit him.' },
-      { who: 'orb3', text: 'Stay calm. Watch the ring. Dash through it.' }
-    ],
-  },
-  /* Crossover levels: each orb has their own arc, and crossover
-     beats shift by the orb you picked, so a replay shows their
-     side. Level 1 is the first crossover: three arrivals, one gate. */
+  /* Story placement: intro before play, pure play during the
+     level, outro after the clear. No dialogue interrupts a zone,
+     a boss fight, a retry, or a wave. Crossover beats shift by
+     the orb you picked, so a replay shows their side. Level 1
+     is the first crossover: three arrivals, one gate. */
   crossover: {
     level1: {
-      openingByOrb: {
+      introByOrb: {
         orb1: [
           { who: 'kid', text: 'Help. The shapes came at lunch. They took the whole school.' },
           { who: 'orb1', text: 'I heard from the court. This is my school. Nobody takes it while I can roll.' },
           { who: 'orb2', text: 'You called us. Try not to break the gate this time.' },
           { who: 'orb3', text: 'I came because the signs were old, and true. They are back.' },
+          { who: 'kid', text: 'Fast triangles at the court. Big cubes past the classrooms. They do not move for anyone.' },
+          { who: 'orb3', text: 'A Keeper guards the way in. He spins, and no round things pass him.' },
+          { who: 'orb2', text: 'And the Warden at the doors thinks home is where the angles are. Charming.' },
           { who: 'orb1', text: 'Fine. Slow where we must. Forward where we can. Gate first.' }
         ],
         orb2: [
@@ -544,19 +509,26 @@ const STORY = {
           { who: 'orb2', text: 'I swore I was done with this place. Then I heard the bell. Old habits.' },
           { who: 'orb1', text: 'You came back. Good. We need your magnets.' },
           { who: 'orb3', text: 'You care more than you say. It is why your feet brought you here.' },
-          { who: 'orb2', text: 'Tell anyone and I will deny it. Gate first. Fire far, slash close.' }
+          { who: 'kid', text: 'Fast triangles zigzag at the court. Flyers and big cubes wait past the classrooms.' },
+          { who: 'orb1', text: 'The Keeper blocks the way in. Round things do not pass. That means us.' },
+          { who: 'orb3', text: 'Past him, the Warden holds the doors. Watch his ring. Dash through it.' },
+          { who: 'orb2', text: 'Tell anyone I came back and I will deny it. Gate first.' }
         ],
         orb3: [
           { who: 'kid', text: 'Help. The shapes came at lunch. They took the whole school.' },
           { who: 'orb3', text: 'I know this pattern. I have seen their angles before. Long ago.' },
           { who: 'orb1', text: 'Then tell us how to beat them. Fast.' },
           { who: 'orb2', text: 'He will. In riddles. While we do the hitting.' },
-          { who: 'orb3', text: 'No riddles. Breathe. Clear the gate, and I will tell you what I can.' }
+          { who: 'kid', text: 'Triangles run the court. Cubes and flyers hold the classrooms.' },
+          { who: 'orb3', text: 'No riddles. The Keeper spins at the way in. Hit him between turns.' },
+          { who: 'orb1', text: 'Then the Warden at the doors. He says the school is his. It is not.' },
+          { who: 'orb3', text: 'Breathe. Clear the gate, and I will tell you what I can after.' }
         ]
       },
-      clearByOrb: {
+      outroByOrb: {
         orb1: [
           { who: 'warden', text: 'Enough. Enough. The school is yours. For now.' },
+          { who: 'orb2', text: 'The Keeper is in pieces, the Warden is backing off. Round things pass after all.' },
           { who: 'kid', text: 'They are leaving. Look. They are all rolling to the park.' },
           { who: 'orb1', text: 'We did it. And the gate is still standing. Mostly.' },
           { who: 'orb3', text: 'Control looks good on you.' },
@@ -564,6 +536,7 @@ const STORY = {
         ],
         orb2: [
           { who: 'warden', text: 'Enough. Enough. The school is yours. For now.' },
+          { who: 'orb1', text: 'Keeper down. Warden down. The doors are ours again.' },
           { who: 'kid', text: 'They are leaving. Look. They are all rolling to the park.' },
           { who: 'orb2', text: 'The park. My park. Of course they would go there.' },
           { who: 'orb1', text: 'You are staying for this one?' },
@@ -571,6 +544,7 @@ const STORY = {
         ],
         orb3: [
           { who: 'warden', text: 'Enough. Enough. The school is yours. For now.' },
+          { who: 'orb2', text: 'Keeper cracked, Warden quiet. I could get used to winning.' },
           { who: 'kid', text: 'They are leaving. Look. They are all rolling to the park.' },
           { who: 'orb3', text: 'They flee the same way they fled before. Toward green places.' },
           { who: 'orb1', text: 'Before? What are you not saying?' },
@@ -578,27 +552,6 @@ const STORY = {
         ]
       }
     }
-  },
-  barks: {
-    zoneClear: [
-      { who: 'orb1', text: 'Clear. Keep moving.' },
-      { who: 'orb2', text: 'Done. Next problem, please.' },
-      { who: 'orb3', text: 'Good. Breathe. Forward.' }
-    ],
-    moreShapes: [
-      { who: 'orb2', text: 'More of them. Of course there are more.' },
-      { who: 'orb1', text: 'Hold the line. They break like the rest.' },
-      { who: 'orb3', text: 'Stay together. One at a time.' }
-    ],
-    bossHalf: [
-      { who: 'orb1', text: 'He is cracking. Keep hitting him.' },
-      { who: 'orb2', text: 'Halfway. He looks tired. Good.' },
-      { who: 'orb3', text: 'Almost there. Do not rush.' }
-    ],
-    hurt: [
-      { who: 'orb2', text: 'Ow. That one counts as rude.' },
-      { who: 'orb3', text: 'Shake it off. You are fine.' }
-    ]
   }
 };
 
@@ -615,7 +568,6 @@ const LEVEL1 = {
     { id: 'gate', name: 'The Gate', objective: 'Clear the gate',
       advanceObjective: 'Push to the court', zNorth: 6.5, zSouth: 13,
       help: 'Tap Fire, then tap a shape. Bottom of the screen moves you.',
-      beat: 'opening',
       waves: [
         [['runner', -4, 8.6], ['runner', 4.5, 8.2], ['flyer', 0, 7.4]],
         [['flyer', -5.5, 7.6], ['runner', 5.5, 8.8], ['runner', -1.5, 7.2]]
@@ -623,7 +575,6 @@ const LEVEL1 = {
     { id: 'court', name: 'The Court', objective: 'Clear the court',
       advanceObjective: 'Push to the classrooms', zNorth: -1.5, zSouth: 6.5,
       help: 'Pick Slash, then draw across shapes. Quick lines cut fast.',
-      beat: 'court',
       waves: [
         [['runner', -5, 3.4], ['runner', 5, 2.8], ['flyer', -2, 0.8], ['flyer', 3.5, 0.2]],
         [['runner', -6.5, 1.6], ['runner', 6.5, 1.2], ['bulky', 0, -0.6], ['flyer', -3.5, -0.9]]
@@ -631,7 +582,6 @@ const LEVEL1 = {
     { id: 'classroom', name: 'Classroom Blocks', objective: 'Clear the classrooms',
       advanceObjective: 'Push past the classrooms', zNorth: -8.5, zSouth: -1.5,
       help: 'Slow long slash charges big. It breaks buildings too.',
-      beat: 'classroom',
       waves: [
         [['flyer', -6, -4.2], ['flyer', 6, -4.6], ['bulky', -3, -6.4], ['runner', 4, -6.8]],
         [['runner', -7, -5.6], ['runner', 7, -6.2], ['flyer', 0, -7.6], ['bulky', 3.5, -7.9]]
@@ -639,14 +589,12 @@ const LEVEL1 = {
     { id: 'keeper', name: 'The Keeper', objective: 'Defeat the Keeper',
       advanceObjective: 'Push to the school doors', zNorth: -13, zSouth: -8.5,
       help: 'Watch the ring. Dash out before it lands.',
-      beat: 'keeper',
       waves: [
         [['mini', 0, -11.6], ['flyer', -6.5, -10.6], ['flyer', 6.5, -10.6]]
       ] },
     { id: 'final', name: 'School Steps', objective: 'Clear the steps',
       advanceObjective: 'Face the Warden', zNorth: -16.2, zSouth: -13,
       help: 'Almost there. Keep moving, keep cutting.',
-      beat: 'finalStretch',
       waves: [
         [['runner', -5, -14.6], ['runner', 5, -14.6], ['bulky', 0, -15.4], ['flyer', -3, -15.8]],
         [['flyer', 4, -15.2], ['runner', -6.5, -15.6], ['bulky', 5.5, -15.9]]
@@ -654,7 +602,6 @@ const LEVEL1 = {
     { id: 'warden', name: 'The Warden', objective: 'Defeat the Warden',
       advanceObjective: '', zNorth: -19, zSouth: -16.2,
       help: 'Watch the ring. Dash through it.',
-      beat: 'warden',
       waves: [
         [['boss', 0, -17.9]]
       ] }
@@ -2331,7 +2278,7 @@ function updateBystanders(dt) {
 const state = {
   screen: 'home', // home, levels, select, settings, game, pause, over, clear
   time: 0, timer: 0, running: false,
-  level: { zone: 0, waveInZone: 0, phase: 'idle', shapesCleared: 0, barkIndex: 0 },
+  level: { zone: 0, waveInZone: 0, phase: 'idle', shapesCleared: 0 },
   dialogue: null,
   playerHp: 100, playerMaxHp: 100,
   specials: [{ cd: 0, max: 5 }],
@@ -2357,7 +2304,7 @@ let slashWaves = [];
 const $ = id => document.getElementById(id);
 const els = {
   home: $('home'), levels: $('levels'), select: $('select'), settings: $('settings'), pause: $('pause'),
-  objective: $('objective'), bark: $('bark'), dialogue: $('dialogue'),
+  objective: $('objective'), dialogue: $('dialogue'),
   dDot: $('d-dot'), dName: $('d-name'), dText: $('d-text'),
   hud: $('hud'), banner: $('banner'), bannerTitle: $('banner-title'),
   bannerText: $('banner-text'), bannerMenu: $('banner-menu'),
@@ -2459,7 +2406,7 @@ function spawnEnemies(list) {
       id: enemySeq++, type, spec, model, pos: model.position,
       hp: spec.hp, maxHp: spec.hp,
       vel: new THREE.Vector3(), flash: 0, hitCd: 0, dead: false, deathT: 0, barT: 99,
-      seed: Math.random() * 100, pulseCd: 3.5, barkedHalf: false,
+      seed: Math.random() * 100, pulseCd: 3.5,
       home: new THREE.Vector3(x, model.position.y, z)
     };
     model.userData.hit.userData.enemy = e;
@@ -2486,7 +2433,7 @@ function enterZone(index, opts) {
   opts = opts || {};
   state.level.zone = index;
   state.level.waveInZone = 0;
-  state.level.phase = 'fight';
+  state.level.phase = opts.phase || 'fight';
   clearEnemies();
   const zone = currentZone();
   spawnEnemies(zone.waves[0]);
@@ -2495,27 +2442,11 @@ function enterZone(index, opts) {
   els.helpLine.innerHTML = zoneHelp(zone); clearMagnet();
   els.helpLine.style.opacity = '1';
   setObjective(zone.objective);
-  if (zone.beat && !opts.skipBeat) startDialogue(beatLines(zone.beat));
   updateHud();
 }
 function setObjective(text) {
   els.objective.textContent = text;
   els.objective.classList.toggle('hidden', !text || state.screen !== 'game');
-}
-let barkTimer = null;
-function showBark(line) {
-  if (!line) return;
-  const sp = speakerInfo(line.who);
-  els.bark.innerHTML = '<b style="color:' + sp.color + '">' + sp.name + ':</b> ' + line.text;
-  els.bark.classList.add('show');
-  sfx.blip(sp.voice);
-  clearTimeout(barkTimer);
-  barkTimer = setTimeout(() => els.bark.classList.remove('show'), 2600);
-}
-function nextBark(kind) {
-  const list = STORY.barks[kind];
-  if (!list || !list.length) return;
-  showBark(list[state.level.barkIndex++ % list.length]);
 }
 function speakerInfo(who) {
   const cfg = CHARACTERS.find(c => c.id === who);
@@ -2524,14 +2455,13 @@ function speakerInfo(who) {
 }
 function beatLines(name) {
   const cross = STORY.crossover.level1;
-  if (name === 'opening') return cross.openingByOrb[player.cfg.id] || cross.openingByOrb.orb1;
-  if (name === 'clear') return cross.clearByOrb[player.cfg.id] || cross.clearByOrb.orb1;
-  return STORY.beats[name];
+  if (name === 'intro' || name === 'opening') return cross.introByOrb[player.cfg.id] || cross.introByOrb.orb1;
+  if (name === 'outro' || name === 'clear') return cross.outroByOrb[player.cfg.id] || cross.outroByOrb.orb1;
+  return null;
 }
 function startDialogue(lines, onDone) {
   if (!lines || !lines.length) { if (onDone) onDone(); return; }
   state.dialogue = { lines, index: 0, onDone: onDone || null };
-  els.bark.classList.remove('show');
   els.helpLine.style.opacity = '0';
   els.dialogue.classList.remove('hidden');
   renderDialogueLine();
@@ -2567,15 +2497,15 @@ function endDialogue() {
 function onZoneCleared() {
   const zone = currentZone();
   if (state.level.zone >= LEVEL1.zones.length - 1) {
-    state.level.phase = 'clearing';
+    state.level.phase = 'outro';
+    state.running = false;
     setBarrier(zone, true);
-    startDialogue(beatLines('clear'), onLevelClear);
+    startDialogue(beatLines('outro'), onLevelClear);
     return;
   }
   state.level.phase = 'advance';
   setBarrier(zone, true);
   state.playerHp = Math.min(state.playerMaxHp, state.playerHp + 22);
-  nextBark('zoneClear');
   setObjective(zone.advanceObjective);
   els.helpLine.innerHTML = 'Gate open. Push north.';
   sfx.clear();
@@ -2589,7 +2519,6 @@ function checkZoneProgress() {
   if (state.level.waveInZone < zone.waves.length - 1) {
     state.level.waveInZone++;
     spawnEnemies(zone.waves[state.level.waveInZone]);
-    nextBark('moreShapes');
     return;
   }
   onZoneCleared();
@@ -2674,10 +2603,6 @@ function damageEnemy(e, amount, opts) {
     e.vel.add(dir.multiplyScalar(opts.knock));
   }
   sfx.hit();
-  if (e.spec.boss && !e.barkedHalf && e.hp > 0 && e.hp <= e.maxHp / 2) {
-    e.barkedHalf = true;
-    nextBark('bossHalf');
-  }
   if (e.hp <= 0) killEnemy(e);
   updateHud();
 }
@@ -3623,7 +3548,6 @@ function triggerNuke() {
   state.shake = Math.max(state.shake, 0.3);
   ringFx(centre, BOMB_AMBER, 11, 0.9);
   sfx.charge();
-  showBark({ who: 'orb3', text: 'Everyone down. This one is big.' });
   updateAbilityButtons();
   return true;
 }
@@ -3669,7 +3593,7 @@ function updateHud() {
   els.leftCount.textContent = enemies.filter(e => !e.dead).length;
   const boss = enemies.filter(e => !e.dead && e.spec.boss)
     .sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0];
-  if (boss && state.screen === 'game' && boss.pos.distanceTo(player.pos) < boss.spec.aggro + 2) {
+  if (boss && state.screen === 'game') {
     els.bossWrap.classList.remove('hidden');
     els.bossName.textContent = boss.type === 'boss' ? 'The Warden' : 'The Keeper';
     els.bossFill.style.width = Math.max(0, boss.hp / boss.maxHp * 100) + '%';
@@ -3740,18 +3664,23 @@ function startLevel() {
   resetPlayer();
   resetDestructibles();
   state.timer = 0;
-  state.running = true;
+  state.running = false;
   state.ability = player.cfg.abilities[0]; state.fireCd = 0;
   state.aura = 0; state.auraCharging = false; state.auraTier = 0; state.auraFull = false;
   clearMagnet(); clearBombs();
-  state.level = { zone: 0, waveInZone: 0, phase: 'fight', shapesCleared: 0, barkIndex: 0 };
+  state.level = { zone: 0, waveInZone: 0, phase: 'intro', shapesCleared: 0 };
   state.dialogue = null;
   els.dialogue.classList.add('hidden');
   showScreen('game');
-  enterZone(0);
-  els.zoneHint.classList.add('show');
-  els.moveLabel.classList.add('show');
-  setTimeout(() => { els.zoneHint.classList.remove('show'); els.moveLabel.classList.remove('show'); }, 4200);
+  enterZone(0, { phase: 'intro' });
+  startDialogue(beatLines('intro'), () => {
+    state.level.phase = 'fight';
+    state.running = true;
+    els.zoneHint.classList.add('show');
+    els.moveLabel.classList.add('show');
+    setTimeout(() => { els.zoneHint.classList.remove('show'); els.moveLabel.classList.remove('show'); }, 4200);
+    updateHud();
+  });
 }
 function retryZone() {
   ensureAudio();
@@ -3761,8 +3690,7 @@ function retryZone() {
   state.dialogue = null;
   els.dialogue.classList.add('hidden');
   showScreen('game');
-  enterZone(state.level.zone, { skipBeat: true });
-  showBark({ who: 'orb3', text: 'Again. Slower this time. We have you.' });
+  enterZone(state.level.zone);
 }
 function onLevelClear() {
   if (state.screen !== 'game') return;

@@ -4,9 +4,9 @@ Direction from Maxwell, 2026-12-14: keep working on the stories. A continuously 
 
 ## Structure
 - Each orb has their own story arc: their own levels, places, people, problem, and growth.
-- Crossover levels: the orbs meet, their stories touch, they fight together in talk beats, then split again.
+- Crossover levels: the orbs meet, their stories touch, they fight together, then split again.
 - Shared spine: solid shapes are taking over places people love, one location at a time. Each orb meets this invasion from their own side of life, so the same war looks different in each story.
-- Talk beats are short. Action first. Dialogue is skippable.
+- Talk is short and only before and after a level. Action first. Dialogue is skippable.
 - No orb names yet: UI and dialogue use power labels (Slash-Fire, Magnet, Swap-Bomber). Looks and lines are placeholders until Maxwell brings his real character setups.
 
 ## Orb arcs (placeholder seeds, to evolve)
@@ -18,7 +18,7 @@ Direction from Maxwell, 2026-12-14: keep working on the stories. A continuously 
 - Level 1 School Grounds: first crossover. All three arrive for different reasons, meet at the gate, free the school together, shapes flee to the park. Dialogue shifts a little based on which orb you picked, so replaying as another orb shows their side.
 - Park: Magnet lead story level, others appear at the end.
 - City Street: Slash-Fire lead story level, Swap-Bomber warns them in a crossover beat.
-- Mall: Magnet lead, bystander guide.
+- Mall: Magnet lead, a bystander waits at the doors in the intro and outro.
 - Beach and Pier: Swap-Bomber lead, memory reveal.
 - Shape Fortress: full crossover finale for this chapter, leader speaks, next chapter opens.
 
@@ -39,3 +39,6 @@ The only resemblance between the orb stories is the same city. Particular levels
 - Aura: hold the energy ball to charge. Orb illuminates in its unique colour, aura grows like a Dragon Ball charge up. More aura, more powerful attacks.
 - No names yet. Identify orbs by powers: Slash-Fire, Magnet, Swap-Bomber.
 - Orb 3 Swap-Bomber: Swap places with a tapped monster, enemy lands at orb old spot armed with bomb exploding in about 1 second. Plant: dash between tapped points leaving bombs, counter stops spam, bombs explode 1 to 2 seconds after leaving. Full aura overcharge: giant nuke middle of screen. Fixed damage, balance later.
+
+## Story placement rule
+Story only before and after the level. Intro talk, then pure play with no dialogue interruptions, then outro talk after the clear. No dialogue boxes, pauses, barks or toasts during zones, waves, boss fights or death retry. Warnings about places and bosses belong in the intro. Defeat and thanks lines belong in the outro. Objective lines and gameplay hints are not story and may stay during play.
