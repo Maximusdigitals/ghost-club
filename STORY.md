@@ -15,7 +15,7 @@ Direction from Maxwell, 2026-12-14: keep working on the stories. A continuously 
 - Swap-Bomber, amber crystal, calm: story of memory. They have seen the shapes before. Their places: beach and pier, quiet shrine-like spots, fortress edge. Their problem: knows more than they say. Crossovers pull the truth out slowly.
 
 ## Crossover map (seed)
-- Level 1 School Grounds: first crossover. All three arrive for different reasons, meet at the gate, free the school together, shapes flee to the park. Dialogue shifts a little based on which orb you picked, so replaying as another orb shows their side.
+- Level 1 School Grounds: first crossover. All three arrive for different reasons, meet at the school, hold the whole field together, shapes flee to the park. Dialogue shifts a little based on which orb you picked, so replaying as another orb shows their side.
 - Level 2 The Park: Magnet lead story level, playable with any orb. Magnet returns to a place they knew and hid in; a kid warns about playground runners, pond cubes, the Grove Keeper in the trees and the Bandstand Warden. Outro: shapes flee toward the city street. Intro and outro shift by picked orb.
 - City Street: Slash-Fire lead story level, Swap-Bomber warns them in a crossover beat.
 - Mall: Magnet lead, a bystander waits at the doors in the intro and outro.
@@ -41,4 +41,4 @@ The only resemblance between the orb stories is the same city. Particular levels
 - Orb 3 Swap-Bomber: Swap places with a tapped monster instantly, enemy lands at orb old spot with a bomb on it exploding in about 1 second. Plant: 4 dots, tap points on the map (several fast or together, queued), blast to each point in order leaving one bomb at each, bombs explode about 1 to 2 seconds after planting. Dots refill one by one on a timer even after partial use, no hard lockout. Own bombs never hurt the orb. Full aura overcharge: giant nuke middle of screen. Fixed damage, balance later.
 
 ## Story placement rule
-Story only before and after the level. Intro talk, then pure play with no dialogue interruptions, then outro talk after the clear. No dialogue boxes, pauses, barks or toasts during zones, waves, boss fights or death retry. Warnings about places and bosses belong in the intro. Defeat and thanks lines belong in the outro. Objective lines and gameplay hints are not story and may stay during play.
+Story only before and after the level. Intro talk, then pure play with no dialogue interruptions, then outro talk after the clear. No dialogue boxes, pauses, barks or toasts during play, boss fights or death retry. Warnings about places and bosses belong in the intro. Defeat and thanks lines belong in the outro. Objective lines and gameplay hints are not story and may stay during play.

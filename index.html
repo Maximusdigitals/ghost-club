@@ -287,7 +287,7 @@
       </div>
       <button id="pause-btn" aria-label="Pause">| |</button>
     </div>
-    <div id="objective" class="hidden">Clear the gate</div>
+    <div id="objective" class="hidden">Hold the school grounds</div>
     <div id="boss-bar-wrap" class="hidden">
       <div id="boss-name">Boss</div>
       <div id="boss-bar"><div id="boss-fill"></div></div>
@@ -367,7 +367,7 @@
       <button class="level-card" id="level-1-card">
         <div class="l-kicker">Level 1</div>
         <div class="l-name">School Grounds</div>
-        <div class="l-note" id="level-1-note">The shapes took the school. Push in and take it back.</div>
+        <div class="l-note" id="level-1-note">The shapes took the school. Hold the whole field and take it back.</div>
       </button>
       <button class="level-card locked" id="level-2-card">
         <div class="l-kicker">Level 2</div>
@@ -495,10 +495,10 @@ const STORY = {
     bandstand: { name: 'The Bandstand Warden', color: '#e8b09a', voice: 125 }
   },
   /* Story placement: intro before play, pure play during the
-     level, outro after the clear. No dialogue interrupts a zone,
+     level, outro after the clear. No dialogue interrupts play,
      a boss fight, a retry, or a wave. Crossover beats shift by
      the orb you picked, so a replay shows their side. Level 1
-     is the first crossover: three arrivals, one gate. */
+     is the first crossover: three arrivals, one school field. */
   crossover: {
     level1: {
       introByOrb: {
@@ -510,7 +510,7 @@ const STORY = {
           { who: 'kid', text: 'Fast triangles at the court. Big cubes past the classrooms. They do not move for anyone.' },
           { who: 'orb3', text: 'A Keeper guards the way in. He spins, and no round things pass him.' },
           { who: 'orb2', text: 'And the Warden at the doors thinks home is where the angles are. Charming.' },
-          { who: 'orb1', text: 'Fine. Slow where we must. Forward where we can. Gate first.' }
+          { who: 'orb1', text: 'Whole field is ours to move. They will come from the edges. Hold it all.' }
         ],
         orb2: [
           { who: 'kid', text: 'Help. The shapes came at lunch. They took the whole school.' },
@@ -520,7 +520,7 @@ const STORY = {
           { who: 'kid', text: 'Fast triangles zigzag at the court. Flyers and big cubes wait past the classrooms.' },
           { who: 'orb1', text: 'The Keeper blocks the way in. Round things do not pass. That means us.' },
           { who: 'orb3', text: 'Past him, the Warden holds the doors. Watch his ring. Dash through it.' },
-          { who: 'orb2', text: 'Tell anyone I came back and I will deny it. Gate first.' }
+          { who: 'orb2', text: 'Tell anyone I came back and I will deny it. Hold the whole field.' }
         ],
         orb3: [
           { who: 'kid', text: 'Help. The shapes came at lunch. They took the whole school.' },
@@ -530,7 +530,7 @@ const STORY = {
           { who: 'kid', text: 'Triangles run the court. Cubes and flyers hold the classrooms.' },
           { who: 'orb3', text: 'No riddles. The Keeper spins at the way in. Hit him between turns.' },
           { who: 'orb1', text: 'Then the Warden at the doors. He says the school is his. It is not.' },
-          { who: 'orb3', text: 'Breathe. Clear the gate, and I will tell you what I can after.' }
+          { who: 'orb3', text: 'Breathe. Hold the grounds, and I will tell you what I can after.' }
         ]
       },
       outroByOrb: {
@@ -569,7 +569,7 @@ const STORY = {
           { who: 'orb3', text: 'Shapes rest where people play. It makes the taking hurt more.' },
           { who: 'parkKid', text: 'Triangles run round the playground. Cubes sit by the pond and will not move.' },
           { who: 'orb2', text: 'A Grove Keeper waits in the trees. Past him, something big holds the bandstand.' },
-          { who: 'orb1', text: 'Gate, playground, pond, grove. We take it back in order.' },
+          { who: 'orb1', text: 'Playground, pond, grove, bandstand. Whole park is open. We hold it all.' },
           { who: 'orb2', text: 'And try not to break my swing. Again.' }
         ],
         orb2: [
@@ -579,7 +579,7 @@ const STORY = {
           { who: 'orb3', text: 'Your magnets remember this ground. Let them work.' },
           { who: 'parkKid', text: 'Fast ones circle the slide. Flyers cross the pond. A big one waits in the trees.' },
           { who: 'orb1', text: 'Grove Keeper first. Then the bandstand boss.' },
-          { who: 'orb2', text: 'If I look like I care, ignore it. Park gate first.' },
+          { who: 'orb2', text: 'If I look like I care, ignore it. Hold the park.' },
           { who: 'orb3', text: 'We will pretend not to notice.' }
         ],
         orb3: [
@@ -590,7 +590,7 @@ const STORY = {
           { who: 'parkKid', text: 'Triangles at the playground. Cubes at the pond. Something spins in the grove.' },
           { who: 'orb3', text: 'The Grove Keeper guards the picnic grounds. The bandstand holds their warden.' },
           { who: 'orb2', text: 'Good. Two big problems. I brought magnets.' },
-          { who: 'orb3', text: 'Breathe. Free the gate, and keep the children behind us.' }
+          { who: 'orb3', text: 'Breathe. Hold the park, and keep the children behind us.' }
         ]
       },
       outroByOrb: {
@@ -624,113 +624,63 @@ const STORY = {
 };
 
 /* ============================================================
-   LEVEL 1: SCHOOL GROUNDS. A journey north through zones.
-   Each zone: clear its shapes, the white gate line opens,
-   push forward into the next zone. About 5 minutes normal,
-   about 3 skilled. Enemy lists are [type, x, z].
+   OPEN FIELD LEVELS. The whole field is walkable from the
+   start. No gates, no sections. A spawn director trickles
+   shapes in from the field edges, always well away from the
+   orb, with a telegraph ring first. Flow phases ramp the
+   rate and mix, mini boss enters mid level, main boss last.
+   About 5 minutes normal, about 3 skilled.
    ============================================================ */
 const LEVEL1 = {
-  name: 'School Grounds',
+  id: 1, name: 'School Grounds', clearTitle: 'School safe',
   start: { x: 0, z: 11.6 },
-  zones: [
-    { id: 'gate', name: 'The Gate', objective: 'Clear the gate',
-      advanceObjective: 'Push to the court', zNorth: 6.5, zSouth: 13,
-      help: 'Tap Fire, then tap a shape. Bottom of the screen moves you.',
-      waves: [
-        [['runner', -4, 8.6], ['runner', 4.5, 8.2], ['flyer', 0, 7.4]],
-        [['flyer', -5.5, 7.6], ['runner', 5.5, 8.8], ['runner', -1.5, 7.2]]
-      ] },
-    { id: 'court', name: 'The Court', objective: 'Clear the court',
-      advanceObjective: 'Push to the classrooms', zNorth: -1.5, zSouth: 6.5,
-      help: 'Pick Slash, then draw across shapes. Quick lines cut fast.',
-      waves: [
-        [['runner', -5, 3.4], ['runner', 5, 2.8], ['flyer', -2, 0.8], ['flyer', 3.5, 0.2]],
-        [['runner', -6.5, 1.6], ['runner', 6.5, 1.2], ['bulky', 0, -0.6], ['flyer', -3.5, -0.9]]
-      ] },
-    { id: 'classroom', name: 'Classroom Blocks', objective: 'Clear the classrooms',
-      advanceObjective: 'Push past the classrooms', zNorth: -8.5, zSouth: -1.5,
-      help: 'Slow long slash charges big. It breaks buildings too.',
-      waves: [
-        [['flyer', -6, -4.2], ['flyer', 6, -4.6], ['bulky', -3, -6.4], ['runner', 4, -6.8]],
-        [['runner', -7, -5.6], ['runner', 7, -6.2], ['flyer', 0, -7.6], ['bulky', 3.5, -7.9]]
-      ] },
-    { id: 'keeper', name: 'The Keeper', objective: 'Defeat the Keeper',
-      advanceObjective: 'Push to the school doors', zNorth: -13, zSouth: -8.5,
+  miniName: 'The Keeper', bossName: 'The Warden',
+  phases: [
+    { id: 'opening', name: 'School Grounds', objective: 'Hold the school grounds',
+      help: 'The whole field is open. Shapes come from the edges. Watch for the white rings.',
+      budget: 7, interval: 3.4, cap: 5,
+      mix: ['runner', 'flyer', 'runner', 'runner', 'flyer', 'runner', 'flyer'] },
+    { id: 'pressure', name: 'Shapes Closing In', objective: 'Hold the school grounds',
+      help: 'More shapes, from every side. Keep moving across the field.',
+      budget: 9, interval: 2.7, cap: 7,
+      mix: ['runner', 'flyer', 'bulky', 'runner', 'flyer', 'runner', 'bulky', 'flyer', 'runner'] },
+    { id: 'mini', name: 'The Keeper', objective: 'The Keeper is coming', boss: 'mini',
       help: 'Watch the ring. Dash out before it lands.',
-      waves: [
-        [['mini', 0, -11.6], ['flyer', -6.5, -10.6], ['flyer', 6.5, -10.6]]
-      ] },
-    { id: 'final', name: 'School Steps', objective: 'Clear the steps',
-      advanceObjective: 'Face the Warden', zNorth: -16.2, zSouth: -13,
-      help: 'Almost there. Keep moving, keep cutting.',
-      waves: [
-        [['runner', -5, -14.6], ['runner', 5, -14.6], ['bulky', 0, -15.4], ['flyer', -3, -15.8]],
-        [['flyer', 4, -15.2], ['runner', -6.5, -15.6], ['bulky', 5.5, -15.9]]
-      ] },
-    { id: 'warden', name: 'The Warden', objective: 'Defeat the Warden',
-      advanceObjective: '', zNorth: -19, zSouth: -16.2,
+      budget: 3, interval: 3.8, cap: 6, mix: ['flyer', 'runner', 'flyer'] },
+    { id: 'surge', name: 'Final Surge', objective: 'Hold the school grounds',
+      help: 'Heaviest flow. Use the whole field, do not get cornered.',
+      budget: 8, interval: 2.3, cap: 8,
+      mix: ['runner', 'bulky', 'flyer', 'runner', 'runner', 'bulky', 'flyer', 'runner'] },
+    { id: 'boss', name: 'The Warden', objective: 'Defeat the Warden', boss: 'boss',
       help: 'Watch the ring. Dash through it.',
-      waves: [
-        [['boss', 0, -17.9]]
-      ] }
+      budget: 3, interval: 4.2, cap: 5, mix: ['flyer', 'runner', 'flyer'] }
   ]
 };
-
-
-/* ============================================================
-   LEVEL 2: THE PARK. Magnet lead arc, playable with any orb.
-   Gate, playground, pond, grove mini boss, picnic grounds,
-   bandstand main boss. Story only before and after.
-   ============================================================ */
 const LEVEL2 = {
   id: 2, name: 'The Park', clearTitle: 'Park safe',
   start: { x: 0, z: 11.6 },
-  zones: [
-    { id: 'parkgate', name: 'Park Gate', objective: 'Clear the park gate',
-      advanceObjective: 'Push to the playground', zNorth: 6.5, zSouth: 13,
-      help: 'Clear the gate. Keep the kids behind you.',
-      waves: [
-        [['runner', -4, 8.6], ['runner', 4.5, 8.2], ['flyer', 0, 7.4]],
-        [['flyer', -5.5, 7.6], ['runner', 5.5, 8.8], ['runner', -1.5, 7.2]]
-      ] },
-    { id: 'playground', name: 'Playground', objective: 'Clear the playground',
-      advanceObjective: 'Push to the pond', zNorth: -1.5, zSouth: 6.5,
+  miniName: 'The Grove Keeper', bossName: 'The Bandstand Warden',
+  phases: [
+    { id: 'opening', name: 'The Park', objective: 'Hold the park',
+      help: 'The whole park is open. Shapes come from the edges. Keep the kids behind you.',
+      budget: 7, interval: 3.4, cap: 5,
+      mix: ['runner', 'flyer', 'runner', 'runner', 'flyer', 'runner', 'flyer'] },
+    { id: 'pressure', name: 'Shapes Closing In', objective: 'Hold the park',
       help: 'Swings and toys break. Shapes break faster.',
-      waves: [
-        [['runner', -5, 3.4], ['runner', 5, 2.8], ['flyer', -2, 0.8], ['runner', 3.5, 0.2]],
-        [['runner', -6.5, 1.6], ['flyer', 6.5, 1.2], ['bulky', 0, -0.6], ['flyer', -3.5, -0.9]]
-      ] },
-    { id: 'pond', name: 'Pond Edge', objective: 'Clear the pond edge',
-      advanceObjective: 'Push into the grove', zNorth: -8.5, zSouth: -1.5,
-      help: 'Cubes hold the water. Pull them out of place.',
-      waves: [
-        [['flyer', -6, -4.2], ['flyer', 6, -4.6], ['bulky', -3, -6.4], ['runner', 4, -6.8]],
-        [['runner', -7, -5.6], ['runner', 7, -6.2], ['flyer', 0, -7.6], ['bulky', 3.5, -7.9]]
-      ] },
-    { id: 'grove', name: 'Tree Grove', objective: 'Defeat the Grove Keeper',
-      advanceObjective: 'Push to the picnic grounds', zNorth: -13, zSouth: -8.5,
+      budget: 9, interval: 2.7, cap: 7,
+      mix: ['runner', 'flyer', 'bulky', 'flyer', 'runner', 'runner', 'bulky', 'flyer', 'runner'] },
+    { id: 'mini', name: 'The Grove Keeper', objective: 'The Grove Keeper is coming', boss: 'mini',
       help: 'Watch the ring between the trees.',
-      bossName: 'The Grove Keeper',
-      waves: [
-        [['mini', 0, -11.6], ['runner', -6.5, -10.6], ['flyer', 6.5, -10.6]]
-      ] },
-    { id: 'picnic', name: 'Picnic Grounds', objective: 'Clear the picnic grounds',
-      advanceObjective: 'Face the Bandstand Warden', zNorth: -16.2, zSouth: -13,
-      help: 'Almost there. Keep moving through the tables.',
-      waves: [
-        [['runner', -5, -14.6], ['runner', 5, -14.6], ['bulky', 0, -15.4], ['flyer', -3, -15.8]],
-        [['flyer', 4, -15.2], ['runner', -6.5, -15.6], ['bulky', 5.5, -15.9]]
-      ] },
-    { id: 'bandstand', name: 'Bandstand', objective: 'Defeat the Bandstand Warden',
-      advanceObjective: '', zNorth: -19, zSouth: -16.2,
+      budget: 3, interval: 3.8, cap: 6, mix: ['runner', 'flyer', 'runner'] },
+    { id: 'surge', name: 'Final Surge', objective: 'Hold the park',
+      help: 'Heaviest flow. Use the whole park, pond to picnic tables.',
+      budget: 8, interval: 2.3, cap: 8,
+      mix: ['runner', 'bulky', 'flyer', 'runner', 'flyer', 'bulky', 'runner', 'runner'] },
+    { id: 'boss', name: 'The Bandstand Warden', objective: 'Defeat the Bandstand Warden', boss: 'boss',
       help: 'Watch the ring. Dash through it.',
-      bossName: 'The Bandstand Warden',
-      waves: [
-        [['boss', 0, -17.9]]
-      ] }
+      budget: 3, interval: 4.2, cap: 5, mix: ['flyer', 'runner', 'flyer'] }
   ]
 };
-LEVEL1.id = 1; LEVEL1.clearTitle = 'School safe';
 const LEVELS = [LEVEL1, LEVEL2];
 
 /* Level progress, saved on the device */
@@ -2643,7 +2593,7 @@ function updateBystanders(dt) {
 const state = {
   screen: 'home', // home, levels, select, settings, game, pause, over, clear
   time: 0, timer: 0, running: false,
-  level: { id: 1, zone: 0, waveInZone: 0, phase: 'idle', shapesCleared: 0 },
+  level: { id: 1, flow: 0, phase: 'idle', shapesCleared: 0, spawnedInPhase: 0, bossSpawned: false, bossDown: false, spawnT: 0, graceT: 0, checkpoint: 0, checkpointCleared: 0, spawnLog: [], flowSpeed: 1, flowPaused: false, phaseT: 0 },
   dialogue: null,
   playerHp: 100, playerMaxHp: 100,
   specials: [{ cd: 0, max: 5 }],
@@ -2719,27 +2669,6 @@ function updateCompanions() {
   });
 }
 
-/* White gate line across the field. Opens when a zone is clear. */
-const gateBarrier = new THREE.Group();
-{
-  const veil = new THREE.Mesh(new THREE.PlaneGeometry(ARENA.x * 2, 2.6),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.10,
-      side: THREE.DoubleSide, depthWrite: false }));
-  veil.position.y = 1.3;
-  gateBarrier.add(veil);
-  const line = new THREE.Mesh(new THREE.BoxGeometry(ARENA.x * 2, 0.07, 0.07),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
-  line.position.y = 0.12;
-  gateBarrier.add(line);
-  const top = line.clone(); top.position.y = 2.55; gateBarrier.add(top);
-  gateBarrier.visible = false;
-  scene.add(gateBarrier);
-}
-function setBarrier(zone, open) {
-  gateBarrier.visible = !open && state.screen === 'game';
-  gateBarrier.position.set(0, 0, zone.zNorth);
-}
-
 /* Select screen preview orbs, one per character */
 const previewModels = CHARACTERS.map((cfg, i) => {
   const built = buildOrb(cfg);
@@ -2761,61 +2690,239 @@ const ambientShapes = [];
 });
 
 let enemySeq = 0;
-function spawnEnemies(list) {
-  list.forEach(([type, x, z]) => {
-    const spec = MONSTER_TYPES[type];
-    const model = buildMonster(type);
-    model.position.set(x, spec.hover, z);
-    scene.add(model);
-    const e = {
-      id: enemySeq++, type, spec, model, pos: model.position,
-      hp: spec.hp, maxHp: spec.hp,
-      vel: new THREE.Vector3(), flash: 0, hitCd: 0, dead: false, deathT: 0, barT: 99,
-      seed: Math.random() * 100, pulseCd: 3.5,
-      home: new THREE.Vector3(x, model.position.y, z)
-    };
-    model.userData.hit.userData.enemy = e;
-    enemies.push(e);
-  });
+let pendingSpawns = [];
+function spawnEnemyAt(type, x, z, opts) {
+  opts = opts || {};
+  const spec = MONSTER_TYPES[type];
+  const model = buildMonster(type);
+  model.position.set(x, spec.hover, z);
+  scene.add(model);
+  const e = {
+    id: enemySeq++, type, spec, model, pos: model.position,
+    hp: spec.hp, maxHp: spec.hp,
+    vel: new THREE.Vector3(), flash: 0, hitCd: 0, dead: false, deathT: 0, barT: 99,
+    seed: Math.random() * 100, pulseCd: 3.5,
+    approachT: opts.approachDelay || 0, age: 0,
+    spawnDist: opts.spawnDist || Math.hypot(x - player.pos.x, z - player.pos.z),
+    home: new THREE.Vector3(x, model.position.y, z)
+  };
+  model.userData.hit.userData.enemy = e;
+  enemies.push(e);
+  ringFx(e.pos, 0xf4f6ff, spec.boss ? 2.6 : 1.4, 0.45);
   updateHud();
+  return e;
+}
+function clearPendingSpawns() {
+  pendingSpawns.forEach(pn => scene.remove(pn.ring));
+  pendingSpawns = [];
 }
 function clearEnemies() {
   enemies.forEach(e => scene.remove(e.model));
   enemies = [];
+  clearPendingSpawns();
 }
 function currentLevel() { return LEVELS.find(l => l.id === state.level.id) || LEVEL1; }
-function currentZone() { return currentLevel().zones[state.level.zone]; }
+function currentFlow() { return currentLevel().phases[state.level.flow] || currentLevel().phases[0]; }
+/* Kept as an alias so older hooks still read the current phase. */
+function currentZone() { return currentFlow(); }
 function setArenaForLevel(id) {
   arena.visible = id !== 2;
   parkArena.visible = id === 2;
 }
-function placeBystandersInZone(zone) {
-  const spots = [[-8, 0.3], [8.5, 0.55], [-5, 0.75], [6, 0.15], [-11, 0.5], [11.5, 0.35]];
+function placeBystandersWholeField() {
+  const spots = [[-8, 10], [8.5, 8], [-11, 0], [11, -4], [-5, -8], [5, -14],
+    [-12, 11], [12, 11.5], [-3, 2], [7, -17]];
   bystanders.forEach((b, i) => {
-    const [x, t] = spots[i % spots.length];
-    const z = zone.zSouth + (zone.zNorth - zone.zSouth) * t;
-    b.pos.set(x + (i > 5 ? 2.5 : 0), 0, z);
+    const [x, z] = spots[i % spots.length];
+    b.pos.set(x, 0, z);
     b.target.copy(b.pos);
     b.vel.set(0, 0, 0);
-    /* park kids are smaller than the orb and the shapes */
     b.model.scale.setScalar(state.level.id === 2 ? 0.62 + (i % 3) * 0.09 : 1);
   });
 }
-function enterZone(index, opts) {
+/* Spawn points live on the field edges. A point only counts if
+   it is far from the orb and clear of big props, so shapes
+   never appear in front of the player or on top of them. */
+function chooseSpawnPoint(minDist, boss, maxDist) {
+  const pts = [];
+  for (let x = -13.5; x <= 13.6; x += 3.4) {
+    pts.push([x, ARENA.zMin + 1.1]);
+    pts.push([x, ARENA.zMax - 0.8]);
+  }
+  for (let z = ARENA.zMin + 2.5; z <= ARENA.zMax - 1.5; z += 3.2) {
+    pts.push([-ARENA.x + 0.9, z]);
+    pts.push([ARENA.x - 0.9, z]);
+  }
+  let cands = pts.map(([x, z]) => ({
+    x, z, dist: Math.hypot(x - player.pos.x, z - player.pos.z)
+  })).filter(c => c.dist >= minDist)
+    /* Not behind the school building or bandstand: spawns read. */
+    .filter(c => !(c.z < ARENA.zMin + 2.2 && Math.abs(c.x) < 8.5))
+    .filter(c => !activeDestructibles().some(d =>
+      !d.dead && d.spec.radius > 1.2 &&
+      Math.hypot(c.x - d.pos.x, c.z - d.pos.z) < d.spec.radius + 1.1));
+  if (boss) {
+    /* Bosses walk in from the far end of the field. */
+    const farZ = player.pos.z > -4 ? ARENA.zMin + 1.4 : ARENA.zMax - 1.0;
+    const far = cands.filter(c => Math.abs(c.z - farZ) < 1.2);
+    if (far.length) cands = far;
+  }
+  /* A little away, not across the whole map: prefer a distance
+     band so shapes arrive in good time but never rush in. */
+  const cap = maxDist || (boss ? 27 : 17.5);
+  const inBand = cands.filter(c => c.dist <= cap);
+  if (inBand.length) cands = inBand;
+  if (!cands.length) {
+    cands = pts.map(([x, z]) => ({
+      x, z, dist: Math.hypot(x - player.pos.x, z - player.pos.z)
+    })).filter(c => !(c.z < ARENA.zMin + 2.2 && Math.abs(c.x) < 8.5))
+      .sort((a, b) => Math.abs(a.dist - cap) - Math.abs(b.dist - cap)).slice(0, 4);
+  }
+  return cands[Math.floor(Math.random() * cands.length)];
+}
+function queueSpawn(type, opts) {
   opts = opts || {};
-  state.level.zone = index;
-  state.level.waveInZone = 0;
-  state.level.phase = opts.phase || 'fight';
-  clearEnemies();
-  clearBombs();
-  const zone = currentZone();
-  spawnEnemies(zone.waves[0]);
-  placeBystandersInZone(zone);
-  setBarrier(zone, false);
-  els.helpLine.innerHTML = zoneHelp(zone); clearMagnet();
+  const boss = !!MONSTER_TYPES[type].boss;
+  const minDist = opts.minDist || (boss ? 16 : 11);
+  const pt = chooseSpawnPoint(minDist, boss, opts.maxDist);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 36),
+    new THREE.MeshBasicMaterial({ color: 0xf4f6ff, transparent: true, opacity: 0.75,
+      side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(pt.x, 0.1, pt.z);
+  ring.scale.setScalar(boss ? 2.1 : 1.15);
+  scene.add(ring);
+  pendingSpawns.push({
+    type, x: pt.x, z: pt.z, dist: pt.dist, ring,
+    t: opts.telegraph || 0.9, approachDelay: opts.approachDelay,
+    minDist
+  });
+  state.level.spawnLog.push({ type, dist: Math.round(pt.dist * 10) / 10, flow: state.level.flow });
+  if (state.level.spawnLog.length > 80) state.level.spawnLog.shift();
+  return pt;
+}
+function aliveCount() { return enemies.filter(e => !e.dead).length; }
+function shapesRemaining() {
+  const lvl = currentLevel();
+  let left = aliveCount() + pendingSpawns.length;
+  for (let i = state.level.flow; i < lvl.phases.length; i++) {
+    const ph = lvl.phases[i];
+    if (i === state.level.flow) {
+      left += Math.max(0, ph.budget - state.level.spawnedInPhase);
+      if (ph.boss && !state.level.bossSpawned) left += 1;
+    } else {
+      left += ph.budget + (ph.boss ? 1 : 0);
+    }
+  }
+  return left;
+}
+function enterFlowPhase(index, opts) {
+  opts = opts || {};
+  const lvl = currentLevel();
+  state.level.flow = Math.min(index, lvl.phases.length - 1);
+  state.level.spawnedInPhase = 0;
+  state.level.bossSpawned = false;
+  state.level.bossDown = false;
+  state.level.phaseT = 0;
+  state.level.spawnT = opts.firstDelay === undefined ? 1.1 : opts.firstDelay;
+  if (opts.checkpoint !== false) {
+    state.level.checkpoint = state.level.flow;
+    state.level.checkpointCleared = state.level.shapesCleared;
+  }
+  const ph = currentFlow();
+  els.helpLine.innerHTML = flowHelp(ph);
   els.helpLine.style.opacity = '1';
-  setObjective(zone.objective);
+  setObjective(ph.objective);
+  if (ph.boss && state.level.phase === 'fight') {
+    state.level.bossSpawned = true;
+    queueSpawn(ph.boss, { approachDelay: 1.6, telegraph: 1.2, minDist: 17, maxDist: 27 });
+    sfx.special();
+  }
   updateHud();
+}
+function advanceFlowPhase() {
+  const lvl = currentLevel();
+  if (state.level.flow >= lvl.phases.length - 1) return;
+  state.playerHp = Math.min(state.playerMaxHp, state.playerHp + 14);
+  enterFlowPhase(state.level.flow + 1);
+}
+function onMainBossDown() {
+  if (state.level.phase !== 'fight') return;
+  state.level.phase = 'outro';
+  state.running = false;
+  clearPendingSpawns();
+  /* Remaining small shapes shatter and flee. Level is won. */
+  enemies.filter(e => !e.dead && !e.spec.boss).forEach(e => {
+    e.dead = true; e.deathT = 0.45;
+    shardFx(enemyCenter(e), e.spec.color, 10);
+    ringFx(e.pos, 0xe9ecf8, 1.5, 0.4);
+  });
+  setObjective('');
+  setTimeout(() => {
+    if (state.screen === 'game' && state.level.phase === 'outro') {
+      startDialogue(beatLines('outro'), onLevelClear);
+    }
+  }, 1100);
+}
+function updateSpawnDirector(dt) {
+  if (state.screen !== 'game' || state.dialogue || state.level.phase !== 'fight') return;
+  if (state.level.flowPaused) return;
+  const step = dt * (state.level.flowSpeed || 1);
+  state.level.phaseT += step;
+  state.level.graceT = Math.max(0, state.level.graceT - step);
+  /* Telegraph rings count down, then the shape steps in. If the
+     orb ran to the ring, the shape steps in somewhere far. */
+  for (let i = pendingSpawns.length - 1; i >= 0; i--) {
+    const pn = pendingSpawns[i];
+    pn.t -= step;
+    const pulse = 1 + Math.sin(state.time * 10) * 0.12;
+    pn.ring.scale.setScalar((MONSTER_TYPES[pn.type].boss ? 2.1 : 1.15) * pulse);
+    pn.ring.material.opacity = 0.45 + Math.abs(Math.sin(state.time * 6)) * 0.4;
+    if (pn.t <= 0) {
+      pendingSpawns.splice(i, 1);
+      scene.remove(pn.ring);
+      let { x, z, dist } = pn;
+      const nowDist = Math.hypot(x - player.pos.x, z - player.pos.z);
+      if (nowDist < 8) {
+        const pt = chooseSpawnPoint(pn.minDist, !!MONSTER_TYPES[pn.type].boss);
+        x = pt.x; z = pt.z; dist = pt.dist;
+      }
+      const opening = state.level.flow === 0 && state.level.spawnedInPhase <= 3;
+      spawnEnemyAt(pn.type, x, z, {
+        spawnDist: dist,
+        approachDelay: pn.approachDelay === undefined
+          ? (opening ? 2.6 : 0.9 + Math.random() * 0.5)
+          : pn.approachDelay
+      });
+    }
+  }
+  const ph = currentFlow();
+  /* Phase changes by flow, never by position. */
+  if (ph.boss === 'mini' && state.level.bossSpawned &&
+      !enemies.some(e => !e.dead && e.type === 'mini') &&
+      !pendingSpawns.some(pn => pn.type === 'mini')) {
+    advanceFlowPhase();
+    return;
+  }
+  if (!ph.boss && state.level.spawnedInPhase >= ph.budget &&
+      pendingSpawns.length === 0 && aliveCount() <= 1) {
+    advanceFlowPhase();
+    return;
+  }
+  /* Trickle spawns while budget and cap allow. */
+  state.level.spawnT -= step;
+  if (state.level.spawnT <= 0) {
+    if (state.level.spawnedInPhase < ph.budget &&
+        aliveCount() + pendingSpawns.length < ph.cap) {
+      const type = ph.mix[state.level.spawnedInPhase % ph.mix.length];
+      const opening = state.level.flow === 0 && state.level.spawnedInPhase < 3;
+      queueSpawn(type, { minDist: opening ? 14.5 : 11, maxDist: opening ? 20 : 17.5 });
+      state.level.spawnedInPhase++;
+      state.level.spawnT = ph.interval * (0.85 + Math.random() * 0.3);
+    } else {
+      state.level.spawnT = 0.5;
+    }
+  }
 }
 function setObjective(text) {
   els.objective.textContent = text;
@@ -2865,38 +2972,7 @@ function endDialogue() {
   els.dialogue.classList.add('hidden');
   els.helpLine.style.opacity = '1';
   if (d && d.onDone) d.onDone();
-  else setTimeout(checkZoneProgress, 300);
 }
-function onZoneCleared() {
-  const zone = currentZone();
-  if (state.level.zone >= currentLevel().zones.length - 1) {
-    state.level.phase = 'outro';
-    state.running = false;
-    setBarrier(zone, true);
-    startDialogue(beatLines('outro'), onLevelClear);
-    return;
-  }
-  state.level.phase = 'advance';
-  setBarrier(zone, true);
-  state.playerHp = Math.min(state.playerMaxHp, state.playerHp + 22);
-  setObjective(zone.advanceObjective);
-  els.helpLine.innerHTML = 'Gate open. Push north.';
-  sfx.clear();
-  updateHud();
-}
-function checkZoneProgress() {
-  if (state.screen !== 'game' || state.dialogue) return;
-  if (state.level.phase !== 'fight') return;
-  if (enemies.some(e => !e.dead)) return;
-  const zone = currentZone();
-  if (state.level.waveInZone < zone.waves.length - 1) {
-    state.level.waveInZone++;
-    spawnEnemies(zone.waves[state.level.waveInZone]);
-    return;
-  }
-  onZoneCleared();
-}
-
 function resetPlayer(x, z) {
   player.pos.set(x === undefined ? LEVEL1.start.x : x, 0,
     z === undefined ? LEVEL1.start.z : z);
@@ -3005,7 +3081,8 @@ function killEnemy(e) {
   ringFx(e.pos, 0xe9ecf8, 1.7, 0.4);
   if (e.spec.boss) state.shake = Math.max(state.shake, 0.35);
   state.level.shapesCleared++;
-  setTimeout(checkZoneProgress, 650);
+  if (e.type === 'boss') onMainBossDown();
+  updateHud();
 }
 function hurtPlayer(amount, fromPos) {
   if (player.iframes > 0 || state.screen !== 'game' || state.dialogue) return;
@@ -3700,23 +3777,16 @@ function updateMagnet(dt) {
   const touchDist = magnetRadius(link.a) + magnetRadius(link.b) + 0.3;
   if (dist <= touchDist || link.t > 3.2) magnetImpact(link);
 }
-function zoneHelp(zone) {
+function flowHelp(ph) {
   const id = player.cfg.id;
-  if (zone.id === 'gate') {
-    if (id === 'orb2') return 'Magnetize: tap a shape, it glows red. Tap another, it glows blue. They smash together.';
-    if (id === 'orb3') return 'Swap: tap a shape, trade places, it gets a bomb. Plant: tap points, blast there, leave a bomb at each. Dots refill one by one.';
-    return 'Tap Fire, then tap a shape. Pick Slash and draw to cut. Hold Aura to charge power.';
+  if (ph.id === 'opening') {
+    if (id === 'orb2') return 'Whole field is open. Magnetize: tap a shape red, tap another blue, they smash together.';
+    if (id === 'orb3') return 'Whole field is open. Swap: tap a shape, trade places, it gets a bomb. Plant: tap points, blast there, leave bombs. Dots refill one by one.';
+    return 'Whole field is open. Tap Fire then a shape. Pick Slash and draw to cut. Hold Aura to charge.';
   }
-  if (zone.id === 'court' && id === 'orb2') {
-    return 'Farther apart means a harder magnet smash. Props work too.';
-  }
-  if (zone.id === 'classroom' && id === 'orb2') {
-    return 'Magnetize a shape into a building. Buildings anchor, shapes smash.';
-  }
-  if (id === 'orb2' && (zone.id === 'keeper' || zone.id === 'warden')) {
-    return 'Bosses are heavy. Magnetize them into props and walls.';
-  }
-  return zone.help;
+  if (ph.id === 'pressure' && id === 'orb2') return 'Farther apart means a harder magnet smash. Props work too.';
+  if (ph.boss && id === 'orb2') return 'Bosses are heavy. Magnetize them into props and walls.';
+  return ph.help;
 }
 
 
@@ -3874,13 +3944,10 @@ function plantTap(x, y) {
     updateAbilityButtons();
     return true;
   }
-  const zone = currentZone();
   const point = groundPointAtScreen(x, y).setY(0);
+  /* Whole field is open: plant anywhere inside the field. */
   point.x = THREE.MathUtils.clamp(point.x, -ARENA.x + 0.5, ARENA.x - 0.5);
-  /* Stay inside the open area. A point past the gate is pulled to
-     the gate line, so the blast can always reach it. */
-  const zMin = state.level.phase === 'advance' ? ARENA.zMin + 0.5 : zone.zNorth + 0.65;
-  point.z = THREE.MathUtils.clamp(point.z, zMin, Math.min(ARENA.zMax - 0.5, zone.zSouth + 3.5));
+  point.z = THREE.MathUtils.clamp(point.z, ARENA.zMin + 0.5, ARENA.zMax - 0.5);
   plant.queue.push(point);
   plant.markers.push(plantMarker(point));
   plant.left--;
@@ -3954,10 +4021,9 @@ function updatePlant(dt) {
 function triggerNuke() {
   if (player.cfg.id !== 'orb3' || state.aura < 100 ||
       state.screen !== 'game' || state.dialogue) return false;
-  const zone = currentZone();
   const centre = new THREE.Vector3(
-    THREE.MathUtils.clamp(player.pos.x * 0.5, -6, 6), 0,
-    (zone.zNorth + zone.zSouth) / 2);
+    THREE.MathUtils.clamp(player.pos.x, -ARENA.x + 2, ARENA.x - 2), 0,
+    THREE.MathUtils.clamp(player.pos.z - 4, ARENA.zMin + 2, ARENA.zMax - 2));
   makeBomb(centre, { timer: 1.1, kind: 'nuke', big: true,
     damage: 185, radius: 11 });
   state.aura = 0;
@@ -4007,13 +4073,13 @@ function updateHud() {
   els.hpFill.classList.toggle('low', pct < 32);
   els.hpName.textContent = player.cfg.name + ' HP';
   els.timer.textContent = fmtTime(state.timer);
-  els.wave.textContent = 'Level ' + state.level.id + ' · ' + currentZone().name;
-  els.leftCount.textContent = enemies.filter(e => !e.dead).length;
+  els.wave.textContent = 'Level ' + state.level.id + ' · ' + currentFlow().name;
+  els.leftCount.textContent = shapesRemaining();
   const boss = enemies.filter(e => !e.dead && e.spec.boss)
     .sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0];
   if (boss && state.screen === 'game') {
     els.bossWrap.classList.remove('hidden');
-    els.bossName.textContent = currentZone().bossName || (boss.type === 'boss' ? 'The Warden' : 'The Keeper');
+    els.bossName.textContent = boss.type === 'boss' ? currentLevel().bossName : currentLevel().miniName;
     els.bossFill.style.width = Math.max(0, boss.hp / boss.maxHp * 100) + '%';
   } else {
     els.bossWrap.classList.add('hidden');
@@ -4050,7 +4116,7 @@ function showScreen(name) {
   els.settings.classList.toggle('hidden', name !== 'settings');
   els.pause.classList.toggle('hidden', name !== 'pause');
   const inGame = name === 'game' || name === 'pause';
-  if (!inGame) { els.objective.classList.add('hidden'); gateBarrier.visible = false; }
+  if (!inGame) { els.objective.classList.add('hidden'); }
   else if (state.level.phase !== 'idle') setObjective(els.objective.textContent);
   els.hud.classList.toggle('hidden', !inGame);
   if (name !== 'clear' && name !== 'over') els.banner.classList.add('hidden');
@@ -4071,7 +4137,7 @@ function refreshLevelCards() {
       ? 'Cleared in ' + fmtTime(progress.bestTime2) + '. Play it again any time.'
       : 'The shapes fled to the park. Take back the playground and pond.';
   } else {
-    note1.textContent = 'The shapes took the school. Push in and take it back.';
+    note1.textContent = 'The shapes took the school. Hold the whole field and take it back.';
     note2.textContent = 'Locked. Clear the School Grounds first.';
     card2.classList.add('locked');
   }
@@ -4100,30 +4166,46 @@ function startLevel(levelId) {
   state.ability = player.cfg.abilities[0]; state.fireCd = 0;
   state.aura = 0; state.auraCharging = false; state.auraTier = 0; state.auraFull = false;
   clearMagnet(); clearBombs();
-  state.level = { id, zone: 0, waveInZone: 0, phase: 'intro', shapesCleared: 0 };
+  state.level = { id, flow: 0, phase: 'intro', shapesCleared: 0, spawnedInPhase: 0, bossSpawned: false, bossDown: false, spawnT: 0, graceT: 0, checkpoint: 0, checkpointCleared: 0, spawnLog: [], flowSpeed: 1, flowPaused: false, phaseT: 0 };
   state.dialogue = null;
   els.dialogue.classList.add('hidden');
+  clearEnemies();
+  placeBystandersWholeField();
   showScreen('game');
-  enterZone(0, { phase: 'intro' });
+  enterFlowPhase(0, { firstDelay: 0.7 });
   startDialogue(beatLines('intro'), () => {
     state.level.phase = 'fight';
     state.running = true;
+    /* Opening grace: first shapes step in far away and take
+       their time before they start coming. */
+    state.level.graceT = 3.2;
+    state.level.spawnT = 0.7;
     els.zoneHint.classList.add('show');
     els.moveLabel.classList.add('show');
     setTimeout(() => { els.zoneHint.classList.remove('show'); els.moveLabel.classList.remove('show'); }, 4200);
     updateHud();
   });
 }
-function retryZone() {
+function retryPhase() {
   ensureAudio();
-  const zone = currentZone();
-  resetPlayer(0, Math.min(ARENA.zMax - 0.6, zone.zSouth - 0.8));
+  /* Fair retry: restart the current flow phase checkpoint with
+     full health. Props stay as they are, no story replay. */
+  const start = currentLevel().start;
+  resetPlayer(start.x, start.z);
+  state.level.shapesCleared = state.level.checkpointCleared;
+  state.level.phase = 'fight';
+  state.level.graceT = 2.2;
   state.running = true;
   state.dialogue = null;
   els.dialogue.classList.add('hidden');
+  clearEnemies();
+  clearBombs();
+  clearMagnet();
   showScreen('game');
-  enterZone(state.level.zone);
+  enterFlowPhase(state.level.checkpoint, { firstDelay: 0.9, checkpoint: false });
+  state.level.checkpointCleared = state.level.shapesCleared;
 }
+function retryZone() { retryPhase(); }
 function onLevelClear() {
   if (state.screen !== 'game') return;
   state.running = false;
@@ -4171,11 +4253,11 @@ function onGameOver() {
   els.banner.classList.remove('hidden');
   els.bannerTitle.textContent = 'Knocked out';
   els.bannerText.textContent = 'The shapes got ' + player.cfg.name + ' at ' +
-    currentZone().name + '. The team pulls you back.';
+    currentFlow().name + '. The team pulls you back.';
   els.bannerMenu.innerHTML = '';
   const retry = document.createElement('button');
-  retry.className = 'big-btn'; retry.textContent = 'Retry this area';
-  retry.onclick = () => { sfx.tap(); retryZone(); };
+  retry.className = 'big-btn'; retry.textContent = 'Retry this phase';
+  retry.onclick = () => { sfx.tap(); retryPhase(); };
   const restart = document.createElement('button');
   restart.className = 'big-btn secondary'; restart.textContent = 'Restart level';
   restart.onclick = () => { sfx.tap(); startLevel(state.level.id); };
@@ -4605,9 +4687,6 @@ function updatePlayer(dt) {
   if (!state.plant.active || !state.plant.target) player.pos.addScaledVector(player.vel, dt);
   player.pos.x = THREE.MathUtils.clamp(player.pos.x, -ARENA.x, ARENA.x);
   player.pos.z = THREE.MathUtils.clamp(player.pos.z, ARENA.zMin, ARENA.zMax);
-  if (state.level.phase === 'fight') {
-    player.pos.z = Math.max(player.pos.z, currentZone().zNorth + 0.55);
-  }
   player.moving = player.vel.length() > 0.6;
   if (player.moving && player.dashT <= 0) {
     moveTrailTimer -= dt;
@@ -4640,9 +4719,13 @@ function updateEnemies(dt) {
     }
     e.flash = Math.max(0, e.flash - dt);
     e.hitCd = Math.max(0, e.hitCd - dt);
+    e.age = (e.age || 0) + dt;
+    e.approachT = Math.max(0, (e.approachT || 0) - dt);
     const toPlayer = player.pos.clone().sub(e.pos).setY(0);
     const dist = toPlayer.length();
-    const aggro = dist < e.spec.aggro && state.screen === 'game';
+    /* New shapes settle first, then come. No instant rush. */
+    const aggro = e.approachT <= 0 && state.screen === 'game' && !state.dialogue &&
+      state.level.phase === 'fight';
     const baseY = e.spec.hover;
 
     if (e.magnetized) { e.vel.multiplyScalar(Math.pow(0.001, dt)); }
@@ -4653,21 +4736,43 @@ function updateEnemies(dt) {
         dir.x += -dir.z * side; dir.z += dir.x * side;
         dir.normalize();
       }
-      e.vel.lerp(dir.multiplyScalar(e.spec.speed), 1 - Math.pow(0.01, dt));
+      /* Steer around big props so shapes do not stick on
+         buildings, the bandstand, swings or trees. */
+      if (e.type !== 'flyer') {
+        activeDestructibles().forEach(d => {
+          if (d.dead || d.spec.radius < 1.05) return;
+          const away = e.pos.clone().sub(d.pos).setY(0);
+          const dd = away.length();
+          const clear = d.spec.radius + e.spec.radius + 0.9;
+          if (dd > 0.01 && dd < clear) {
+            away.normalize();
+            const tangent = new THREE.Vector3(-away.z, 0, away.x);
+            if (tangent.dot(dir) < 0) tangent.multiplyScalar(-1);
+            dir.addScaledVector(away, (1 - dd / clear) * 1.5)
+               .addScaledVector(tangent, (1 - dd / clear) * 1.1);
+          }
+        });
+        dir.normalize();
+      }
+      /* Ease in: first moments after settling are slower. */
+      const ramp = Math.min(1, 0.35 + e.age * 0.3);
+      /* Far shapes travel in briskly, then fight at normal speed. */
+      const entryBoost = dist > 12 ? (e.spec.boss ? 2.6 : 1.55)
+        : dist > 8 ? 1.25 : 1;
+      e.vel.lerp(dir.multiplyScalar(e.spec.speed * ramp * entryBoost),
+        1 - Math.pow(0.01, dt));
     } else if (!aggro) {
       const wander = new THREE.Vector3(
         Math.sin(state.time * 0.5 + e.seed) * 0.5, 0,
         Math.cos(state.time * 0.4 + e.seed * 2) * 0.5);
-      const toHome = e.home.clone().sub(e.pos).setY(0).multiplyScalar(0.4);
+      const toHome = e.home.clone().sub(e.pos).setY(0).multiplyScalar(0.12);
       e.vel.lerp(wander.add(toHome), 1 - Math.pow(0.05, dt));
     } else {
       e.vel.multiplyScalar(Math.pow(0.001, dt));
     }
     e.pos.addScaledVector(e.vel, dt);
     e.pos.x = THREE.MathUtils.clamp(e.pos.x, -ARENA.x, ARENA.x);
-    if (!e.magnetized) e.pos.z = THREE.MathUtils.clamp(e.pos.z,
-      Math.max(ARENA.zMin, currentZone().zNorth + 0.4),
-      Math.min(ARENA.zMax, currentZone().zSouth - 0.3));
+    e.pos.z = THREE.MathUtils.clamp(e.pos.z, ARENA.zMin, ARENA.zMax);
     const bobAmt = e.type === 'bulky' ? 0.02 : (baseY > 0.2 ? 0.2 : 0.08);
     e.pos.y = baseY + Math.sin(state.time * 2.4 + e.seed) * bobAmt;
 
@@ -4767,7 +4872,7 @@ function updateEnemies(dt) {
       }
     }
     // Contact damage
-    if (state.screen === 'game' && dist < e.spec.radius + 0.62 && e.hitCd <= 0) {
+    if (state.screen === 'game' && e.approachT <= 0 && dist < e.spec.radius + 0.62 && e.hitCd <= 0) {
       e.hitCd = 0.9;
       hurtPlayer(e.spec.damage, e.pos);
     }
@@ -4968,6 +5073,7 @@ function tick() {
     state.fireCd = Math.max(0, state.fireCd - dt);
     updateAbilityButtons();
     updatePlayer(dt);
+    updateSpawnDirector(dt);
     updateEnemies(dt);
     updateDestructibles(dt);
     updateBystanders(dt);
@@ -4976,10 +5082,6 @@ function tick() {
     updateMagnet(dt);
     updateBombs(dt);
     updateAura(dt);
-    if (state.level.phase === 'advance' &&
-        player.pos.z < currentZone().zNorth - 0.4) {
-      enterZone(state.level.zone + 1);
-    }
     if (Math.floor(state.time * 4) !== Math.floor((state.time - dt) * 4)) updateHud();
   } else if (state.screen === 'home' || state.screen === 'settings' || state.screen === 'levels') {
     player.model.position.set(-1.15, 0, -5.4);
@@ -5034,8 +5136,8 @@ window.__game = {
   get destructibles() { return destructibles; },
   get bystanders() { return bystanders; },
   get projectiles() { return projectiles; },
-  startGame, startLevel, retryZone, selectCharacter, showScreen, doSpecial, tryDash, armAbility,
-  advanceDialogue, endDialogue, currentZone, currentLevel, STORY, LEVEL1, LEVEL2, LEVELS, progress, hurtPlayer, beatLines, activeDestructibles,
+  startGame, startLevel, retryZone, retryPhase, selectCharacter, showScreen, doSpecial, tryDash, armAbility,
+  advanceDialogue, endDialogue, currentZone, currentFlow, currentLevel, shapesRemaining, STORY, LEVEL1, LEVEL2, LEVELS, progress, hurtPlayer, beatLines, activeDestructibles,
   magnetTap, clearMagnet, auraMult, startAuraCharge, stopAuraCharge, swapTap, plantTap, triggerNuke,
   get bombs() { return state.bombs; },
   get magnet() { return state.magnet; },
@@ -5043,6 +5145,12 @@ window.__game = {
   setPropPos(i, x, z) { const d = destructibles[i]; if (d) { d.pos.x = x; d.pos.z = z; } },
   get companions() { return companions; },
   killZone() { enemies.filter(e => !e.dead).forEach(e => damageEnemy(e, 99999)); },
+  killAlive() { enemies.filter(e => !e.dead).forEach(e => damageEnemy(e, 99999)); },
+  get pendingSpawns() { return pendingSpawns; },
+  spawnNow(type, x, z) { return spawnEnemyAt(type, x, z, { approachDelay: 0 }); },
+  setFlowSpeed(v) { state.level.flowSpeed = v; },
+  setFlowPaused(v) { state.level.flowPaused = !!v; },
+  enterFlowPhase,
   setPlayer(x, z) { player.pos.set(x, 0, z); },
   explodeAtEnemy(i) { const e = enemies[i]; if (e && !e.dead) fireExplosion(enemyCenter(e), false); },
   destructibleScreenPos(i) {

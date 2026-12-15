@@ -16,23 +16,29 @@ Plain static files, GitHub Pages ready. Three.js is vendored in `vendor/`.
 
 ## Level 1: School Grounds (first crossover)
 
-A progressing level, not waves. About 5 minutes normal, about 3 skilled.
-Journey north through zones: The Gate, The Court, Classroom Blocks, The
-Keeper (mini boss), School Steps, The Warden (main boss). Clear a zone, the
-white gate line opens, objective line tells you where to push. Level clear
-screen shows time and shapes cleared, primary button goes Next to Level 2
-The Park, with Replay and Home secondary. Progress plus best times save in
-localStorage. Death retries the current zone.
+Open field, no sections. About 5 minutes normal, about 3 skilled. The
+whole school field is walkable from the start, back to front, no gates.
+A spawn director trickles shapes in from the field edges with a white
+telegraph ring, always well away from the orb, never in front or on top.
+Opening grace: first shapes step in far away and settle before coming.
+Flow phases ramp rate and mix: opening, pressure, The Keeper mini boss
+walks in from the far end with escorts, final surge, The Warden main boss
+from the far end. Clear when the Warden falls; remaining small shapes
+shatter. Shapes counter shows total remaining including unspawned.
+Level clear screen shows time and shapes cleared, primary button goes
+Next to Level 2 The Park, with Replay and Home secondary. Progress plus
+best times save in localStorage. Death retries the current flow phase
+checkpoint with full health, props stay as they are, no story replay.
 
 Story: solid shapes are taking over places people love, one location at a
 time, all in the same city. Each orb has their own arc; crossover levels
 bring them to the same place. Level 1 is the first crossover: all three
-arrive at the school gate for different reasons. Story only before and
-after the level: intro talk at the gate (warnings about the court,
+arrive at the school for different reasons. Story only before and
+after the level: intro talk (warnings about the court,
 classrooms, Keeper and Warden folded in), then pure play with no dialogue
 boxes, pauses or barks, then outro talk after the Warden falls, with the
 shapes fleeing to the Park. Intro and outro shift by picked orb. Death
-retry goes straight back to the zone with no story replay. No orb names
+retry goes straight back to the phase with no story replay. No orb names
 yet: UI and dialogue use power labels. Story bible: `STORY.md`. All lines
 live in the `STORY` data in `index.html`, easy to rewrite.
 
@@ -55,7 +61,7 @@ live in the `STORY` data in `index.html`, easy to rewrite.
   after planting. Each jump spends one dot. Dots refill one by one on a
   timer even after partial use, with a half dot showing refill progress.
   No hard lockout. Own bombs never hurt the orb. At full aura the Swap icon
-  becomes Nuke: a giant bomb at the field centre, wide shockwave, consumes
+  becomes Nuke: a giant bomb near the orb, wide shockwave, consumes
   all aura.
 - Pulse for every orb: shockwave ring and particles in the orb colour,
   knockback focused, modest damage, cooldown.
@@ -71,8 +77,9 @@ live in the `STORY` data in `index.html`, easy to rewrite.
   edge, classroom blocks, sheds, school building with clock tower, lamps,
   trees, fences. 31 destructible school props with cracks, leaning, smoke,
   rubble.
-- Level 2 The Park: Park Gate, Playground, Pond Edge, Tree Grove mini boss
-  (Grove Keeper), Picnic Grounds, Bandstand main boss (Bandstand Warden).
+- Level 2 The Park: same open field flow across gate, playground, pond,
+  grove, picnic grounds and bandstand. Grove Keeper mini boss and
+  Bandstand Warden main boss walk in from the far end.
   Magnet lead arc, playable with any orb, intro and outro shift by orb,
   shapes flee toward the city street at the end. Destructible swings, slide,
   seesaws, toy crates, fountains, benches, bins, picnic tables, trees,
@@ -106,11 +113,12 @@ dialogue system, unique power sets, aura, destructibles, bystanders, saves.
 
     node verify.mjs
 
-Plays Level 1 and Level 2 end to end headless at 390x844 (test hooks for
-zone kills), checks intro dialogue before play, zero dialogue or barks
-during zones and boss fights in both levels, outro before clear screens,
-Next Level 2 button starting the Park intro, park zones and bosses in
-order, crossover variants, icon sets per orb, aura charging, magnetize
+Plays Level 1 and Level 2 end to end headless at 390x844 (flow speed
+test hook plus kill hooks), checks whole field reachable before any
+kill, first spawn far with no opening contact, spawns continuing with
+no section trigger, mini and main bosses entering by phase, intro
+dialogue before play, zero dialogue during play in both levels, outro
+before clear screens, Next Level 2 button starting the Park intro, crossover variants, icon sets per orb, aura charging, magnetize
 distance scaling and prop pairing, pulse knockback, bottom-screen swap
 with a prop in the way, swap again after cooldown, plant 4 queued points
 leaving 4 bombs, partial plant use refilling dot by dot back to 4,
