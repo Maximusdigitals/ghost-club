@@ -143,7 +143,7 @@
     margin-top:5px; overflow:hidden; }
   #aura-fill { height:100%; width:0%; border-radius:999px; background:#54e0ff;
     transition:width .12s ease; }
-  #ability-aura { position:relative; }
+  #ability-aura { position:absolute; }
   #ability-aura .ball { position:absolute; left:50%; top:7px; width:22px; height:22px;
     transform:translateX(-50%); border-radius:50%; overflow:hidden;
     border:1.5px solid rgba(255,255,255,.85); background:rgba(255,255,255,.08); }
@@ -168,15 +168,17 @@
     margin-top:7px; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,.4); }
   #boss-fill { height:100%; width:100%; background:#f4f6ff; transition:width .18s ease; }
 
-  #specials { position:absolute; right:10px; bottom:calc(154px + env(safe-area-inset-bottom));
-    display:flex; flex-direction:column; gap:7px; pointer-events:none; z-index:8; }
+  /* Right thumb cluster: casual arc of abilities over boost.
+     Boost is biggest in the corner, melee sits beside it. */
+  #specials { position:absolute; right:0; bottom:0; width:218px; height:258px;
+    pointer-events:none; z-index:8; }
   .special-btn {
     pointer-events:auto; appearance:none; cursor:pointer; font-family:inherit;
-    width:52px; height:52px; border-radius:50%; position:relative; overflow:hidden; color:#fff;
+    width:54px; height:54px; border-radius:50%; position:absolute; overflow:hidden; color:#fff;
     background:radial-gradient(circle at 34% 28%, rgba(58,62,92,.88), rgba(22,24,44,.92) 68%);
     border:1px solid rgba(235,238,255,.34);
     box-shadow:inset 0 1px 2px rgba(255,255,255,.28), 0 8px 18px rgba(0,0,0,.42);
-    opacity:.88; transition:transform .1s ease, opacity .1s ease, border-color .1s ease, box-shadow .1s ease;
+    opacity:.86; transition:transform .1s ease, opacity .1s ease, border-color .1s ease, box-shadow .1s ease;
   }
   .special-btn:active { transform:translateY(1px) scale(.96); }
   .special-btn svg { width:22px; height:22px; display:block; margin:4px auto 0; filter:drop-shadow(0 2px 5px rgba(0,0,0,.6)); }
@@ -187,12 +189,16 @@
   .special-btn.armed { opacity:1; border-color:rgba(255,255,255,.95); transform:scale(1.04);
     box-shadow:inset 0 1px 2px rgba(255,255,255,.4), 0 0 0 1.5px rgba(255,255,255,.75),
       0 8px 18px rgba(0,0,0,.45); }
-  #ability-status { position:absolute; width:96px; right:0; line-height:1.25;
-    bottom:calc(392px + env(safe-area-inset-bottom)); text-align:center;
+  #specials .special-btn[data-slot="0"] { right:104px; bottom:calc(92px + env(safe-area-inset-bottom)); }
+  #specials .special-btn[data-slot="1"] { right:46px; bottom:calc(108px + env(safe-area-inset-bottom)); }
+  #specials .special-btn[data-slot="2"] { right:8px; bottom:calc(166px + env(safe-area-inset-bottom)); }
+  #specials .special-btn[data-slot="3"] { right:72px; bottom:calc(164px + env(safe-area-inset-bottom)); }
+  #ability-status { position:absolute; width:150px; right:8px; line-height:1.25;
+    bottom:calc(232px + env(safe-area-inset-bottom)); text-align:center;
     font-size:8px; font-weight:900; letter-spacing:.03em; text-transform:uppercase; color:rgba(246,247,255,.9);
     text-shadow:0 2px 8px rgba(0,0,0,.9); pointer-events:none; }
   #slash-charge { position:absolute; left:50%;
-    bottom:calc(142px + env(safe-area-inset-bottom));
+    bottom:calc(196px + env(safe-area-inset-bottom));
     transform:translateX(-50%); width:150px; height:3px;
     border-radius:999px; background:rgba(255,255,255,.18);
     overflow:hidden; display:none; pointer-events:none; z-index:8; }
@@ -200,20 +206,20 @@
     box-shadow:0 0 10px rgba(255,255,255,.75); }
 
   #help-line {
-    position:absolute; left:50%; transform:translateX(-50%);
-    width:max-content; max-width:min(252px, calc(100% - 148px));
-    bottom:calc(146px + env(safe-area-inset-bottom)); text-align:center;
+    position:absolute; left:14px;
+    width:max-content; max-width:min(206px, calc(100% - 232px));
+    bottom:calc(272px + env(safe-area-inset-bottom)); text-align:left;
     font-size:11px; font-weight:650; color:rgba(232,236,255,.92); line-height:1.42;
     padding:8px 13px; border-radius:14px; pointer-events:none;
     background:rgba(10,13,40,.55); border:1px solid rgba(150,175,255,.22);
     text-shadow:0 1px 6px rgba(0,0,0,.8); transition:opacity .6s ease;
   }
 
-  /* Fixed centre sphere toggle. Only this ball moves the orb. */
-  #joystick { position:absolute; z-index:8; left:50%;
-    bottom:calc(16px + env(safe-area-inset-bottom));
-    width:112px; height:112px; border-radius:50%; pointer-events:auto;
-    touch-action:none; cursor:pointer; transform:translateX(-50%);
+  /* Floating left movement sphere: invisible at rest, pops up
+     at the left thumb when it touches, hides on release. */
+  #joystick { position:absolute; z-index:8; left:76px; top:70%;
+    width:116px; height:116px; border-radius:50%; pointer-events:none;
+    touch-action:none; transform:translate(-50%,-50%) scale(.82);
     border:1px solid rgba(255,255,255,.42);
     background:
       radial-gradient(circle at 32% 24%, rgba(255,255,255,.98) 0 7%, rgba(255,255,255,.48) 15%, transparent 34%),
@@ -223,7 +229,7 @@
       inset 10px 12px 24px rgba(255,255,255,.24),
       0 16px 30px rgba(0,0,0,.52),
       0 0 0 7px rgba(10,13,40,.24);
-    opacity:.96; transition:opacity .25s ease;
+    opacity:0; transition:opacity .14s ease, transform .14s ease;
   }
   #joystick::before { content:""; position:absolute; left:18px; top:13px;
     width:34px; height:20px; border-radius:50%; transform:rotate(-24deg);
@@ -233,7 +239,7 @@
     width:82px; height:18px; border-radius:50%; transform:translateX(-50%);
     background:radial-gradient(ellipse, rgba(0,0,0,.48), rgba(0,0,0,0) 70%);
     pointer-events:none; z-index:-1; }
-  #joystick.active { opacity:1; border-color:rgba(255,255,255,.82); }
+  #joystick.active { opacity:.96; border-color:rgba(255,255,255,.82); transform:translate(-50%,-50%) scale(1); }
   #joystick-nub { position:absolute; left:50%; top:50%; width:48px; height:48px;
     border-radius:50%; pointer-events:none;
     border:1px solid rgba(255,255,255,.72);
@@ -243,9 +249,9 @@
     transform:translate(-50%,-50%);
     box-shadow:inset -7px -9px 15px rgba(20,22,40,.38),
       inset 5px 6px 12px rgba(255,255,255,.55), 0 7px 16px rgba(0,0,0,.48); }
-  #dash-btn { position:absolute; z-index:8; left:16px;
-    bottom:calc(39px + env(safe-area-inset-bottom));
-    width:66px; height:66px; border-radius:50%; pointer-events:auto;
+  #dash-btn { position:absolute; z-index:9; right:12px;
+    bottom:calc(14px + env(safe-area-inset-bottom));
+    width:78px; height:78px; border-radius:50%; pointer-events:auto;
     touch-action:none; cursor:pointer; overflow:hidden; color:#fff;
     font-family:inherit; appearance:none;
     background:radial-gradient(circle at 34% 28%, rgba(58,62,92,.9), rgba(22,24,44,.94) 68%);
@@ -253,14 +259,32 @@
     box-shadow:inset 0 1px 2px rgba(255,255,255,.3), 0 10px 22px rgba(0,0,0,.46);
     transition:opacity .25s ease, transform .08s ease; }
   #dash-btn:active { transform:scale(.95); }
-  #dash-btn svg { width:27px; height:27px; display:block; margin:7px auto 0;
+  #dash-btn svg { width:32px; height:32px; display:block; margin:9px auto 0;
     filter:drop-shadow(0 2px 5px rgba(0,0,0,.6)); }
   #dash-btn .dash-name { display:block; font-size:8px; font-weight:900;
     letter-spacing:.14em; text-transform:uppercase; margin-top:0;
     text-shadow:0 1px 5px rgba(0,0,0,.8); }
   #dash-btn .cd { position:absolute; inset:0; border-radius:50%; pointer-events:none;
     background:conic-gradient(rgba(4,4,18,.78) calc(var(--cd,0) * 1turn), transparent 0); }
-  #hud.dialogue-open #joystick, #hud.dialogue-open #dash-btn {
+  #melee-btn { position:absolute; z-index:9; right:100px;
+    bottom:calc(18px + env(safe-area-inset-bottom));
+    width:64px; height:64px; border-radius:50%; pointer-events:auto;
+    touch-action:none; cursor:pointer; overflow:hidden; color:#fff;
+    font-family:inherit; appearance:none; opacity:.9;
+    background:radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--orb-accent, #54e0ff) 46%, rgba(58,62,92,.9)), rgba(22,24,44,.94) 72%);
+    border:1px solid rgba(255,255,255,.55);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.34), 0 10px 22px rgba(0,0,0,.46);
+    transition:opacity .25s ease, transform .08s ease; }
+  #melee-btn:active { transform:scale(.94); }
+  #melee-btn svg { width:25px; height:25px; display:block; margin:6px auto 0;
+    filter:drop-shadow(0 2px 5px rgba(0,0,0,.6)); }
+  #melee-btn .melee-name { display:block; font-size:7px; font-weight:900;
+    letter-spacing:.05em; text-transform:uppercase; margin-top:0; padding:0 3px;
+    white-space:nowrap; overflow:hidden; text-shadow:0 1px 5px rgba(0,0,0,.85); }
+  #melee-btn .cd { position:absolute; inset:0; border-radius:50%; pointer-events:none;
+    background:conic-gradient(rgba(4,4,18,.78) calc(var(--cd,0) * 1turn), transparent 0); }
+  #hud.dialogue-open #joystick, #hud.dialogue-open #dash-btn,
+  #hud.dialogue-open #melee-btn, #hud.dialogue-open #specials {
     opacity:0; pointer-events:none; }
 
   #banner { position:absolute; inset:0; z-index:9; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -387,9 +411,12 @@
     <div id="slash-charge"><div id="slash-charge-fill"></div></div>
     <button id="dash-btn" aria-label="Dash">
       <svg viewBox="0 0 24 24" fill="none"><path d="M4 5l7 7-7 7M12 5l7 7-7 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="dash-name">Dash</span><span class="cd"></span></button>
-    <div id="joystick" role="button" aria-label="Move toggle"><div id="joystick-nub"></div></div>
-    <div id="help-line">Centre sphere moves. Left button dashes.<br>Pick Fire, then tap shapes. Pick Slash, then draw.</div>
+      <span class="dash-name">Boost</span><span class="cd"></span></button>
+    <button id="melee-btn" aria-label="Melee">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M7 11V6.5a1.8 1.8 0 0 1 3.6 0V5a1.8 1.8 0 0 1 3.6 0v1.5a1.8 1.8 0 0 1 3.6 0V11c0 5-2.4 9-6.4 9S5 16.6 5 13.2V11a2 2 0 0 1 2-2Z" fill="#f2f4ff"/><path d="M5 13h13" stroke="rgba(20,22,40,.35)" stroke-width="1.6"/></svg>
+      <span class="melee-name" id="melee-name">Melee</span><span class="cd"></span></button>
+    <div id="joystick" aria-hidden="true"><div id="joystick-nub"></div></div>
+    <div id="help-line">Left thumb moves, right buttons fight.<br>Pick Fire, then tap shapes. Pick Slash, then draw.</div>
   </div>
 
   <div id="banner" class="hidden">
@@ -539,36 +566,41 @@ import * as THREE from 'three';
    ============================================================ */
 const CHARACTERS = [
   {
-    id: 'orb1', name: 'Slash-Fire', voice: 620, trait: 'brave', moveType: 'tap', moveLabel: 'Slash + Fire + Pulse',
-    desc: 'Brave. Out to prove himself. Draw thin white slashes, tap to fire small explosions, pulse to push shapes back.',
+    id: 'orb1', name: 'Slash-Fire', voice: 620, trait: 'brave', moveType: 'tap', moveLabel: 'Slash + Fire + Flame Arc',
+    melee: { name: 'Flame Arc', desc: 'quick burning crescent in front' },
+    desc: 'Brave. Out to prove himself. Draw thin white slashes, tap to fire small explosions, Flame Arc melee, pulse to push shapes back.',
     abilities: ['slash', 'fireball', 'pulse'],
     pattern: 'stripes', feature: 'horns', speed: 6.4, power: 1.0,
     colors: { base: 0x18b7e8, pattern: 0xeaf9ff, accent: 0x54e0ff, feature: 0xffd166 },
   },
   {
-    id: 'orb2', name: 'Magnet', voice: 880, trait: 'dry', moveType: 'magnetize', moveLabel: 'Magnetize + White Pulse + Pulse',
-    desc: 'Dry and funny. Left, then came back. Touch two things, red then blue, and they smash together. White Pulse ultimate drags a whole cluster together. Pulse pushes shapes back.',
+    id: 'orb2', name: 'Magnet', voice: 880, trait: 'dry', moveType: 'magnetize', moveLabel: 'Magnetize + White Pulse + Spark Palm',
+    melee: { name: 'Spark Palm', desc: 'yanks shapes close, then bursts them back' },
+    desc: 'Dry and funny. Left, then came back. Touch two things, red then blue, and they smash together. White Pulse ultimate drags a whole cluster together. Spark Palm melee. Pulse pushes shapes back.',
     abilities: ['magnetize', 'whitepulse', 'pulse'],
     pattern: 'spots', feature: 'halo', speed: 6.9, power: 1.15,
     colors: { base: 0xe83e9b, pattern: 0xffe3f2, accent: 0xff6ee0, feature: 0xffd166 },
   },
   {
-    id: 'orb3', name: 'Swap-Bomber', voice: 440, trait: 'calm', moveType: 'swap', moveLabel: 'Swap + Plant + Pulse',
-    desc: 'Calm. Has seen the shapes before. Swap places with shapes or objects and leave a bomb, plant bombs as you dash, pulse to push shapes back. Full aura turns Swap into Nuke.',
+    id: 'orb3', name: 'Swap-Bomber', voice: 440, trait: 'calm', moveType: 'swap', moveLabel: 'Swap + Plant + Bomb Punch',
+    melee: { name: 'Bomb Punch', desc: 'plants a mini bomb with a punch' },
+    desc: 'Calm. Has seen the shapes before. Swap places with shapes or objects and leave a bomb, plant bombs as you dash, Bomb Punch melee, pulse to push shapes back. Full aura turns Swap into Nuke.',
     abilities: ['swap', 'plant', 'pulse'],
     pattern: 'swirl', feature: 'crystal', speed: 5.9, power: 1.35,
     colors: { base: 0xf59b1d, pattern: 0xfff1d4, accent: 0xffc94d, feature: 0x9fe8ff },
   },
   {
-    id: 'orb4', name: 'Space-Bender', voice: 520, trait: 'quiet defender', moveType: 'bend', moveLabel: 'Bend + Crack + Pulse',
-    desc: 'Quiet defender. Draw bent space to block and pull shapes, crack jump to safety, pulse in violet.',
+    id: 'orb4', name: 'Space-Bender', voice: 520, trait: 'quiet defender', moveType: 'bend', moveLabel: 'Bend + Crack + Ripple Palm',
+    melee: { name: 'Ripple Palm', desc: 'bent-space ripple pushes and slows' },
+    desc: 'Quiet defender. Draw bent space to block and pull shapes, crack jump to safety, Ripple Palm melee, pulse in violet.',
     abilities: ['bend', 'crack', 'pulse'],
     pattern: 'shards', feature: 'mirror', speed: 6.1, power: 1.05,
     colors: { base: 0x6d4bd8, pattern: 0xe6dcff, accent: 0xa78bfa, feature: 0xd8ccff },
   },
   {
-    id: 'orb5', name: 'Time-Stopper', voice: 700, trait: 'punctual fixer', moveType: 'timestop', moveLabel: 'Time Stop + Jackhammer + Pulse',
-    desc: 'Punctual fixer. A little robot with big fists levitates behind him. Stop time in black and white, dash twice as far, jackhammer shapes in front. Pulse in teal.',
+    id: 'orb5', name: 'Time-Stopper', voice: 700, trait: 'punctual fixer', moveType: 'timestop', moveLabel: 'Time Stop + Jackhammer + Robot Fist',
+    melee: { name: 'Robot Fist', desc: 'one huge robot punch in front' },
+    desc: 'Punctual fixer. A little robot with big fists levitates behind him. Stop time in black and white, dash twice as far, jackhammer shapes in front, Robot Fist melee. Pulse in teal.',
     abilities: ['timestop', 'jackhammer', 'pulse'],
     pattern: 'clock', feature: 'clock', speed: 6.6, power: 1.1,
     colors: { base: 0xd8a83a, pattern: 0xf2e6c9, accent: 0x2dd4bf, feature: 0xf2e6c9 },
@@ -3814,7 +3846,8 @@ const state = {
   jackhammer: { active: false, t: 0, cd: 0, punchT: 0, punchCount: 0, punches: 0, auraFrac: 0, lastHits: 0 },
   bombs: [], swapCd: 0, plant: { queue: [], active: false, cd: 0, left: 4, target: null, refillT: 0, refillEvery: 2.2, pauseT: 0, markers: [] },
   bend: { cd: 0, drawing: null }, crackCd: 0,
-  fxMetrics: { slash: null, fire: null, magnet: null, bend: null, pulse: null, bomb: null, whitePulse: null },
+  melee: { cd: 0, last: null, robotT: 0 },
+  fxMetrics: { slash: null, fire: null, magnet: null, bend: null, pulse: null, bomb: null, whitePulse: null, melee: null },
   shake: 0, hitStop: 0
 };
 const player = {
@@ -3841,7 +3874,7 @@ const els = {
   hpFill: $('hp-fill'), hpName: $('hp-name'), timer: $('timer'), wave: $('wave'),
   leftCount: $('left-count'), bossWrap: $('boss-bar-wrap'), bossName: $('boss-name'),
   bossFill: $('boss-fill'), joystick: $('joystick'), joystickNub: $('joystick-nub'),
-  dashBtn: $('dash-btn'),
+  dashBtn: $('dash-btn'), meleeBtn: $('melee-btn'), meleeName: $('melee-name'),
   chargeRing: $('charge-ring'), hurtFlash: $('hurt-flash'),
   helpLine: $('help-line'),
   abilityBtns: { fireball: $('ability-fire'), slash: $('ability-slash'), magnetize: $('ability-magnet'), whitepulse: $('ability-whitepulse'), swap: $('ability-swap'), plant: $('ability-plant'), bend: $('ability-bend'), crack: $('ability-crack'), timestop: $('ability-timestop'), jackhammer: $('ability-jackhammer'), pulse: $('ability-pulse'), aura: $('ability-aura') },
@@ -4158,6 +4191,7 @@ function beatLines(name) {
 }
 function startDialogue(lines, onDone) {
   if (!lines || !lines.length) { if (onDone) onDone(); return; }
+  resetAllInput();
   state.dialogue = { lines, index: 0, onDone: onDone || null };
   els.helpLine.style.opacity = '0';
   els.hud.classList.add('dialogue-open');
@@ -4190,6 +4224,7 @@ function endDialogue() {
   els.dialogue.classList.add('hidden');
   els.hud.classList.remove('dialogue-open');
   els.helpLine.style.opacity = '1';
+  resetAllInput();
   if (d && d.onDone) d.onDone();
 }
 function resetPlayer(x, z) {
@@ -4198,6 +4233,7 @@ function resetPlayer(x, z) {
   player.vel.set(0, 0, 0);
   player.facing = Math.PI;
   player.dashT = 0; player.dashCd = 0; player.attackT = 0; player.iframes = 0;
+  state.melee.cd = 0; state.melee.robotT = 0;
   player.lastMoveDir.set(0, 0, -1); player.dashDir.set(0, 0, -1);
   resetJoystick(); updateDashButton();
   state.playerHp = state.playerMaxHp;
@@ -4392,6 +4428,162 @@ function doSpecial(index) {
   });
   consumeAura(16);
   updateAbilityButtons();
+}
+
+
+/* ============================================================
+   MELEE: one short-range button beside Boost, different for
+   every orb. It is each power in close form: flame crescent,
+   spark shove, bomb punch, space ripple, robot fist.
+   ============================================================ */
+const MELEE_CD = 0.8;
+function meleeName() { return (player.cfg.melee && player.cfg.melee.name) || 'Melee'; }
+function updateMeleeButton() {
+  if (!els.meleeBtn) return;
+  const frac = state.melee.cd > 0 ? Math.min(1, state.melee.cd / MELEE_CD) : 0;
+  els.meleeBtn.style.setProperty('--cd', frac);
+  els.meleeBtn.style.opacity = frac > 0 ? '0.68' : '0.92';
+  if (els.meleeName) els.meleeName.textContent = meleeName();
+  els.meleeBtn.setAttribute('aria-label', meleeName() + ' melee');
+}
+function triggerMelee() {
+  if (state.melee.cd > 0 || state.screen !== 'game' || state.dialogue ||
+      state.auraCharging) return false;
+  state.melee.cd = MELEE_CD;
+  player.attackT = 1;
+  const fxScale = auraFxScale();
+  const mult = auraMult();
+  const range = 3.0 + state.aura * 0.013;
+  /* Face the nearest shape in reach, else movement or facing. */
+  let nearest = null, nearestD = range + 1.3;
+  enemies.forEach(e => {
+    if (e.dead) return;
+    const d = e.pos.distanceTo(player.pos);
+    if (d < nearestD) { nearestD = d; nearest = e; }
+  });
+  if (nearest) faceToward(nearest.pos);
+  else if (movePointer.id !== null && movePointer.mag > 0.12) {
+    player.facing = Math.atan2(movePointer.dx, movePointer.dy);
+  }
+  const fwd = new THREE.Vector3(Math.sin(player.facing), 0, Math.cos(player.facing));
+  const side = new THREE.Vector3(fwd.z, 0, -fwd.x);
+  const front = player.pos.clone().addScaledVector(fwd, range * 0.62);
+  front.y = 0.95;
+  const inArc = pos => {
+    const to = pos.clone().sub(player.pos).setY(0);
+    const d = to.length();
+    return d > 0.01 && d <= range + 0.9 && to.normalize().dot(fwd) > 0.22;
+  };
+  const hitEnemies = enemies.filter(e => !e.dead && inArc(e.pos) &&
+    e.pos.distanceTo(player.pos) - e.spec.radius <= range);
+  const hitProps = activeDestructibles().filter(d => !d.dead && inArc(d.pos) &&
+    d.pos.distanceTo(player.pos) - d.spec.radius * 0.7 <= range);
+  const id = player.cfg.id;
+  const accent = player.cfg.colors.accent;
+  let planted = false;
+  if (id === 'orb1') {
+    /* Flame Arc: white-orange crescent across the front. */
+    sfx.slash();
+    const pts = [];
+    for (let i = 0; i <= 8; i++) {
+      const a = -1.05 + i / 8 * 2.1;
+      const pt = player.pos.clone()
+        .addScaledVector(fwd, Math.cos(a) * range * 0.86)
+        .addScaledVector(side, Math.sin(a) * range * 0.86);
+      pts.push({ x: pt.x, z: pt.z });
+    }
+    slashWaveFx(pts, 0.35 + state.aura * 0.004);
+    fireExplosion(front, state.aura > 55, fxScale);
+    hitEnemies.forEach(e => damageEnemy(e, 27 * player.cfg.power * mult,
+      { knock: 5, big: true, color: 0xff8a35 }));
+    hitProps.forEach(d => damageDestructible(d, 26 * mult, { big: true, at: front }));
+  } else if (id === 'orb2') {
+    /* Spark Palm: yank them a step closer, then burst them back. */
+    sfx.special();
+    ringFx(player.pos.clone().addScaledVector(fwd, 1.2), 0xffffff, range * 0.85, 0.38);
+    burst(front, 0xffffff, Math.round(14 * fxScale), 4.4 * fxScale, 0.09 * fxScale, 0.4);
+    burst(front, accent, Math.round(10 * fxScale), 3.4 * fxScale, 0.08 * fxScale, 0.45);
+    hitEnemies.forEach(e => {
+      const toPlayer = player.pos.clone().sub(e.pos).setY(0);
+      if (toPlayer.lengthSq() > 0.01 && !e.spec.boss) {
+        e.pos.addScaledVector(toPlayer.normalize(), 0.72);
+      }
+      emberFx(enemyCenter(e), new THREE.Vector3(0, 2.2, 0), 0.08, 0.4, 0xffffff);
+      damageEnemy(e, 21 * player.cfg.power * mult,
+        { knock: 8.5, big: true, color: 0xffffff });
+    });
+    hitProps.forEach(d => {
+      if (d.spec.radius < 1.25) {
+        const toPlayer = player.pos.clone().sub(d.pos).setY(0);
+        if (toPlayer.lengthSq() > 0.01) {
+          d.pos.addScaledVector(toPlayer.normalize(), 0.45);
+          d.group.position.copy(d.pos);
+        }
+      }
+      damageDestructible(d, 20 * mult, { big: true, at: front });
+    });
+  } else if (id === 'orb3') {
+    /* Bomb Punch: mini bomb stuck on the nearest thing in front,
+       pops fast. Nothing in reach: instant small blast. */
+    sfx.hit();
+    const targetEnemy = hitEnemies.slice().sort((a, b) =>
+      a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0];
+    const targetProp = hitProps.slice().sort((a, b) =>
+      a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0];
+    const useEnemy = targetEnemy && (!targetProp ||
+      targetEnemy.pos.distanceTo(player.pos) <= targetProp.pos.distanceTo(player.pos));
+    if (useEnemy || targetProp) {
+      const at = useEnemy ? targetEnemy.pos : targetProp.pos;
+      makeBomb(at.clone(), {
+        timer: 0.4, damage: 44 * bombMult(), radius: 2.35 + state.aura * 0.012,
+        kind: 'melee',
+        attached: useEnemy ? targetEnemy : null,
+        attachedProp: useEnemy ? null : targetProp
+      });
+      planted = true;
+      burst(front, BOMB_AMBER, 8, 2.6, 0.09, 0.32);
+    } else {
+      fireExplosion(front, false, fxScale);
+      hitEnemies.forEach(e => damageEnemy(e, 24 * mult,
+        { knock: 5, big: true, color: BOMB_AMBER }));
+      hitProps.forEach(d => damageDestructible(d, 24 * mult, { big: true, at: front }));
+    }
+  } else if (id === 'orb4') {
+    /* Ripple Palm: bent-space cone pushes shapes back and slows. */
+    sfx.special();
+    ringFx(player.pos.clone().addScaledVector(fwd, 1.3), accent, range, 0.5);
+    ringFx(player.pos.clone().addScaledVector(fwd, 2.0), 0xe6dcff, range * 0.72, 0.42);
+    burst(front, accent, Math.round(16 * fxScale), 4.2 * fxScale, 0.09 * fxScale, 0.5);
+    shardFx(front, 0xd8ccff, Math.round(7 * fxScale));
+    hitEnemies.forEach(e => {
+      e.slowT = Math.max(e.slowT || 0, e.spec.boss ? 0.7 : 1.7);
+      damageEnemy(e, 17 * player.cfg.power * mult,
+        { knock: e.spec.boss ? 3.5 : 10, big: true, color: accent });
+    });
+    hitProps.forEach(d => damageDestructible(d, 19 * mult, { big: true, at: front }));
+  } else {
+    /* Robot Fist: one huge punch. Works inside time stop. */
+    state.melee.robotT = 0.34;
+    tone(220, 80, 0.16, 'triangle', 0.16);
+    sfx.boom();
+    burst(front, 0xf2e6c9, Math.round(16 * fxScale), 4.8 * fxScale, 0.11 * fxScale, 0.42);
+    burst(front, 0x2dd4bf, Math.round(9 * fxScale), 3.4 * fxScale, 0.08 * fxScale, 0.4);
+    ringFx(player.pos.clone().addScaledVector(fwd, 1.8), 0xf2e6c9, range * 0.8, 0.4);
+    state.shake = Math.max(state.shake, 0.2 + state.aura * 0.002);
+    hitEnemies.forEach(e => damageEnemy(e,
+      39 * player.cfg.power * mult * (e.spec.boss ? 0.6 : 1),
+      { knock: e.spec.boss ? 4 : 12, big: true, color: 0xf2e6c9 }));
+    hitProps.forEach(d => damageDestructible(d, 34 * mult, { big: true, at: front }));
+  }
+  scatterBystanders(front, 6);
+  consumeAura(5);
+  const result = { name: meleeName(), range, fxScale,
+    enemiesHit: hitEnemies.length, propsHit: hitProps.length, planted };
+  state.melee.last = result;
+  state.fxMetrics.melee = result;
+  updateMeleeButton();
+  updateAbilityButtons();
+  return result;
 }
 
 /* ---------- Gesture abilities: fireball and slash testing ----------
@@ -4710,6 +4902,7 @@ function consumeAura(amount) {
 function startAuraCharge() {
   if (state.screen !== 'game' || state.dialogue) return;
   state.auraCharging = true;
+  auraChargeStartT = performance.now();
   updateAbilityButtons();
 }
 function stopAuraCharge() {
@@ -5315,11 +5508,11 @@ function updateWhitePulse(dt) {
 function flowHelp(ph) {
   const id = player.cfg.id;
   if (ph.id === 'opening') {
-    if (id === 'orb2') return 'Centre sphere moves, left button dashes. Magnetize: tap red, tap blue, they smash. White Pulse: tap a point, drag a whole cluster together.';
-    if (id === 'orb3') return 'Centre sphere moves, left button dashes. Swap: tap a shape or object, trade places, it gets a bomb. Plant: tap points, blast there, leave bombs.';
-    if (id === 'orb4') return 'Centre sphere moves, left button dashes. Bend: draw bent space to block shapes. Circle one to isolate it. Crack: tap to jump.';
-    if (id === 'orb5') return 'Centre sphere moves, left button dashes twice as far. Time Stop freezes the world. Jackhammer: robot punches everything in front.';
-    return 'Centre sphere moves, left button dashes. Tap Fire then a shape. Pick Slash and draw to cut. Hold Aura to charge.';
+    if (id === 'orb2') return 'Left thumb moves, right buttons fight. Spark Palm melee. Magnetize: tap red, tap blue, they smash. White Pulse: tap a point, drag a whole cluster together.';
+    if (id === 'orb3') return 'Left thumb moves, right buttons fight. Bomb Punch melee. Swap: tap a shape or object, trade places, it gets a bomb. Plant: tap points, blast there, leave bombs.';
+    if (id === 'orb4') return 'Left thumb moves, right buttons fight. Ripple Palm melee. Bend: draw bent space to block shapes. Circle one to isolate it. Crack: tap to jump.';
+    if (id === 'orb5') return 'Left thumb moves, right buttons fight, Boost twice as far. Robot Fist melee. Time Stop freezes the world. Jackhammer: robot punches everything in front.';
+    return 'Left thumb moves, right buttons fight. Flame Arc melee. Tap Fire then a shape. Pick Slash and draw to cut. Hold Aura to charge.';
   }
   if (ph.id === 'pressure' && id === 'orb2') return 'Farther apart means a harder magnet smash. Props work too.';
   if (ph.boss && id === 'orb2') return 'Bosses are heavy. Magnetize them into props and walls.';
@@ -6288,14 +6481,15 @@ function updateRobot(dt) {
   const fwd = new THREE.Vector3(Math.sin(player.facing), 0, Math.cos(player.facing));
   const side = new THREE.Vector3(fwd.z, 0, -fwd.x);
   const jack = state.jackhammer;
+  const meleePunch = state.melee.robotT > 0;
   let want;
-  if (jack.active) {
+  if (jack.active || meleePunch) {
     want = player.pos.clone().addScaledVector(fwd, 1.55);
   } else {
     want = player.pos.clone().addScaledVector(fwd, -1.4)
       .addScaledVector(side, Math.sin(state.time * 1.7) * 0.22);
   }
-  const k = jack.active ? Math.min(1, dt * 18) : Math.min(1, dt * 7);
+  const k = (jack.active || meleePunch) ? Math.min(1, dt * 18) : Math.min(1, dt * 7);
   robot.position.lerp(new THREE.Vector3(want.x, 0, want.z), k);
   robot.position.y = 1.18 + Math.sin(state.time * 3.1) * 0.11 +
     (jack.active ? Math.abs(Math.sin(state.time * 26)) * 0.07 : 0);
@@ -6304,7 +6498,11 @@ function updateRobot(dt) {
   robot.userData.keyBow.rotation.y = state.time * (state.timeStop.active ? 9 : 2.4);
   robot.userData.keyBar.rotation.y = robot.userData.keyBow.rotation.y;
   robot.userData.fists.forEach((f, i) => {
-    if (jack.active) {
+    if (meleePunch && !jack.active) {
+      const ext = i === 0 ? 1.05 : 0.1;
+      f.fist.position.set(f.base.x, f.base.y, f.base.z + ext);
+      f.fist.scale.setScalar(i === 0 ? 1.55 : 1.05);
+    } else if (jack.active) {
       const phase = (jack.punchCount + (i === 0 ? 0 : 1)) % 2;
       const ext = phase === 0 ? 0.85 : 0.08;
       f.fist.position.set(f.base.x, f.base.y + Math.sin(state.time * 30 + i * 3) * 0.05,
@@ -6603,10 +6801,15 @@ function updateHud() {
 }
 function updateAbilityButtons() {
   const owned = player.cfg.abilities || [];
+  /* Casual arc order: the orb powers, Pulse, then Aura. */
+  const slotOrder = owned.concat(['aura']);
   Object.entries(els.abilityBtns).forEach(([name, btn]) => {
-    btn.style.display = (name === 'aura' || owned.includes(name)) ? '' : 'none';
+    const slot = slotOrder.indexOf(name);
+    btn.style.display = slot >= 0 ? '' : 'none';
+    if (slot >= 0) btn.dataset.slot = String(Math.min(3, slot));
     btn.classList.toggle('armed', state.ability === name);
   });
+  updateMeleeButton();
   const labels = { fireball: 'Fire', slash: 'Slash', magnetize: magnetHint(), whitepulse: whitePulseHint(), swap: state.aura >= 100 ? 'Nuke ready' : 'Tap a shape or object', plant: plantHint(), bend: bendHint(), crack: state.crackCd > 0 ? 'Crack refilling' : 'Tap to crack jump', timestop: state.timeStop.active ? 'Time stopped' : state.timeStop.cd > 0 ? 'Time Stop refilling' : 'Tap Time Stop', jackhammer: state.jackhammer.cd > 0 ? 'Jackhammer refilling' : 'Tap Jackhammer', pulse: 'Pulse' };
   const swapName = document.getElementById('swap-name');
   if (swapName) swapName.textContent = state.aura >= 100 && player.cfg.id === 'orb3' ? 'Nuke' : 'Swap';
@@ -6640,6 +6843,7 @@ function updateAbilityButtons() {
 }
 function updateSpecialButtons() { updateAbilityButtons(); }
 function showScreen(name) {
+  resetAllInput();
   state.screen = name;
   els.home.classList.toggle('hidden', name !== 'home');
   els.levels.classList.toggle('hidden', name !== 'levels');
@@ -6731,10 +6935,14 @@ function retryPhase() {
   state.running = true;
   state.dialogue = null;
   els.dialogue.classList.add('hidden');
+  els.hud.classList.remove('dialogue-open');
+  state.auraCharging = false;
   clearEnemies();
   clearBombs();
   clearMagnet();
   clearBends();
+  clearWhitePulse();
+  clearTimeStop();
   showScreen('game');
   enterFlowPhase(state.level.checkpoint, { firstDelay: 0.9, checkpoint: false });
   state.level.checkpointCleared = state.level.shapesCleared;
@@ -6742,6 +6950,7 @@ function retryPhase() {
 function retryZone() { retryPhase(); }
 function onLevelClear() {
   if (state.screen !== 'game') return;
+  clearTimeStop();
   state.running = false;
   state.level.phase = 'clear';
   const id = state.level.id;
@@ -6780,6 +6989,7 @@ function onLevelClear() {
   els.bannerMenu.append(replay, home);
 }
 function onGameOver() {
+  clearTimeStop();
   state.running = false;
   showScreen('over');
   els.banner.classList.remove('hidden');
@@ -6882,18 +7092,19 @@ els.abilityBtns.crack.addEventListener('pointerdown', e => { e.stopPropagation()
 els.abilityBtns.timestop.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); triggerTimeStop(); });
 els.abilityBtns.jackhammer.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); triggerJackhammer(); });
 els.abilityBtns.pulse.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); doSpecial(0); });
-els.abilityBtns.aura.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); startAuraCharge(); });
-['pointerup', 'pointerleave', 'pointercancel'].forEach(evName =>
-  els.abilityBtns.aura.addEventListener(evName, e => { e.stopPropagation(); stopAuraCharge(); }));
+els.abilityBtns.aura.addEventListener('pointerdown', e => { e.stopPropagation(); ensureAudio(); auraPointerId = e.pointerId; auraChargeStartT = performance.now(); try { els.abilityBtns.aura.setPointerCapture(e.pointerId); } catch (err) {} startAuraCharge(); });
+['pointerup', 'pointerleave', 'pointercancel', 'lostpointercapture'].forEach(evName =>
+  els.abilityBtns.aura.addEventListener(evName, e => { e.stopPropagation(); if (e.pointerId === auraPointerId) { auraPointerId = null; stopAuraCharge(); } }));
 els.dialogue.addEventListener('pointerdown', e => { e.stopPropagation(); advanceDialogue(); });
 $('d-skip').addEventListener('pointerdown', e => { e.stopPropagation(); endDialogue(); });
 
 /* ============================================================
    Controls, exactly as Maxwell described:
-   a fixed glossy sphere toggle centred at the bottom moves the
-   orb, and only that sphere does. Dash button bottom left.
-   Ability icons right side, clear of the sphere. Everywhere
-   else is attack space. The page itself never scrolls.
+   left thumb moves on an invisible floating sphere that pops
+   up where it touches and hides on release. Right bottom is
+   the fight cluster: Boost biggest in the corner, melee
+   beside it, abilities in a casual arc above. Open field is
+   attack space. The page itself never scrolls.
    ============================================================ */
 const raycaster = new THREE.Raycaster();
 function enemyAtScreen(x, y, forgivingPx) {
@@ -6919,7 +7130,8 @@ function enemyAtScreen(x, y, forgivingPx) {
   return null;
 }
 
-const movePointer = { id: null, dx: 0, dy: 0, mag: 0 };
+const movePointer = { id: null, dx: 0, dy: 0, mag: 0, originX: 0, originY: 0,
+  startX: 0, startY: 0, startT: 0, lastT: 0, activated: false };
 const attackPointer = { id: null, startX: 0, startY: 0, x: 0, y: 0, startT: 0, points: [], screenPoints: [], hitIds: new Set(), pathLen: 0 };
 const keys = {};
 let lastTapKey = { key: '', t: 0 };
@@ -6965,22 +7177,39 @@ function dashFromButton() {
   return tryDashVector(Math.sin(player.facing), Math.cos(player.facing));
 }
 
-/* Centre sphere toggle: short throw, small deadzone, full speed
-   with a modest thumb drag. The knob clamps inside the sphere
-   even if the thumb slides past it. */
-const JOY_DEADZONE = 5, JOY_FULL = 30, JOY_KNOB_MAX = 34;
+/* Floating left sphere: invisible at rest, pops up at the
+   thumb, short throw, small deadzone, full speed with a
+   modest drag. A quick tap in the left zone still fires the
+   armed tap ability; dragging past a small threshold moves.
+   Latest thumb always wins, so a lost finger lift can never
+   lock movement. */
+const JOY_DEADZONE = 5, JOY_FULL = 30, JOY_KNOB_MAX = 34, JOY_DRAG_PX = 12;
+const TAP_ABILITIES = ['plant', 'swap', 'magnetize', 'whitepulse', 'crack', 'fireball'];
+function fireArmedTap(x, y) {
+  if (state.ability === 'plant') { plantTap(x, y); return true; }
+  if (state.ability === 'swap') { swapTap(x, y); return true; }
+  if (state.ability === 'magnetize') { magnetTap(x, y); return true; }
+  if (state.ability === 'whitepulse') { whitePulseTap(x, y); return true; }
+  if (state.ability === 'crack') { crackJumpTap(x, y); return true; }
+  if (state.ability === 'fireball') {
+    const info = targetAtScreen(x, y) ||
+      { kind: 'point', pos: groundPointAtScreen(x, y) };
+    fireFireball(info, false);
+    return true;
+  }
+  return false;
+}
 function setJoystickFromEvent(e) {
-  const r = els.joystick.getBoundingClientRect();
-  const dx = e.clientX - (r.left + r.width / 2);
-  const dy = e.clientY - (r.top + r.height / 2);
+  const dx = e.clientX - movePointer.originX;
+  const dy = e.clientY - movePointer.originY;
   const len = Math.hypot(dx, dy);
-  if (len <= JOY_DEADZONE) {
+  if (len > JOY_DRAG_PX) movePointer.activated = true;
+  if (!movePointer.activated || len <= JOY_DEADZONE) {
     movePointer.dx = 0; movePointer.dy = 0; movePointer.mag = 0;
   } else {
-    const mag = Math.min(1, Math.pow((len - JOY_DEADZONE) /
+    movePointer.mag = Math.min(1, Math.pow((len - JOY_DEADZONE) /
       (JOY_FULL - JOY_DEADZONE), 0.75));
     movePointer.dx = dx / len; movePointer.dy = dy / len;
-    movePointer.mag = mag;
   }
   const knob = Math.min(len, JOY_KNOB_MAX);
   const kx = len > 0.01 ? dx / len * knob : 0;
@@ -6988,36 +7217,53 @@ function setJoystickFromEvent(e) {
   els.joystickNub.style.transform =
     'translate(calc(-50% + ' + kx + 'px), calc(-50% + ' + ky + 'px))';
 }
+function beginMovePointer(e) {
+  const rect = frame.getBoundingClientRect();
+  movePointer.id = e.pointerId;
+  movePointer.originX = movePointer.startX = e.clientX;
+  movePointer.originY = movePointer.startY = e.clientY;
+  movePointer.startT = movePointer.lastT = performance.now();
+  movePointer.activated = false;
+  movePointer.dx = 0; movePointer.dy = 0; movePointer.mag = 0;
+  const bx = THREE.MathUtils.clamp(e.clientX - rect.left, 62, rect.width - 62);
+  const by = THREE.MathUtils.clamp(e.clientY - rect.top, 62, rect.height - 62);
+  els.joystick.style.left = bx + 'px';
+  els.joystick.style.top = by + 'px';
+  els.joystick.classList.add('active');
+  try { frame.setPointerCapture(e.pointerId); } catch (err) {}
+  setJoystickFromEvent(e);
+}
 function resetJoystick() {
   movePointer.id = null;
   movePointer.dx = 0; movePointer.dy = 0; movePointer.mag = 0;
+  movePointer.activated = false;
   if (els.joystick) els.joystick.classList.remove('active');
   if (els.joystickNub) {
     els.joystickNub.style.transform = 'translate(-50%,-50%)';
   }
 }
-els.joystick.addEventListener('pointerdown', e => {
-  e.preventDefault(); e.stopPropagation();
-  ensureAudio();
-  if (state.screen !== 'game' || state.dialogue || movePointer.id !== null) return;
-  movePointer.id = e.pointerId;
-  els.joystick.classList.add('active');
-  try { els.joystick.setPointerCapture(e.pointerId); } catch (err) {}
-  setJoystickFromEvent(e);
-});
-els.joystick.addEventListener('pointermove', e => {
-  e.preventDefault(); e.stopPropagation();
-  if (e.pointerId === movePointer.id) setJoystickFromEvent(e);
-});
-['pointerup', 'pointercancel'].forEach(evName =>
-  els.joystick.addEventListener(evName, e => {
-    e.preventDefault(); e.stopPropagation();
-    if (e.pointerId === movePointer.id) resetJoystick();
-  }));
+function endMovePointer(e, cancelled) {
+  if (e.pointerId !== movePointer.id) return false;
+  const wasTap = !cancelled && !movePointer.activated &&
+    performance.now() - movePointer.startT < 320;
+  const tx = movePointer.startX, ty = movePointer.startY;
+  resetJoystick();
+  /* Quick left tap: armed ability fires, movement never stole it. */
+  if (wasTap && state.screen === 'game' && !state.dialogue &&
+      !state.auraCharging && TAP_ABILITIES.includes(state.ability)) {
+    fireArmedTap(tx, ty);
+  }
+  return true;
+}
 els.dashBtn.addEventListener('pointerdown', e => {
   e.preventDefault(); e.stopPropagation();
   ensureAudio();
   dashFromButton();
+});
+els.meleeBtn.addEventListener('pointerdown', e => {
+  e.preventDefault(); e.stopPropagation();
+  ensureAudio();
+  triggerMelee();
 });
 
 /* Page lock: no pull to refresh, no scroll, no pinch zoom
@@ -7032,29 +7278,29 @@ frame.addEventListener('dblclick', e => e.preventDefault());
 frame.addEventListener('pointerdown', e => {
   ensureAudio();
   if (state.screen !== 'game' || state.dialogue) return;
-  if (state.auraCharging) return;
   const rect = frame.getBoundingClientRect();
-  /* Armed tap abilities work anywhere except the sphere, dash
-     and ability icons, which stop their own pointer events.
-     Every attack finger counts, independent of the toggle. */
-  if (state.ability === 'plant') { plantTap(e.clientX, e.clientY); return; }
-  if (state.ability === 'swap') { swapTap(e.clientX, e.clientY); return; }
-  if (state.ability === 'magnetize') { magnetTap(e.clientX, e.clientY); return; }
-  if (state.ability === 'whitepulse') { whitePulseTap(e.clientX, e.clientY); return; }
-  if (state.ability === 'crack') { crackJumpTap(e.clientX, e.clientY); return; }
+  const localX = e.clientX - rect.left, localY = e.clientY - rect.top;
+  /* Left bottom zone is movement. It pops the sphere up at the
+     thumb; a quick tap there still fires the armed ability,
+     a drag moves. Latest thumb wins over any stale touch. */
+  const inMoveZone = localX < rect.width * 0.48 && localY > rect.height * 0.46;
+  if (inMoveZone) { beginMovePointer(e); return; }
+  if (state.auraCharging) return;
+  /* Armed tap abilities work on the open field. Every attack
+     finger counts, independent of the movement thumb. */
+  if (TAP_ABILITIES.includes(state.ability)) {
+    fireArmedTap(e.clientX, e.clientY);
+    return;
+  }
   if (state.ability === 'bend') {
+    if (attackPointer.id !== null && attackPointer.id !== e.pointerId) finishAttackPointer();
     if (attackPointer.id === null && beginBend(e.clientX, e.clientY)) {
       attackPointer.id = e.pointerId;
       try { frame.setPointerCapture(e.pointerId); } catch (err) {}
     }
     return;
   }
-  if (state.ability === 'fireball') {
-    const info = targetAtScreen(e.clientX, e.clientY) ||
-      { kind: 'point', pos: groundPointAtScreen(e.clientX, e.clientY) };
-    fireFireball(info, false);
-    return;
-  }
+  if (attackPointer.id !== null && attackPointer.id !== e.pointerId) finishAttackPointer();
   if (attackPointer.id === null) {
     attackPointer.id = e.pointerId;
     try { frame.setPointerCapture(e.pointerId); } catch (err) {}
@@ -7063,12 +7309,17 @@ frame.addEventListener('pointerdown', e => {
     attackPointer.startT = performance.now();
     attackPointer.pathLen = 0;
     attackPointer.hitIds = new Set();
-    attackPointer.screenPoints = [{ x: e.clientX - rect.left, y: e.clientY - rect.top }];
+    attackPointer.screenPoints = [{ x: localX, y: localY }];
     attackPointer.points = [groundPointAtScreen(e.clientX, e.clientY)];
-    if (state.ability === 'slash') beginSwipe(e.clientX - rect.left, e.clientY - rect.top);
+    if (state.ability === 'slash') beginSwipe(localX, localY);
   }
 });
 frame.addEventListener('pointermove', e => {
+  if (e.pointerId === movePointer.id) {
+    movePointer.lastT = performance.now();
+    setJoystickFromEvent(e);
+    return;
+  }
   const rect = frame.getBoundingClientRect();
   if (e.pointerId === attackPointer.id && state.ability === 'bend') {
     extendBend(e.clientX, e.clientY);
@@ -7097,6 +7348,10 @@ frame.addEventListener('pointermove', e => {
   }
 });
 function endPointer(e) {
+  if (e.pointerId === movePointer.id) {
+    endMovePointer(e, e.type === 'pointercancel');
+    return;
+  }
   if (e.pointerId === attackPointer.id && state.ability === 'bend') {
     finishBend();
     attackPointer.id = null;
@@ -7123,6 +7378,77 @@ function endPointer(e) {
 }
 frame.addEventListener('pointerup', endPointer);
 frame.addEventListener('pointercancel', endPointer);
+frame.addEventListener('lostpointercapture', endPointer);
+
+/* ---------- Input hardening: controls must never freeze ----------
+   iOS can swallow a pointerup or pointercancel when a system
+   gesture, notification, dialogue, pause or death overlay takes
+   the touch. Every path below clears stale input so the next
+   thumb always works. */
+let auraPointerId = null;
+let auraChargeStartT = 0;
+const activePointers = new Map();
+function finishAttackPointer() {
+  if (attackPointer.id === null) return;
+  endPointer({ pointerId: attackPointer.id });
+  attackPointer.id = null;
+  attackPointer.points = [];
+  attackPointer.screenPoints = [];
+}
+function resetAllInput() {
+  resetJoystick();
+  finishAttackPointer();
+  auraPointerId = null;
+  if (state.auraCharging) stopAuraCharge();
+  Object.keys(keys).forEach(k => { keys[k] = false; });
+  state.slashCharge = 0;
+  if (els.slashCharge) els.slashCharge.style.display = 'none';
+  endSwipe();
+}
+window.addEventListener('pointerdown', e => {
+  activePointers.set(e.pointerId, performance.now());
+}, true);
+window.addEventListener('pointermove', e => {
+  if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, performance.now());
+}, true);
+['pointerup', 'pointercancel'].forEach(evName =>
+  window.addEventListener(evName, e => {
+    activePointers.delete(e.pointerId);
+    if (e.pointerId === movePointer.id) endMovePointer(e, evName === 'pointercancel');
+    if (e.pointerId === attackPointer.id) finishAttackPointer();
+    if (e.pointerId === auraPointerId) { auraPointerId = null; stopAuraCharge(); }
+  }, true));
+window.addEventListener('blur', resetAllInput);
+window.addEventListener('pagehide', resetAllInput);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) resetAllInput();
+});
+/* Watchdog, called from the frame loop: recover within a second
+   from any stuck state a lost touch left behind. */
+let plantTargetSince = 0;
+function inputWatchdog() {
+  const now = performance.now();
+  if (movePointer.id !== null && !activePointers.has(movePointer.id) &&
+      now - (movePointer.lastT || 0) > 600) resetJoystick();
+  if (attackPointer.id !== null && !activePointers.has(attackPointer.id) &&
+      now - attackPointer.startT > 600) finishAttackPointer();
+  if (state.auraCharging && auraPointerId === null &&
+      now - auraChargeStartT > 600) stopAuraCharge();
+  if (state.auraCharging && now - auraChargeStartT > 4000) {
+    auraPointerId = null; stopAuraCharge();
+  }
+  const plant = state.plant;
+  if (plant.active && !plant.target && !plant.queue.length) plant.active = false;
+  if (plant.target) {
+    if (!plantTargetSince) plantTargetSince = now;
+    else if (now - plantTargetSince > 2500) {
+      plant.target = null; plant.queue = []; plant.active = false;
+      plantTargetSince = 0;
+    }
+  } else plantTargetSince = 0;
+  if (state.timeStop.active && state.timeStop.t > 6) endTimeStop();
+  if (!state.dialogue) els.hud.classList.remove('dialogue-open');
+}
 
 /* Swipe trail on the 2D overlay: thin white curved sword lines,
    tapered at both ends, fading fast. */
@@ -7199,6 +7525,7 @@ window.addEventListener('keydown', e => {
   if (k === '3') doSpecial(0);
   if (k === 'c') startAuraCharge();
   if (k === 'shift' || k === ' ') dashFromButton();
+  if (k === 'f') triggerMelee();
   if (k === 'a' || k === 'd' || k === 'arrowleft' || k === 'arrowright') {
     const now = performance.now();
     if (lastTapKey.key === k && now - lastTapKey.t < 300) {
@@ -7232,7 +7559,10 @@ function updatePlayer(dt) {
   }
 
   player.dashCd = Math.max(0, player.dashCd - dt);
+  state.melee.cd = Math.max(0, state.melee.cd - dt);
+  state.melee.robotT = Math.max(0, state.melee.robotT - dt);
   updateDashButton();
+  updateMeleeButton();
   player.iframes = Math.max(0, player.iframes - dt);
   player.attackT = Math.max(0, player.attackT - dt * 3.2);
 
@@ -7299,6 +7629,7 @@ function updateEnemies(dt) {
     e.hitCd = Math.max(0, e.hitCd - dt);
     e.age = (e.age || 0) + dt;
     e.approachT = Math.max(0, (e.approachT || 0) - dt);
+    e.slowT = Math.max(0, (e.slowT || 0) - dt);
     const toPlayer = player.pos.clone().sub(e.pos).setY(0);
     const dist = toPlayer.length();
     /* New shapes settle first, then come. No instant rush. */
@@ -7337,7 +7668,7 @@ function updateEnemies(dt) {
       /* Far shapes travel in briskly, then fight at normal speed. */
       const entryBoost = dist > 12 ? (e.spec.boss ? 2.6 : 1.55)
         : dist > 8 ? 1.25 : 1;
-      e.vel.lerp(dir.multiplyScalar(e.spec.speed * ramp * entryBoost),
+      e.vel.lerp(dir.multiplyScalar(e.spec.speed * ramp * entryBoost * (e.slowT > 0 ? 0.42 : 1)),
         1 - Math.pow(0.01, dt));
     } else if (!aggro) {
       const wander = new THREE.Vector3(
@@ -7656,6 +7987,7 @@ function tick() {
       state.fireCd = Math.max(0, state.fireCd - dt);
     }
     updateAbilityButtons();
+    inputWatchdog();
     updatePlayer(dt);
     updateTimeStop(dt);
     updateJackhammer(dt);
@@ -7752,7 +8084,7 @@ window.__game = {
   startGame, startLevel, retryZone, retryPhase, selectCharacter, showScreen, doSpecial, tryDash, tryDashVector, armAbility,
   advanceDialogue, endDialogue, currentZone, currentFlow, currentLevel, shapesRemaining, STORY, LEVEL1, LEVEL2, LEVEL3, LEVEL4, LEVEL5, LEVEL6, LEVELS, progress, hurtPlayer, beatLines, activeDestructibles, whitePulseTap, fireWhitePulseAt, clearWhitePulse, triggerTimeStop, endTimeStop, triggerJackhammer, robot, levelCleared, refreshLevelCards,
   magnetTap, clearMagnet, auraMult, startAuraCharge, stopAuraCharge, swapTap, plantTap, triggerNuke,
-  movePointer, resetJoystick, dashFromButton,
+  movePointer, attackPointer, resetJoystick, resetAllInput, dashFromButton, triggerMelee,
   get bends() { return bends; },
   clearBends, explodeBend, crackJumpTap, auraFxScale,
   applySlashStroke, fireFireball,
